@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DanhMucs>
+  <DanhMuc MaDanhMuc="1">
+    <TenDanhMuc>Phòng khách</TenDanhMuc>
+    <MoTa>Sofa nhung, sofa da gỗ tự nhiên, bàn trà, kệ tivi hiện đại</MoTa>
+  </DanhMuc>
+  <DanhMuc MaDanhMuc="2">
+    <TenDanhMuc>Phòng ăn</TenDanhMuc>
+    <MoTa>Bộ bàn ăn gỗ sồi nguyên khối, ghế ăn thủ công sang trọng</MoTa>
+  </DanhMuc>
+  <DanhMuc MaDanhMuc="3">
+    <TenDanhMuc>Phòng ngủ</TenDanhMuc>
+    <MoTa>Giường ngủ gỗ óc chó Bắc Mỹ, tủ quần áo cánh lùa, tab đầu giường</MoTa>
+  </DanhMuc>
+  <DanhMuc MaDanhMuc="4">
+    <TenDanhMuc>Phòng làm việc</TenDanhMuc>
+    <MoTa>Bàn làm việc tối giản, ghế công thái học, kệ hồ sơ</MoTa>
+  </DanhMuc>
+  <DanhMuc MaDanhMuc="5">
+    <TenDanhMuc>Tủ &amp; Kệ lưu trữ</TenDanhMuc>
+    <MoTa>Tủ giày thông minh, kệ sách đa tầng khung thép gỗ</MoTa>
+  </DanhMuc>
+  <DanhMuc MaDanhMuc="6">
+    <TenDanhMuc>Ghế thư giãn &amp; Đọc sách</TenDanhMuc>
+    <MoTa>Ghế bành bọc vải nhung, ghế thư giãn kèm đôn gác chân</MoTa>
+  </DanhMuc>
+  <DanhMuc MaDanhMuc="7">
+    <TenDanhMuc>Đèn &amp; Decor nội thất</TenDanhMuc>
+    <MoTa>Đèn bàn nghệ thuật, bình hoa thủy tinh, cây xanh trang trí</MoTa>
+  </DanhMuc>
+</DanhMucs>

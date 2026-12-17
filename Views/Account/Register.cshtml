@@ -1,0 +1,67 @@
+@model Website_BánNộiThất_XML.Models.RegisterViewModel
+@{
+    ViewData["Title"] = "Đăng ký tài khoản";
+}
+
+<div class="panel" style="max-width:520px;margin:24px auto;">
+    <h2 style="margin-top:0;color:var(--green-900);">Đăng ký tài khoản mới</h2>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">
+        Tạo tài khoản Nguyên Phát Furniture để theo dõi đơn hàng và nhận tư vấn nhanh chóng.
+    </p>
+
+    <form asp-controller="Account" asp-action="Register" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="form-group">
+            <label class="form-label">Họ và tên *</label>
+            <input asp-for="HoTen" class="form-control" placeholder="Nguyễn Văn A" />
+            <span asp-validation-for="HoTen" class="text-danger"></span>
+        </div>
+
+        <div class="split-2" style="gap:12px;">
+            <div class="form-group">
+                <label class="form-label">Tên đăng nhập *</label>
+                <input asp-for="TenDangNhap" class="form-control" autocomplete="username" placeholder="vd: nguyenvana" />
+                <span asp-validation-for="TenDangNhap" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Số điện thoại *</label>
+                <input asp-for="SoDienThoai" class="form-control" placeholder="0905xxxxxx" />
+                <span asp-validation-for="SoDienThoai" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Email</label>
+            <input asp-for="Email" type="email" class="form-control" placeholder="email@example.com" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Địa chỉ</label>
+            <input asp-for="DiaChi" class="form-control" placeholder="Số nhà, đường, quận/huyện, tỉnh/thành..." />
+            <span asp-validation-for="DiaChi" class="text-danger"></span>
+        </div>
+
+        <div class="split-2" style="gap:12px;">
+            <div class="form-group">
+                <label class="form-label">Mật khẩu *</label>
+                <input asp-for="MatKhau" type="password" class="form-control" autocomplete="new-password" placeholder="Tối thiểu 6 ký tự" />
+                <span asp-validation-for="MatKhau" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Xác nhận mật khẩu *</label>
+                <input asp-for="XacNhanMatKhau" type="password" class="form-control" autocomplete="new-password" placeholder="Nhập lại mật khẩu" />
+                <span asp-validation-for="XacNhanMatKhau" class="text-danger"></span>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">Đăng ký tài khoản</button>
+    </form>
+
+    <div style="margin-top:16px;text-align:center;font-size:14px;color:var(--muted);">
+        Đã có tài khoản?
+        <a asp-controller="Account" asp-action="Login" style="color:var(--green-900);font-weight:600;">Đăng nhập</a>
+    </div>
+</div>

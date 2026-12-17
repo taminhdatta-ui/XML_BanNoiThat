@@ -1,0 +1,64 @@
+@model List<Website_BánNộiThất_XML.Models.DonHang>
+@{
+    ViewData["Title"] = "Quản lý đơn hàng";
+    var statuses = new[] { "Chờ xác nhận", "Đang giao", "Hoàn thành", "Đã hủy" };
+}
+
+<partial name="_AdminNav" />
+
+<div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+        <h2 style="margin:0;color:var(--green-900);">Quản lý đơn hàng (@Model.Count)</h2>
+        <form method="get" asp-action="DonHang" style="display:flex;gap:8px;">
+            <select name="status" class="form-control">
+                <option value="">-- Tất cả trạng thái --</option>
+                @foreach (var st in statuses)
+                {
+                    <option value="@st" selected="@((string?)ViewBag.Status == st)">@st</option>
+                }
+            </select>
+            <button type="submit" class="btn btn-primary btn-sm">Lọc</button>
+        </form>
+    </div>
+
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr><th>Mã ĐH</th><th>Khách hàng</th><th>Sản phẩm</th><th>Ngày đặt</th><th>Tổng tiền</th><th>Cập nhật trạng thái</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var dh in Model)
+                {
+                    <tr>
+                        <td><strong>#DH@(dh.MaDonHang)</strong></td>
+                        <td>
+                            <strong>@dh.TenKhachHang</strong>
+                            <div style="font-size:12px;color:var(--muted);">@dh.SoDienThoai • @dh.DiaChi</div>
+                        </td>
+                        <td>
+                            @foreach (var ct in dh.ChiTiet)
+                            {
+                                <div style="font-size:13px;">• @ct.TenSanPham (x@(ct.SoLuong))</div>
+                            }
+                        </td>
+                        <td>@dh.NgayDat.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td><strong>@dh.TongTien.ToString("N0") đ</strong></td>
+                        <td>
+                            <form asp-action="CapNhatTrangThaiDon" method="post" style="display:flex;gap:6px;">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="maDonHang" value="@dh.MaDonHang" />
+                                <select name="trangThai" class="form-control" style="min-width:140px;">
+                                    @foreach (var st in statuses)
+                                    {
+                                        <option value="@st" selected="@(dh.TrangThai == st)">@st</option>
+                                    }
+                                </select>
+                                <button type="submit" class="btn btn-primary btn-sm">Lưu</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

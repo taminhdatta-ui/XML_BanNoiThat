@@ -1,0 +1,99 @@
+@model Website_BánNộiThất_XML.Models.ProductListViewModel
+@{
+    ViewData["Title"] = "Danh sách sản phẩm";
+}
+
+<div class="section-head" style="margin-top:6px;">
+    <div>
+        <h2>Bộ sưu tập nội thất</h2>
+        <p>Tìm thấy <strong>@Model.SanPhams.Count</strong> sản phẩm phù hợp</p>
+    </div>
+</div>
+
+<div class="filter-layout">
+    <aside class="panel" style="align-self:start;">
+        <h3 style="margin-top:0;color:var(--green-800);">Bộ lọc sản phẩm</h3>
+        <form method="get" asp-action="Index">
+            <div class="form-group">
+                <label class="form-label">Từ khóa</label>
+                <input class="form-control" name="TuKhoa" value="@Model.Filter.TuKhoa" placeholder="Tên, chất liệu..." />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Danh mục</label>
+                <select class="form-control" name="MaDanhMuc">
+                    <option value="">-- Tất cả danh mục --</option>
+                    @foreach (var dm in Model.DanhMucs)
+                    {
+                        <option value="@dm.MaDanhMuc" selected="@(Model.Filter.MaDanhMuc == dm.MaDanhMuc)">@dm.TenDanhMuc</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Giá từ (VNĐ)</label>
+                <input type="number" class="form-control" name="GiaTu" value="@Model.Filter.GiaTu" placeholder="0" step="500000" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Đến giá (VNĐ)</label>
+                <input type="number" class="form-control" name="GiaDen" value="@Model.Filter.GiaDen" placeholder="30000000" step="500000" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Chất liệu</label>
+                <select class="form-control" name="ChatLieu">
+                    <option value="">-- Tất cả --</option>
+                    @foreach (var mat in Model.ChatLieus)
+                    {
+                        <option value="@mat" selected="@(Model.Filter.ChatLieu == mat)">@mat</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Màu sắc</label>
+                <select class="form-control" name="MauSac">
+                    <option value="">-- Tất cả --</option>
+                    @foreach (var col in Model.MauSacs)
+                    {
+                        <option value="@col" selected="@(Model.Filter.MauSac == col)">@col</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Sắp xếp</label>
+                <select class="form-control" name="SapXep">
+                    <option value="">Mới nhất</option>
+                    <option value="gia-tang" selected="@(Model.Filter.SapXep == "gia-tang")">Giá tăng dần</option>
+                    <option value="gia-giam" selected="@(Model.Filter.SapXep == "gia-giam")">Giá giảm dần</option>
+                    <option value="ten-az" selected="@(Model.Filter.SapXep == "ten-az")">Tên A-Z</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer;">
+                    <input type="checkbox" name="ChiCo3D" value="true" checked="@Model.Filter.ChiCo3D" />
+                    Chỉ hiển thị sản phẩm có 3D
+                </label>
+            </div>
+            <div style="display:flex;gap:8px;">
+                <button type="submit" class="btn btn-primary" style="flex:1;">Áp dụng</button>
+                <a asp-action="Index" class="btn btn-outline">Xóa lọc</a>
+            </div>
+        </form>
+    </aside>
+
+    <div>
+        @if (Model.SanPhams.Count == 0)
+        {
+            <div class="panel">
+                <p>Không tìm thấy sản phẩm nào khớp bộ lọc hiện tại.</p>
+                <a asp-action="Index" class="btn btn-primary">Xem tất cả sản phẩm</a>
+            </div>
+        }
+        else
+        {
+            <div class="product-grid">
+                @foreach (var sp in Model.SanPhams)
+                {
+                    <partial name="_ProductCard" model="sp" />
+                }
+            </div>
+        }
+    </div>
+</div>

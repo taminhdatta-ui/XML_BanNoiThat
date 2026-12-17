@@ -1,0 +1,156 @@
+@using System.Text.Json
+@model Website_BánNộiThất_XML.Models.AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Bảng điều khiển quản trị";
+    decimal maxCatRev = Model.DoanhThuTheoDanhMuc.Count > 0 ? Math.Max(1m, Model.DoanhThuTheoDanhMuc.Max(x => x.DoanhThu)) : 1m;
+}
+
+<partial name="_AdminNav" />
+
+<div class="kpi-grid">
+    <div class="kpi-card"><span>Tổng doanh thu</span><strong>@Model.TongDoanhThu.ToString("N0") đ</strong></div>
+    <div class="kpi-card"><span>Tổng đơn hàng</span><strong>@Model.TongDonHang (@Model.DonChoXacNhan chờ)</strong></div>
+    <div class="kpi-card"><span>Tổng sản phẩm</span><strong>@Model.TongSanPham</strong></div>
+    <div class="kpi-card"><span>Nhân viên</span><strong>@Model.TongNhanVien</strong></div>
+</div>
+
+<div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+        <h3 style="margin:0;color:var(--green-900);">Biểu đồ doanh thu theo ngày</h3>
+        <a asp-action="BaoCao" class="btn btn-primary btn-sm">Xem báo cáo chi tiết (4 biểu đồ) →</a>
+    </div>
+    <div style="height:260px;position:relative;">
+        <canvas id="dashRevenueChart"></canvas>
+    </div>
+</div>
+
+<div class="split-2">
+    <div class="panel">
+        <h3 style="margin-top:0;color:var(--green-900);">Doanh thu theo danh mục</h3>
+        @foreach (var item in Model.DoanhThuTheoDanhMuc)
+        {
+            var pct = (int)Math.Round((item.DoanhThu / maxCatRev) * 100m);
+            <div style="margin-bottom:12px;">
+                <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:4px;">
+                    <strong>@item.Label (@item.SoLuong SP)</strong>
+                    <span>@item.DoanhThu.ToString("N0") đ</span>
+                </div>
+                <div style="height:10px;background:#ece7dc;border-radius:999px;overflow:hidden;">
+                    <div style="width:@pct%;height:100%;background:linear-gradient(90deg,#1B4332,#8C6239);"></div>
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="panel">
+        <h3 style="margin-top:0;color:var(--green-900);">Top sản phẩm bán chạy</h3>
+        <table class="data-table">
+            <thead>
+                <tr><th>Sản phẩm</th><th>SL</th><th>Doanh thu</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var sp in Model.DoanhThuTheoSanPham.Take(6))
+                {
+                    <tr>
+                        <td>@sp.Label</td>
+                        <td>@sp.SoLuong</td>
+                        <td><strong>@sp.DoanhThu.ToString("N0") đ</strong></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="split-2">
+    <div class="panel table-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+            <h3 style="margin:0;color:var(--green-900);">Quản lý nhân viên (@Model.TongNhanVien)</h3>
+            <a asp-action="NhanVien" class="btn btn-primary btn-sm">Thêm / Quản lý nhân viên →</a>
+        </div>
+        <table class="data-table">
+            <thead>
+                <tr><th>Họ tên</th><th>Tài khoản</th><th>Vai trò</th><th>Trạng thái</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var nv in Model.DanhSachNhanVien)
+                {
+                    <tr>
+                        <td><strong>@(string.IsNullOrWhiteSpace(nv.HoTen) ? nv.TenDangNhap : nv.HoTen)</strong></td>
+                        <td><code>@nv.TenDangNhap</code></td>
+                        <td><span class="badge @(nv.VaiTro == "Admin" ? "badge-wood" : "badge-green")">@nv.VaiTro</span></td>
+                        <td><span class="badge @(nv.TrangThai == "Khóa" ? "badge-danger" : "badge-green")">@nv.TrangThai</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px;">
+            <h3 style="margin:0;color:var(--green-900);">Ứng dụng 12 XML trong quản lý</h3>
+            <a asp-action="UngDung12" class="btn btn-wood btn-sm">Mở Ứng dụng 12 →</a>
+        </div>
+        <p style="font-size:13.5px;color:var(--muted);margin-top:0;">
+            Khởi tạo CSDL SQL Server / MySQL, xuất báo cáo doanh thu <code>BaoCaoBanHang.xml</code> biến đổi qua <code>BaoCaoTemplate.xslt</code> thành HTML in ấn, và truy cập nhanh 12 bài thực hành XML.
+        </p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a asp-action="UngDung12" class="btn btn-primary btn-sm">Báo cáo XML + XSLT (Bài 12)</a>
+            <a asp-action="XuatBaoCaoXml" class="btn btn-outline btn-sm">Tải XML</a>
+            <a asp-action="XuatBaoCaoHtml" target="_blank" class="btn btn-outline btn-sm">Xem HTML (XSLT)</a>
+            <a asp-controller="Xml" asp-action="Bai11" class="btn btn-outline btn-sm">Đồng bộ SQL ↔ MySQL</a>
+            <a asp-controller="Xml" asp-action="Index" class="btn btn-outline btn-sm">Tất cả 12 ứng dụng XML</a>
+        </div>
+    </div>
+</div>
+
+<div class="panel table-wrap">
+    <h3 style="margin-top:0;color:var(--green-900);">Đơn hàng gần đây</h3>
+    <table class="data-table">
+        <thead>
+            <tr><th>Mã ĐH</th><th>Khách hàng</th><th>SĐT</th><th>Ngày đặt</th><th>Tổng tiền</th><th>Trạng thái</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var dh in Model.DonHangGanDay)
+            {
+                <tr>
+                    <td>#DH@(dh.MaDonHang)</td>
+                    <td>@dh.TenKhachHang</td>
+                    <td>@dh.SoDienThoai</td>
+                    <td>@dh.NgayDat.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td><strong>@dh.TongTien.ToString("N0") đ</strong></td>
+                    <td><span class="badge badge-green">@dh.TrangThai</span></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script src="~/lib/chartjs/chart.umd.min.js"></script>
+    <script>
+        (function () {
+            const labels = @Html.Raw(JsonSerializer.Serialize(Model.DoanhThuTheoNgay.Select(x => x.Label)));
+            const rev = @Html.Raw(JsonSerializer.Serialize(Model.DoanhThuTheoNgay.Select(x => x.DoanhThu)));
+            const orders = @Html.Raw(JsonSerializer.Serialize(Model.DoanhThuTheoNgay.Select(x => x.SoDon)));
+            new Chart(document.getElementById('dashRevenueChart'), {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        { label: 'Doanh thu (VNĐ)', data: rev, backgroundColor: 'rgba(27,67,50,0.82)', borderRadius: 6, yAxisID: 'y' },
+                        { label: 'Số đơn', data: orders, type: 'line', borderColor: '#8C6239', backgroundColor: '#8C6239', tension: 0.3, yAxisID: 'y1' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true, ticks: { callback: v => Number(v).toLocaleString('vi-VN') + ' đ' } },
+                        y1: { beginAtZero: true, position: 'right', grid: { drawOnChartArea: false }, ticks: { stepSize: 1 } }
+                    }
+                }
+            });
+        })();
+    </script>
+}

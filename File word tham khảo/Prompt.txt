@@ -1,0 +1,473 @@
+# XÂY DỰNG PROJECT XML – WEBSITE BÁN NỘI THẤT 3D VÀ CHATBOT
+
+## 1. Vai trò
+
+Bạn là Senior Full-stack Developer, có kinh nghiệm xây dựng ứng dụng ASP.NET Core MVC, C#, SQL Server, MySQL, XML, LINQ to XML, XSLT và thiết kế website thương mại điện tử.
+
+Tôi cung cấp file báo cáo tham khảo:
+
+**2415053122242.docx**
+
+Hãy đọc và phân tích toàn bộ file báo cáo này trước khi bắt đầu lập trình.
+
+Báo cáo là tài liệu tham khảo về:
+- Cấu trúc project.
+- Cách tổ chức thư mục.
+- Kiến trúc MVC.
+- Cách sử dụng ADO.NET.
+- Các bài thực hành XML.
+- Cách chuyển đổi dữ liệu giữa CSDL, XML và HTML.
+- Cách trình bày chức năng và quy trình xây dựng ứng dụng.
+
+Không sao chép nguyên đề tài CINEMA trong báo cáo. Hãy chuyển đổi toàn bộ nghiệp vụ sang đề tài mới bên dưới.
+
+---
+
+## 2. Tên đề tài
+
+**Xây dựng website bán nội thất trực tuyến tích hợp công nghệ xem sản phẩm 3D và chatbot tư vấn khách hàng.**
+
+Tên website: **Nguyên Phát Furniture**
+
+Website phục vụ doanh nghiệp kinh doanh nội thất, cho phép khách hàng tìm kiếm, xem thông tin, trải nghiệm sản phẩm 3D, nhận tư vấn và đặt mua sản phẩm trực tuyến.
+
+Đây là project phục vụ môn học Công nghệ XML, vì vậy XML phải là một phần quan trọng trong hệ thống, không chỉ tạo một file XML mẫu để minh họa.
+
+---
+
+## 3. Công nghệ sử dụng
+
+Sử dụng các công nghệ tương tự báo cáo tham khảo:
+
+### Backend
+- C# 12.
+- .NET 10.
+- ASP.NET Core MVC.
+- Razor View.
+- ADO.NET thuần.
+- Microsoft.Data.SqlClient.
+- MySqlConnector.
+
+### Database
+- SQL Server là cơ sở dữ liệu chính.
+- MySQL là cơ sở dữ liệu phụ dùng cho bài thực hành đồng bộ dữ liệu.
+
+### XML
+- XmlDocument.
+- XPath.
+- XDocument.
+- XElement.
+- LINQ to XML.
+- DataSet.ReadXml().
+- DataSet.WriteXml().
+- XslCompiledTransform.
+- XSLT.
+
+### Frontend
+- HTML5.
+- CSS3.
+- JavaScript thuần.
+- Fetch API.
+- DOM.
+- Responsive Design.
+
+### 3D
+- Three.js.
+- GLTFLoader.
+- OrbitControls.
+- Mô hình sản phẩm định dạng GLB hoặc glTF.
+
+### Chatbot
+- Chatbot tư vấn sản phẩm nội thất.
+- Có thể sử dụng API AI nếu được cấu hình API Key.
+- Nếu chưa có API Key, phải có chế độ chatbot tư vấn theo dữ liệu sản phẩm trong CSDL.
+- Không để chatbot chỉ là giao diện giả lập không có chức năng.
+
+Không sử dụng Entity Framework Core. Hãy sử dụng ADO.NET như báo cáo tham khảo để phù hợp nội dung môn học.
+
+Không sử dụng framework CSS lớn nếu không cần thiết. Ưu tiên HTML, CSS và JavaScript thuần để dễ giải thích trong báo cáo.
+
+---
+
+## 4. Kiến trúc hệ thống
+
+Xây dựng theo mô hình ASP.NET Core MVC.
+
+Tổ chức các tầng:
+
+- Models: thực thể và ViewModel.
+- Data: kết nối CSDL, truy vấn và xử lý dữ liệu.
+- Services: xử lý nghiệp vụ và XML.
+- Controllers: điều hướng và xử lý request.
+- Views: giao diện Razor.
+- wwwroot: CSS, JavaScript, hình ảnh và mô hình 3D.
+- App_Data: file XML, XSLT và script SQL.
+
+Sử dụng ADO.NET để truy vấn SQL Server và MySQL.
+
+Tất cả câu lệnh SQL phải sử dụng parameterized query để tránh SQL Injection.
+
+Không viết toàn bộ logic vào Controller hoặc View.
+
+---
+
+## 5. Thiết kế cơ sở dữ liệu
+
+Thiết kế CSDL bán nội thất với các bảng chính:
+
+### DanhMuc
+- MaDanhMuc
+- TenDanhMuc
+- MoTa
+
+### SanPham
+- MaSanPham
+- TenSanPham
+- MaDanhMuc
+- MoTa
+- GiaBan
+- SoLuongTon
+- HinhAnh
+- Model3D
+- ChatLieu
+- KichThuoc
+- MauSac
+- TrangThai
+
+### KhachHang
+- MaKhachHang
+- HoTen
+- SoDienThoai
+- Email
+- DiaChi
+
+### DonHang
+- MaDonHang
+- MaKhachHang
+- NgayDat
+- TongTien
+- TrangThai
+
+### ChiTietDonHang
+- MaChiTiet
+- MaDonHang
+- MaSanPham
+- SoLuong
+- DonGia
+- ThanhTien
+
+### TaiKhoan
+- MaTaiKhoan
+- TenDangNhap
+- MatKhauHash
+- VaiTro
+
+Có thể bổ sung bảng cần thiết nếu phục vụ nghiệp vụ.
+
+Thiết lập khóa chính, khóa ngoại và dữ liệu mẫu.
+
+Tạo script SQL Server và MySQL riêng biệt.
+
+---
+
+## 6. Các chức năng website
+
+### 6.1. Khách hàng
+
+- Trang chủ.
+- Danh sách sản phẩm.
+- Danh mục nội thất.
+- Tìm kiếm sản phẩm.
+- Lọc theo danh mục, giá, chất liệu và màu sắc.
+- Xem chi tiết sản phẩm.
+- Xem hình ảnh sản phẩm.
+- Xem sản phẩm 3D.
+- Chatbot tư vấn nội thất.
+- Thêm sản phẩm vào giỏ hàng.
+- Đặt hàng.
+- Xem lịch sử đơn hàng.
+
+### 6.2. Quản trị viên
+
+- Đăng nhập quản trị.
+- Quản lý danh mục.
+- Quản lý sản phẩm.
+- Thêm, sửa, xóa sản phẩm.
+- Quản lý hình ảnh và đường dẫn mô hình 3D.
+- Quản lý khách hàng.
+- Quản lý đơn hàng.
+- Cập nhật trạng thái đơn hàng.
+- Thống kê doanh thu.
+- Xuất báo cáo XML.
+- Xuất báo cáo HTML.
+
+---
+
+## 7. Chức năng xem sản phẩm 3D
+
+Tích hợp Three.js để hiển thị mô hình nội thất 3D.
+
+Yêu cầu:
+- Hiển thị mô hình 3D trên trang chi tiết sản phẩm.
+- Có thể xoay mô hình bằng chuột.
+- Có thể phóng to, thu nhỏ.
+- Có thể di chuyển góc nhìn.
+- Có nút bật/tắt chế độ xem 3D.
+- Có thông báo khi sản phẩm chưa có mô hình 3D.
+- Đường dẫn mô hình 3D được lưu trong CSDL.
+
+Sử dụng mô hình GLB hoặc glTF.
+
+Tạo thư mục:
+
+wwwroot/models/
+
+Nếu chưa có mô hình 3D thật, hãy tạo dữ liệu mẫu và hướng dẫn thay thế bằng file GLB thật. Không tạo đường dẫn giả khiến chức năng báo thành công nhưng không hiển thị.
+
+---
+
+## 8. Chức năng chatbot
+
+Xây dựng chatbot tư vấn nội thất ở góc dưới bên phải website.
+
+Chatbot có thể:
+- Chào khách hàng.
+- Tư vấn sản phẩm theo nhu cầu.
+- Tìm sản phẩm theo tên.
+- Tìm sản phẩm theo danh mục.
+- Tư vấn theo ngân sách.
+- Trả lời thông tin giá, chất liệu, kích thước.
+- Gợi ý sản phẩm tương tự.
+- Hiển thị link đến trang chi tiết sản phẩm.
+
+Chatbot phải truy vấn dữ liệu sản phẩm thực tế từ CSDL.
+
+Nếu sử dụng AI API:
+- Lưu API Key trong User Secrets hoặc biến môi trường.
+- Không đưa API Key vào JavaScript hoặc GitHub.
+- Có chế độ dự phòng khi API không hoạt động.
+
+---
+
+## 9. Các bài thực hành XML cần tích hợp
+
+Hãy xây dựng các chức năng XML tương ứng với nội dung bài thực hành đã học.
+
+### Bài 1 – XmlDocument
+- Đọc file XML.
+- Hiển thị dữ liệu.
+- Tìm kiếm sản phẩm.
+- Thêm sản phẩm.
+- Cập nhật sản phẩm.
+- Xóa sản phẩm.
+- Lưu lại file XML.
+
+### Bài 2 – XML với giao diện
+Xây dựng giao diện quản lý dữ liệu sản phẩm bằng ASP.NET Core MVC.
+
+Hiển thị dữ liệu XML lên bảng HTML và hỗ trợ CRUD.
+
+### Bài 3 – SQL Server sang XML
+- Truy vấn dữ liệu sản phẩm từ SQL Server.
+- Chuyển dữ liệu sang XML.
+- Sử dụng câu lệnh FOR XML hoặc LINQ to XML.
+- Lưu thành file SanPham.xml.
+
+### Bài 4 – XML sang SQL Server
+- Đọc file XML.
+- Chuyển XML thành DataTable.
+- Đọc từng dòng dữ liệu.
+- Thêm hoặc cập nhật dữ liệu trong SQL Server.
+- Có thông báo kết quả.
+
+### Bài 5 – XDocument
+Sử dụng XDocument và XElement để:
+- Đọc dữ liệu sản phẩm.
+- Thêm sản phẩm.
+- Sửa sản phẩm.
+- Xóa sản phẩm.
+- Tìm kiếm sản phẩm.
+- Lọc theo danh mục.
+- Sắp xếp theo giá.
+
+### Bài 6 – LINQ to XML
+Tạo các file XML:
+- SanPham.xml.
+- DanhMuc.xml.
+- DonHang.xml.
+- ChiTietDonHang.xml.
+
+Sử dụng LINQ to XML để:
+- Truy vấn sản phẩm.
+- Kết hợp dữ liệu nhiều file XML.
+- Tính tổng giá trị đơn hàng.
+- Thống kê số lượng sản phẩm đã bán.
+- Hiển thị kết quả lên bảng HTML.
+
+### Bài 7 – XML sang HTML
+- Đọc dữ liệu sản phẩm XML.
+- Tạo báo cáo HTML.
+- Hiển thị danh sách sản phẩm dạng card.
+- Hiển thị hình ảnh, mã, tên, giá sản phẩm.
+- Lưu file SanPham.html.
+- Mở file HTML bằng trình duyệt.
+
+### Bài 8 – Live Search
+Xây dựng chức năng tìm kiếm sản phẩm trực tiếp.
+
+- Người dùng nhập từ khóa.
+- JavaScript gửi request bằng Fetch API.
+- Server đọc dữ liệu XML.
+- Tìm kiếm sản phẩm theo tên.
+- Trả về danh sách gợi ý.
+- Hiển thị kết quả ngay khi nhập.
+
+Không cần tải lại toàn bộ trang.
+
+### Bài 9 – SQL / MySQL sang XML
+- Truy vấn dữ liệu sản phẩm từ SQL Server hoặc MySQL.
+- Chuyển dữ liệu thành XML.
+- Lưu thành file XML.
+- Cho phép tải file XML.
+
+### Bài 10 – XML sang CSDL
+- Đọc file XML sản phẩm.
+- Kiểm tra dữ liệu.
+- Nhập dữ liệu vào SQL Server.
+- Báo lỗi nếu dữ liệu không hợp lệ.
+
+### Bài 11 – Đồng bộ hai CSDL bằng XML
+- Truy vấn dữ liệu từ SQL Server.
+- Xuất dữ liệu thành XML trung gian.
+- Đọc XML.
+- Nhập dữ liệu vào MySQL.
+- Hiển thị số bản ghi thêm mới, cập nhật và bỏ qua.
+- Có log quá trình đồng bộ.
+
+### Bài 12 – Báo cáo XML và XSLT
+Tạo báo cáo thống kê bán nội thất.
+
+Báo cáo gồm:
+- Thông tin doanh nghiệp.
+- Ngày xuất báo cáo.
+- Danh sách sản phẩm.
+- Số lượng đã bán.
+- Doanh thu từng sản phẩm.
+- Tổng doanh thu.
+
+Sử dụng:
+- XDocument.
+- XElement.
+- XslCompiledTransform.
+- XSLT.
+
+Xuất file:
+- BaoCaoBanHang.xml.
+- BaoCaoTemplate.xslt.
+- BaoCaoBanHang.html.
+
+HTML phải có giao diện đẹp, bảng dữ liệu rõ ràng và có thể in báo cáo.
+
+---
+
+## 10. Giao diện
+
+Thiết kế website nội thất hiện đại, chuyên nghiệp.
+
+Phong cách:
+- Màu xanh lá đậm kết hợp trắng và màu gỗ.
+- Bố cục thoáng.
+- Hình ảnh sản phẩm lớn.
+- Card sản phẩm.
+- Thanh điều hướng rõ ràng.
+- Responsive trên desktop, tablet và mobile.
+
+Trang chủ cần có:
+- Header.
+- Logo Nguyên Phát Furniture.
+- Thanh tìm kiếm.
+- Danh mục sản phẩm.
+- Banner nội thất.
+- Sản phẩm nổi bật.
+- Sản phẩm mới.
+- Khu vực chatbot.
+
+Trang chi tiết sản phẩm:
+- Hình ảnh.
+- Tên sản phẩm.
+- Giá.
+- Mô tả.
+- Chất liệu.
+- Kích thước.
+- Nút xem 3D.
+- Nút thêm vào giỏ hàng.
+
+---
+
+## 11. Cấu trúc thư mục đề xuất
+
+NguyênPhatFurniture/
+
+- Controllers/
+- Models/
+- Data/
+- Services/
+- Views/
+- wwwroot/
+  - css/
+  - js/
+  - images/
+  - models/
+- App_Data/
+  - Scripts/
+  - Xml/
+  - Xslt/
+  - Reports/
+- Program.cs
+- appsettings.json
+
+Tổ chức thêm các thư mục nếu cần nhưng phải giữ cấu trúc rõ ràng.
+
+---
+
+## 12. Yêu cầu khi thực hiện
+
+Không chỉ viết bản mô tả hoặc bản thiết kế.
+
+Hãy thực sự tạo project và các file code trong workspace.
+
+Thực hiện theo thứ tự:
+
+1. Đọc file báo cáo tham khảo.
+2. Phân tích cấu trúc và các bài XML.
+3. Tạo project ASP.NET Core MVC.
+4. Tạo CSDL và script SQL.
+5. Tạo dữ liệu mẫu.
+6. Xây dựng giao diện website.
+7. Xây dựng chức năng quản lý sản phẩm.
+8. Tích hợp xem sản phẩm 3D.
+9. Tích hợp chatbot.
+10. Xây dựng các chức năng XML từ bài 1 đến bài 12.
+11. Kiểm tra lỗi build.
+12. Kiểm tra các chức năng chính.
+13. Hoàn thiện README hướng dẫn chạy project.
+
+Ưu tiên code dễ hiểu, phù hợp sinh viên đang học C#, SQL và XML.
+
+Không tự ý bỏ các chức năng XML để tập trung vào giao diện.
+
+Không tạo các nút chỉ có giao diện mà không có xử lý.
+
+Không sử dụng dữ liệu giả trong các chức năng được yêu cầu truy vấn CSDL thực tế.
+
+Nếu có chức năng chưa thể hoàn thiện do thiếu API Key hoặc mô hình 3D, hãy tạo cơ chế dự phòng và ghi rõ cách cấu hình.
+
+Sau khi hoàn thành, hãy báo cáo:
+- Các chức năng đã hoàn thành.
+- Các file đã tạo.
+- Cách tạo CSDL.
+- Cách chạy project.
+- Cách kiểm tra từng bài XML.
+- Các chức năng cần cấu hình thêm.
+
+Bắt đầu bằng việc đọc file báo cáo tham khảo và kiểm tra workspace hiện tại. Nếu workspace đã có project, hãy tận dụng và chỉnh sửa thay vì tạo project trùng lặp.

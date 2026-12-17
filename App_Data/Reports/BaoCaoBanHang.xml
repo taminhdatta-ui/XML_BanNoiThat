@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<BaoCaoBanHang>
+  <DoanhNghiep>
+    <Ten>NGUYÊN PHÁT FURNITURE</Ten>
+    <DiaChi>48 Cao Thắng, Thanh Bình, Hải Châu, Đà Nẵng</DiaChi>
+    <DienThoai>0905 688 999</DienThoai>
+    <Website>https://nguyenphatfurniture.vn</Website>
+  </DoanhNghiep>
+  <NgayXuatBaoCao>17/12/2026 13:27</NgayXuatBaoCao>
+  <KyBaoCao>17/11/2026 – 17/12/2026</KyBaoCao>
+  <TongHop>
+    <TongDonHang>11</TongDonHang>
+    <TongSoLuongBan>26</TongSoLuongBan>
+    <TongDoanhThu>230650000</TongDoanhThu>
+  </TongHop>
+  <DanhSachSanPham>
+    <SanPham MaSanPham="8">
+      <TenSanPham>Sofa Nhung Hoàng Gia Velvet</TenSanPham>
+      <TenDanhMuc>Phòng khách</TenDanhMuc>
+      <DonGia>21500000</DonGia>
+      <SoLuongDaBan>2</SoLuongDaBan>
+      <TyTrongPhanTram>18.6</TyTrongPhanTram>
+      <DoanhThu>43000000</DoanhThu>
+    </SanPham>
+    <SanPham MaSanPham="9">
+      <TenSanPham>Sofa Da Bò Khung Gỗ Sồi</TenSanPham>
+      <TenDanhMuc>Phòng khách</TenDanhMuc>
+      <DonGia>28900000</DonGia>
+      <SoLuongDaBan>1</SoLuongDaBan>
+      <TyTrongPhanTram>12.5</TyTrongPhanTram>
+      <DoanhThu>28900000</DoanhThu>
+    </SanPham>
+    <SanPham MaSanPham="3">
+      <TenSanPham>Giường Ngủ Gỗ Óc Chó Verona</TenSanPham>
+      <TenDanhMuc>Phòng ngủ</TenDanhMuc>
+      <DonGia>24900000</DonGia>
+      <SoLuongDaBan>1</SoLuongDaBan>
+      <TyTrongPhanTram>10.8</TyTrongPhanTram>
+      <DoanhThu>24900000</DoanhThu>
+    </SanPham>
+    <SanPham MaSanPham="6">
+      <TenSanPham>Ghế Thư Giãn Classic Lounge</TenSanPham>
+      <TenDanhMuc>Ghế thư giãn &amp; Đọc sách</TenDanhMuc>
+      <DonGia>11900000</DonGia>
+      <SoLuongDaBan>2</SoLuongDaBan>
+      <TyTrongPhanTram>10.3</TyTrongPhanTram>
+      <DoanhThu>23800000</DoanhThu>
+    </SanPham>
+    <SanPham MaSanPham="10">
+      <TenSanPham>Ghế Bành Thư Giãn Sheen</TenSanPham>
+      <TenDanhMuc>Ghế thư giãn &amp; Đọc sách</TenDanhMuc>
+      <DonGia>7600000</DonGia>
+      <SoLuongDaBan>3</SoLuongDaBan>
+      <TyTrongPhanTram>9.9</TyTrongPhanTram>
+      <DoanhThu>22800000</DoanhThu>
+    </SanPham>
+    <SanPham MaSanPham="1">
+      <TenSanPham>Sofa Góc L Emerald Velvet</TenSanPham>
+      <TenDanhMuc>Phòng khách</TenDanhMuc>
+      <DonGia>18500000</DonGia>
+      <SoLuongDaBan>1</SoLuongDaBan>
+      <TyTrongPhanTram>8.0</TyTrongPhanTram>
+      <DoanhThu>18500000</DoanhThu>
+    </SanPham>
+    <SanPham MaSanPham="2">
+      <TenSanPham>Bàn Ăn Gỗ Sồi Nordic 6 Ghế</TenSanPham>
+      <TenDanhMuc>Phòng ăn</TenDanhMuc>
+      <DonGia>14200000</DonGia>
+      <SoLuongDaBan>1</SoLuongDaBan>
+      <TyTrongPhanTram>6.2</TyTrongPhanTram>
+      <DoanhThu>14200000</DoanhThu>
+    </SanPham>
+    <SanPham MaSanPham="16">
+      <TenSanPham>Kệ Sách Đứng 5 Tầng Forest</TenSanPham>
+      <TenDanhMuc>Tủ &amp; Kệ lưu trữ</TenDanhMuc>
+      <DonGia>3200000</DonGia>
+      <SoLuongDaBan>4</SoLuongDaBan>
+      <TyTrongPhanTram>5.5</TyTrongPhanTram>
+      <DoanhThu>12800000</DoanhThu>
+    </SanPham>
+    <SanPham MaSanPham="5">
+      <TenSanPham>Bàn Làm Việc Minimalist Oak</TenSanPham>
+      <TenDanhMuc>Phòng làm việc</TenDanhMuc>
+      <DonGia>5400000</DonGia>
+      <SoLuongDaBan>2</SoLuongDaBan>
+      <TyTrongPhanTram>4.7</TyTrongPhanTram>
+      <DoanhThu>10800000</DoanhThu>
+    </SanPham>
+    <SanPham MaSanPham="11">
+      <TenSanPham>Ghế Armchair Cổ Điển Damask</TenSanPham>
+      <TenDanhMuc>Ghế thư giãn &amp; Đọc sách</TenDanhMuc>
+      <DonGia>9400000</DonGia>
+      <SoLuongDaBan>1</SoLuongDaBan>
+      <TyTrongPhanTram>4.1</TyTrongPhanTram>
+      <DoanhThu>9400000</DoanhThu>
+    </SanPham>
+    <SanPham MaSanPham="4">
+      <TenSanPham>Kệ Tivi Bắc Âu Oslo</TenSanPham>
+      <TenDanhMuc>Phòng khách</TenDanhMuc>
+      <DonGia>6800000</DonGia>
+      <SoLuongDaBan>1</SoLuongDaBan>
+      <TyTrongPhanTram>2.9</TyTrongPhanTram>
+      <DoanhThu>6800000</DoanhThu>
+    </SanPham>
+    <SanPham MaSanPham="12">
+      <TenSanPham>Đèn Bàn Nghệ Thuật Iridescence</TenSanPham>
+      <TenDanhMuc>Đèn &amp; Decor nội thất</TenDanhMuc>
+      <DonGia>2950000</DonGia>
+      <SoLuongDaBan>2</SoLuongDaBan>
+      <TyTrongPhanTram>2.6</TyTrongPhanTram>
+      <DoanhThu>5900000</DoanhThu>
+    </SanPham>
+    <SanPham MaSanPham="14">
+      <TenSanPham>Cây Trang Trí Nội Thất Ceramic</TenSanPham>
+      <TenDanhMuc>Đèn &amp; Decor nội thất</TenDanhMuc>
+      <DonGia>1850000</DonGia>
+      <SoLuongDaBan>3</SoLuongDaBan>
+      <TyTrongPhanTram>2.4</TyTrongPhanTram>
+      <DoanhThu>5550000</DoanhThu>
+    </SanPham>
+    <SanPham MaSanPham="13">
+      <TenSanPham>Bình Hoa Thủy Tinh Pha Lê Decor</TenSanPham>
+      <TenDanhMuc>Đèn &amp; Decor nội thất</TenDanhMuc>
+      <DonGia>1650000</DonGia>
+      <SoLuongDaBan>2</SoLuongDaBan>
+      <TyTrongPhanTram>1.4</TyTrongPhanTram>
+      <DoanhThu>3300000</DoanhThu>
+    </SanPham>
+  </DanhSachSanPham>
+</BaoCaoBanHang>

@@ -1,0 +1,36 @@
+@{
+    ViewData["Title"] = "Trung tâm Công nghệ XML (12 bài thực hành)";
+    var items = new (int num, string title, string tech, string desc)[]
+    {
+        (1, "XmlDocument & XPath", "XmlDocument, SelectNodes, XPathNavigator", "Đọc SanPham.xml, duyệt cây DOM, thống kê phần tử/thuộc tính/độ sâu và truy vấn XPath."),
+        (2, "Quản lý XML qua giao diện", "XmlDocument CRUD (CreateElement, Save)", "Thêm, sửa, xóa, tìm kiếm sản phẩm trực tiếp trên SanPham.xml; nạp lại từ SQL Server."),
+        (3, "SQL Server → XML", "FOR XML PATH, SqlDataAdapter, DataSet.WriteXml", "Truy vấn dữ liệu từ SQL Server, xuất XML và lược đồ XSD từ DataSet."),
+        (4, "XML → SQL Server", "DataSet.ReadXml, DataTable, Upsert", "Đọc tệp XML vào DataSet/DataTable, duyệt từng dòng và thêm/cập nhật vào SQL Server."),
+        (5, "XDocument & XElement", "XDocument, XElement, LINQ", "Thêm, sửa, xóa, tìm kiếm, lọc theo danh mục và sắp xếp theo giá trên XML."),
+        (6, "LINQ to XML nhiều tệp", "Join, GroupBy, Sum, Count, Average", "Kết hợp 4 tệp SanPham, DanhMuc, DonHang, ChiTietDonHang để tính tổng đơn & thống kê bán."),
+        (7, "XML → HTML (Card sản phẩm)", "XslCompiledTransform, Process.Start", "Biến đổi XML thành trang HTML card sản phẩm và danh sách khách hàng, lưu & mở trình duyệt."),
+        (8, "Live Search trên XML", "Fetch API (AJAX), XDocument, DOM", "Gõ từ khóa không dấu để tìm nhanh sản phẩm từ SanPham.xml không tải lại trang."),
+        (9, "SQL Server / MySQL → XML", "DbProviderFactory, XElement, Download", "Chọn CSDL nguồn (SQL Server hoặc MySQL) và bảng dữ liệu để xuất và tải file XML."),
+        (10, "XML → CSDL có kiểm tra lỗi", "IFormFile, Validation, Transaction", "Tải lên hoặc dùng SanPhamMau.xml, kiểm tra tính hợp lệ từng dòng trước khi nhập SQL Server."),
+        (11, "Đồng bộ 2 CSDL qua XML", "SQL Server → XML → MySQL", "Xuất XML trung gian từ SQL Server, đối chiếu bản ghi (Thêm/Cập nhật/Bỏ qua) và đồng bộ sang MySQL."),
+        (12, "Khởi tạo CSDL & Báo cáo XSLT", "XDocument, XslCompiledTransform, XSLT", "Khởi tạo SQL Server / MySQL và xuất BaoCaoBanHang.xml → BaoCaoBanHang.html có thể in.")
+    };
+}
+
+<div class="panel" style="background:linear-gradient(135deg,#133124,#1B4332);color:#fff;">
+    <h1 style="margin:0 0 8px;">Trung tâm Công nghệ XML — Nguyên Phát Furniture</h1>
+    <p style="margin:0;color:#d6e4db;">Tích hợp đầy đủ 12 bài thực hành XML chạy trực tiếp trên dữ liệu thật của cửa hàng nội thất.</p>
+</div>
+
+<div class="xml-grid">
+    @foreach (var it in items)
+    {
+        <div class="xml-card">
+            <div class="xml-num">Bài @it.num</div>
+            <h3 style="margin:0;color:var(--green-900);font-size:18px;">@it.title</h3>
+            <span class="badge badge-green" style="align-self:start;">@it.tech</span>
+            <p style="margin:0;font-size:13.5px;color:var(--muted);flex:1;">@it.desc</p>
+            <a asp-action="@("Bai" + it.num)" class="btn btn-primary btn-sm" style="align-self:start;margin-top:6px;">Mở Bài @it.num →</a>
+        </div>
+    }
+</div>

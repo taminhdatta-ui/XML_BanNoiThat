@@ -1,0 +1,10 @@
+<div class="panel" style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <a class="btn btn-wood btn-sm" asp-controller="Xml" asp-action="Index">Trung tâm XML</a>
+        @for (int i = 1; i <= 12; i++)
+        {
+            var action = "Bai" + i;
+            <a class="btn btn-outline btn-sm" asp-controller="Xml" asp-action="@action">Bài @i</a>
+        }
+    </div>
+</div>

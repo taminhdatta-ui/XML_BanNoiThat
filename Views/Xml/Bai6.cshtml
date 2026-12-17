@@ -1,0 +1,45 @@
+@model List<Website_BánNộiThất_XML.Models.LinqQueryResult>
+@{
+    ViewData["Title"] = "Bài 6: LINQ to XML nhiều tệp";
+}
+
+<partial name="_XmlNav" />
+
+<div class="panel" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+    <div>
+        <h2 style="margin:0;color:var(--green-900);">Bài 6 — Truy vấn LINQ to XML kết hợp 4 tệp XML</h2>
+        <p style="margin:4px 0 0;color:var(--muted);">Các tệp: <code>SanPham.xml</code>, <code>DanhMuc.xml</code>, <code>DonHang.xml</code>, <code>ChiTietDonHang.xml</code>.</p>
+    </div>
+    <a asp-action="Bai6" asp-route-refresh="true" class="btn btn-wood btn-sm">Đồng bộ lại 4 tệp XML từ SQL Server</a>
+</div>
+
+@foreach (var q in Model)
+{
+    <div class="panel">
+        <h3 style="margin-top:0;color:var(--green-800);">@q.Title</h3>
+        <pre class="code-box" style="margin-bottom:14px;">@q.CodeSnippet</pre>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        @foreach (var col in q.Columns)
+                        {
+                            <th>@col</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var row in q.Rows)
+                    {
+                        <tr>
+                            @foreach (var cell in row)
+                            {
+                                <td>@cell</td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

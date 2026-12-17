@@ -1,0 +1,83 @@
+@model Website_BánNộiThất_XML.Models.SyncResultViewModel
+@{
+    ViewData["Title"] = "Bài 11: Đồng bộ 2 chiều SQL Server ↔ XML ↔ MySQL";
+    string direction = ViewBag.Direction ?? "SqlToMySql";
+}
+
+<partial name="_XmlNav" />
+
+<div class="panel">
+    <h2 style="margin-top:0;color:var(--green-900);">Bài 11 — Đồng bộ 2 chiều qua XML trung gian (@Model.SourceDb → XML → @Model.TargetDb)</h2>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px;">
+        <form method="get" asp-action="Bai11" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <select name="direction" class="form-control" style="width:270px;">
+                <option value="SqlToMySql" selected="@(direction == "SqlToMySql")">SQL Server → XML → MySQL</option>
+                <option value="MySqlToSql" selected="@(direction == "MySqlToSql")">MySQL → XML → SQL Server</option>
+            </select>
+            <select name="table" class="form-control" style="width:190px;">
+                @foreach (var tbl in new[] { "SanPham", "DanhMuc", "KhachHang", "DonHang", "ChiTietDonHang" })
+                {
+                    <option value="@tbl" selected="@(Model.TableName == tbl)">Bảng @tbl</option>
+                }
+            </select>
+            <button type="submit" class="btn btn-outline">Xem trước khác biệt</button>
+        </form>
+
+        <form asp-action="Bai11Execute" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="table" value="@Model.TableName" />
+            <input type="hidden" name="direction" value="@direction" />
+            <button type="submit" class="btn btn-primary">Thực hiện đồng bộ ngay</button>
+        </form>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.Error))
+    {
+        <div class="alert alert-danger">
+            <strong>Lỗi đồng bộ:</strong> @Model.Error<br />
+            <small>Hãy kiểm tra chuỗi kết nối <code>Database:MySql</code> trong <code>appsettings.json</code> và chạy khởi tạo MySQL tại Bài 12.</small>
+        </div>
+    }
+    else if (Model.Executed)
+    {
+        <div class="alert alert-success">
+            Đồng bộ bảng <strong>@Model.TableName</strong> (@Model.SourceDb → XML → @Model.TargetDb) hoàn tất trong <strong>@Model.ElapsedMs ms</strong>!
+        </div>
+    }
+
+    <div class="kpi-grid">
+        <div class="kpi-card"><span>Thêm mới</span><strong>@Model.AddedCount</strong></div>
+        <div class="kpi-card"><span>Cập nhật</span><strong>@Model.UpdatedCount</strong></div>
+        <div class="kpi-card"><span>Bỏ qua (đã khớp)</span><strong>@Model.SkippedCount</strong></div>
+        <div class="kpi-card"><span>Thời gian</span><strong>@Model.ElapsedMs ms</strong></div>
+    </div>
+
+    <div class="split-2">
+        <div>
+            <h4>Nhật ký quá trình đồng bộ (Log)</h4>
+            <pre class="code-box">@string.Join("\n", Model.Logs)</pre>
+
+            <h4>Tệp XML trung gian: <code>@Model.IntermediateXmlPath</code></h4>
+            <pre class="code-box">@Model.IntermediateXmlPreview</pre>
+        </div>
+        <div class="table-wrap">
+            <h4>Chi tiết đối chiếu (@Model.Diffs.Count bản ghi)</h4>
+            <table class="data-table">
+                <thead><tr><th>Khóa</th><th>Tên</th><th>Hành động</th><th>Chi tiết</th></tr></thead>
+                <tbody>
+                    @foreach (var d in Model.Diffs)
+                    {
+                        var cls = d.Action == "ThemMoi" ? "badge-green" : (d.Action == "CapNhat" ? "badge-wood" : "");
+                        <tr>
+                            <td>#@d.Key</td>
+                            <td>@d.Name</td>
+                            <td><span class="badge @cls">@d.Action</span></td>
+                            <td>@d.Detail</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

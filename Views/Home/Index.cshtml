@@ -1,0 +1,105 @@
+﻿@model Website_BánNộiThất_XML.Models.HomeViewModel
+@{
+    ViewData["Title"] = "Trang chủ";
+}
+
+@if (!Model.DbReady)
+{
+    <div class="panel">
+        <h2 style="color:#B91C1C;margin-top:0;">CSDL SQL Server chưa sẵn sàng</h2>
+        <p>Hệ thống chưa kết nối được tới cơ sở dữ liệu cấu hình trong <code>appsettings.json</code>.</p>
+        <div class="alert alert-danger">@Model.DbError</div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <form asp-controller="Xml" asp-action="Bai12InitDb" method="post">
+                <input type="hidden" name="kind" value="SqlServer" />
+                <button type="submit" class="btn btn-primary">Khởi tạo CSDL SQL Server ngay</button>
+            </form>
+            <a class="btn btn-outline" asp-controller="Xml" asp-action="Bai12">Mở trang hướng dẫn Bài 12</a>
+        </div>
+    </div>
+    return;
+}
+
+<section class="hero">
+    <div>
+        <span class="hero-tag">Bộ sưu tập 2026 • Xem nội thất 3D trực tiếp</span>
+        <h1>Kiến tạo không gian sống tinh tế cùng gỗ tự nhiên</h1>
+        <p>Nguyên Phát Furniture mang đến các thiết kế sofa, bàn ăn, giường ngủ chuẩn Bắc Âu &amp; hiện đại. Xoay xem mô hình 3D 360° trực tiếp trên trình duyệt và nhận tư vấn từ trợ lý thông minh.</p>
+        <div class="hero-actions">
+            <a class="btn btn-wood" asp-controller="SanPham" asp-action="Index">Khám phá sản phẩm</a>
+            <a class="btn btn-outline" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4);" asp-controller="SanPham" asp-action="Index" asp-route-ChiCo3D="true">Trải nghiệm 3D</a>
+            <a class="btn btn-outline" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.4);" asp-controller="Xml" asp-action="Index">Trung tâm XML (12 bài)</a>
+        </div>
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <strong>@Model.TongSanPham+</strong>
+                <span>Mẫu nội thất chọn lọc</span>
+            </div>
+            <div class="hero-stat">
+                <strong>@Model.TongMoHinh3D</strong>
+                <span>Mô hình 3D tương tác</span>
+            </div>
+            <div class="hero-stat">
+                <strong>@Model.TongDonHang+</strong>
+                <span>Đơn hàng đã phục vụ</span>
+            </div>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <img src="~/images/products/sofa-emerald.jpg" alt="Sofa Góc L Emerald Velvet" />
+        <div style="margin-top:10px;font-size:13px;color:#e6efe9;">
+            Sofa Góc L Emerald Velvet — Hỗ trợ xoay 3D &amp; đặt mua trực tuyến
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="section-head">
+        <div>
+            <h2>Danh mục nội thất</h2>
+            <p>Chọn không gian bạn đang hoàn thiện</p>
+        </div>
+        <a asp-controller="SanPham" asp-action="Index">Xem tất cả →</a>
+    </div>
+    <div class="cat-grid">
+        @foreach (var dm in Model.DanhMucs)
+        {
+            <a class="cat-card" asp-controller="SanPham" asp-action="Index" asp-route-MaDanhMuc="@dm.MaDanhMuc">
+                <h3>@dm.TenDanhMuc</h3>
+                <p>@dm.SoSanPham sản phẩm</p>
+            </a>
+        }
+    </div>
+</section>
+
+<section>
+    <div class="section-head">
+        <div>
+            <h2>Sản phẩm nổi bật</h2>
+            <p>Các thiết kế được khách hàng yêu thích nhất tại showroom</p>
+        </div>
+        <a asp-controller="SanPham" asp-action="Index">Xem tất cả →</a>
+    </div>
+    <div class="product-grid">
+        @foreach (var sp in Model.SanPhamNoiBat)
+        {
+            <partial name="_ProductCard" model="sp" />
+        }
+    </div>
+</section>
+
+<section>
+    <div class="section-head">
+        <div>
+            <h2>Sản phẩm mới ra mắt</h2>
+            <p>Cập nhật xu hướng nội thất gỗ tự nhiên &amp; tối giản</p>
+        </div>
+        <a asp-controller="SanPham" asp-action="Index">Xem tất cả →</a>
+    </div>
+    <div class="product-grid">
+        @foreach (var sp in Model.SanPhamMoi)
+        {
+            <partial name="_ProductCard" model="sp" />
+        }
+    </div>
+</section>

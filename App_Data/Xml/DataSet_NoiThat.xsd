@@ -1,0 +1,70 @@
+<?xml version="1.0" standalone="yes"?>
+<xs:schema id="NguyenPhatFurnitureDataSet" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+  <xs:element name="NguyenPhatFurnitureDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+    <xs:complexType>
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="DanhMuc">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MaDanhMuc" type="xs:int" minOccurs="0" />
+              <xs:element name="TenDanhMuc" type="xs:string" minOccurs="0" />
+              <xs:element name="MoTa" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="SanPham">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MaSanPham" type="xs:int" minOccurs="0" />
+              <xs:element name="TenSanPham" type="xs:string" minOccurs="0" />
+              <xs:element name="MaDanhMuc" type="xs:int" minOccurs="0" />
+              <xs:element name="MoTa" type="xs:string" minOccurs="0" />
+              <xs:element name="GiaBan" type="xs:decimal" minOccurs="0" />
+              <xs:element name="SoLuongTon" type="xs:int" minOccurs="0" />
+              <xs:element name="HinhAnh" type="xs:string" minOccurs="0" />
+              <xs:element name="Model3D" type="xs:string" minOccurs="0" />
+              <xs:element name="ChatLieu" type="xs:string" minOccurs="0" />
+              <xs:element name="KichThuoc" type="xs:string" minOccurs="0" />
+              <xs:element name="MauSac" type="xs:string" minOccurs="0" />
+              <xs:element name="TrangThai" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="KhachHang">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MaKhachHang" type="xs:int" minOccurs="0" />
+              <xs:element name="HoTen" type="xs:string" minOccurs="0" />
+              <xs:element name="SoDienThoai" type="xs:string" minOccurs="0" />
+              <xs:element name="Email" type="xs:string" minOccurs="0" />
+              <xs:element name="DiaChi" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="DonHang">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MaDonHang" type="xs:int" minOccurs="0" />
+              <xs:element name="MaKhachHang" type="xs:int" minOccurs="0" />
+              <xs:element name="NgayDat" type="xs:dateTime" minOccurs="0" />
+              <xs:element name="TongTien" type="xs:decimal" minOccurs="0" />
+              <xs:element name="TrangThai" type="xs:string" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="ChiTietDonHang">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="MaChiTiet" type="xs:int" minOccurs="0" />
+              <xs:element name="MaDonHang" type="xs:int" minOccurs="0" />
+              <xs:element name="MaSanPham" type="xs:int" minOccurs="0" />
+              <xs:element name="SoLuong" type="xs:int" minOccurs="0" />
+              <xs:element name="DonGia" type="xs:decimal" minOccurs="0" />
+              <xs:element name="ThanhTien" type="xs:decimal" minOccurs="0" />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

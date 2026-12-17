@@ -1,0 +1,110 @@
+@model List<Website_BánNộiThất_XML.Models.SanPham>
+@{
+    ViewData["Title"] = "Bài 5: XDocument & XElement";
+    var danhMucs = ViewBag.DanhMucs as List<Website_BánNộiThất_XML.Models.DanhMuc> ?? new();
+    var edit = ViewBag.EditProduct as Website_BánNộiThất_XML.Models.SanPham ?? new Website_BánNộiThất_XML.Models.SanPham();
+}
+
+<partial name="_XmlNav" />
+
+<div class="panel">
+    <h2 style="margin-top:0;color:var(--green-900);">Bài 5 — Thao tác dữ liệu bằng XDocument &amp; XElement (Thêm, Sửa, Xóa, Lọc, Sắp xếp)</h2>
+    <form method="get" asp-action="Bai5" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;">
+        <div class="form-group" style="margin:0;flex:1;min-width:200px;">
+            <label class="form-label">Tìm kiếm</label>
+            <input name="keyword" value="@ViewBag.Keyword" class="form-control" placeholder="Tên, chất liệu, màu..." />
+        </div>
+        <div class="form-group" style="margin:0;width:200px;">
+            <label class="form-label">Lọc theo danh mục</label>
+            <select name="maDanhMuc" class="form-control">
+                <option value="">-- Tất cả --</option>
+                @foreach (var dm in danhMucs)
+                {
+                    <option value="@dm.MaDanhMuc" selected="@(ViewBag.MaDanhMuc != null && (int)ViewBag.MaDanhMuc == dm.MaDanhMuc)">@dm.TenDanhMuc</option>
+                }
+            </select>
+        </div>
+        <div class="form-group" style="margin:0;width:180px;">
+            <label class="form-label">Sắp xếp theo giá</label>
+            <select name="sortBy" class="form-control">
+                <option value="">Mặc định</option>
+                <option value="gia-tang" selected="@((string?)ViewBag.SortBy == "gia-tang")">Giá tăng dần</option>
+                <option value="gia-giam" selected="@((string?)ViewBag.SortBy == "gia-giam")">Giá giảm dần</option>
+                <option value="ten" selected="@((string?)ViewBag.SortBy == "ten")">Tên A-Z</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Lọc &amp; Sắp xếp</button>
+    </form>
+</div>
+
+<div class="split-2">
+    <div class="panel">
+        <h3 style="margin-top:0;">@(edit.MaSanPham > 0 ? $"Sửa #SP{edit.MaSanPham} (XDocument)" : "Thêm sản phẩm (XElement)")</h3>
+        <form asp-action="Bai5Save" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="MaSanPham" value="@edit.MaSanPham" />
+            <div class="form-group">
+                <label class="form-label">Tên sản phẩm *</label>
+                <input name="TenSanPham" value="@edit.TenSanPham" class="form-control" required />
+            </div>
+            <div class="split-2">
+                <div class="form-group">
+                    <label class="form-label">Danh mục</label>
+                    <select name="MaDanhMuc" class="form-control">
+                        @foreach (var dm in danhMucs)
+                        {
+                            <option value="@dm.MaDanhMuc" selected="@(edit.MaDanhMuc == dm.MaDanhMuc)">@dm.TenDanhMuc</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Giá bán *</label>
+                    <input type="number" name="GiaBan" value="@(edit.GiaBan > 0 ? edit.GiaBan : 4500000)" class="form-control" required />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Tồn kho</label>
+                    <input type="number" name="SoLuongTon" value="@(edit.SoLuongTon > 0 ? edit.SoLuongTon : 10)" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Chất liệu</label>
+                    <input name="ChatLieu" value="@edit.ChatLieu" class="form-control" />
+                </div>
+            </div>
+            <div style="display:flex;gap:8px;">
+                <button type="submit" class="btn btn-primary">Lưu bằng XDocument</button>
+                @if (edit.MaSanPham > 0)
+                {
+                    <a asp-action="Bai5" class="btn btn-outline">Hủy</a>
+                }
+            </div>
+        </form>
+    </div>
+
+    <div class="panel table-wrap">
+        <h3 style="margin-top:0;">Danh sách sản phẩm trong XML (@Model.Count)</h3>
+        <table class="data-table">
+            <thead>
+                <tr><th>Mã</th><th>Tên sản phẩm</th><th>Danh mục</th><th>Giá bán</th><th></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var sp in Model)
+                {
+                    <tr>
+                        <td>#@sp.MaSanPham</td>
+                        <td><strong>@sp.TenSanPham</strong></td>
+                        <td>@sp.TenDanhMuc</td>
+                        <td><strong>@sp.GiaBan.ToString("N0") đ</strong></td>
+                        <td style="white-space:nowrap;">
+                            <a asp-action="Bai5" asp-route-editId="@sp.MaSanPham" class="btn btn-outline btn-sm">Sửa</a>
+                            <form asp-action="Bai5Delete" method="post" style="display:inline;" onsubmit="return confirm('Xóa sản phẩm này?');">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@sp.MaSanPham" />
+                                <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

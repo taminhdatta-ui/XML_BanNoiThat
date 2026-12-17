@@ -1,0 +1,29 @@
+@model Website_BánNộiThất_XML.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Đăng nhập quản trị";
+}
+
+<div class="panel" style="max-width:440px;margin:26px auto;">
+    <h2 style="margin-top:0;color:var(--green-900);">Đăng nhập Quản trị viên</h2>
+    <p style="font-size:13px;color:var(--muted);">Tài khoản mẫu: <code>admin</code> / <code>admin123</code> hoặc <code>nhanvien</code> / <code>nv123</code></p>
+    <form asp-action="Login" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+        <div class="form-group">
+            <label class="form-label">Tên đăng nhập</label>
+            <input asp-for="TenDangNhap" class="form-control" autocomplete="username" />
+            <span asp-validation-for="TenDangNhap" class="text-danger"></span>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Mật khẩu</label>
+            <input asp-for="MatKhau" type="password" class="form-control" autocomplete="current-password" />
+            <span asp-validation-for="MatKhau" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Đăng nhập</button>
+    </form>
+    <div style="margin-top:14px;text-align:center;font-size:13.5px;color:var(--muted);">
+        Chưa có tài khoản?
+        <a asp-controller="Account" asp-action="Register" style="color:var(--green-900);font-weight:600;">Đăng ký ngay</a>
+    </div>
+</div>

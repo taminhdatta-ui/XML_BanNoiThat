@@ -1,0 +1,34 @@
+@{
+    ViewData["Title"] = "Bài 3: SQL Server sang XML";
+    var selected = ViewBag.SelectedTables as string[] ?? Array.Empty<string>();
+}
+
+<partial name="_XmlNav" />
+
+<div class="panel">
+    <h2 style="margin-top:0;color:var(--green-900);">Bài 3 — Xuất dữ liệu từ SQL Server sang XML (FOR XML &amp; DataSet.WriteXml)</h2>
+    <p>Đã xuất tổng cộng <strong>@ViewBag.TotalRows dòng</strong> từ SQL Server và lưu <code>SanPham.xml</code>, <code>DataSet_NoiThat.xml</code>, <code>DataSet_NoiThat.xsd</code>.</p>
+
+    <form method="get" asp-action="Bai3" style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-bottom:16px;">
+        @foreach (var tbl in Website_BánNộiThất_XML.Data.TableDefs.OrderedForExport)
+        {
+            <label style="display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14px;">
+                <input type="checkbox" name="tables" value="@tbl" checked="@selected.Contains(tbl)" /> @tbl
+            </label>
+        }
+        <button type="submit" class="btn btn-primary btn-sm">Xuất lại XML &amp; XSD</button>
+        <a asp-action="DownloadXml" asp-route-file="SanPham.xml" class="btn btn-wood btn-sm">Tải SanPham.xml</a>
+        <a asp-action="DownloadXml" asp-route-file="DataSet_NoiThat.xml" class="btn btn-outline btn-sm">Tải DataSet_NoiThat.xml</a>
+    </form>
+
+    <div class="split-2">
+        <div>
+            <h4>1. SanPham.xml (Sinh bằng SQL Server <code>FOR XML PATH</code>)</h4>
+            <pre class="code-box">@ViewBag.ForXmlPreview</pre>
+        </div>
+        <div>
+            <h4>2. DataSet_NoiThat.xml (Sinh bằng <code>SqlDataAdapter + DataSet.WriteXml</code>)</h4>
+            <pre class="code-box">@ViewBag.DataSetPreview</pre>
+        </div>
+    </div>
+</div>

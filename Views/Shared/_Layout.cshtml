@@ -1,0 +1,147 @@
+﻿@using System.Text.Json
+@using Website_BánNộiThất_XML.Models
+@{
+    var cartJson = Context.Session.GetString("NPF_CART");
+    var cartCount = 0;
+    if (!string.IsNullOrEmpty(cartJson))
+    {
+        var items = JsonSerializer.Deserialize<List<CartItem>>(cartJson);
+        cartCount = items?.Sum(x => x.SoLuong) ?? 0;
+    }
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Nguyên Phát Furniture</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="topbar">
+        <div class="container topbar-inner">
+            <span>Showroom: 48 Cao Thắng, Hải Châu, Đà Nẵng • Hotline: 0905 688 999</span>
+            <span>ASP.NET Core MVC • ADO.NET • XML / LINQ to XML / XSLT • Trải nghiệm 3D</span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <rect width="36" height="36" rx="10" fill="#1B4332"/>
+                    <path d="M9 22V14C9 12.3 10.3 11 12 11H24C25.7 11 27 12.3 27 14V22" stroke="#F3DFC8" stroke-width="2.2" stroke-linecap="round"/>
+                    <rect x="7" y="19" width="22" height="6" rx="2.5" fill="#B08968"/>
+                    <path d="M11 25V28M25 25V28" stroke="#F3DFC8" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>
+                <div>
+                    Nguyên Phát Furniture
+                    <span class="brand-sub">Nội thất gỗ &amp; Trải nghiệm 3D</span>
+                </div>
+            </a>
+
+            <div class="header-search">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="headerLiveSearch" placeholder="Tìm sofa, bàn ăn, gỗ óc chó (XML Live Search)..." autocomplete="off" />
+                <div id="headerLiveDropdown" class="live-dropdown"></div>
+            </div>
+
+            <button class="mobile-toggle" type="button" onclick="toggleMobileNav()">☰</button>
+
+            <nav class="nav-links" id="mainNavLinks">
+                <a class="nav-link" asp-controller="Home" asp-action="Index">Trang chủ</a>
+                <a class="nav-link" asp-controller="SanPham" asp-action="Index">Sản phẩm</a>
+                <a class="nav-link" asp-controller="DonHang" asp-action="Index">Đơn hàng</a>
+                <a class="nav-link" asp-controller="Xml" asp-action="Index">Trung tâm XML</a>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    @if (User.IsInRole("Admin") || User.IsInRole("NhanVien"))
+                    {
+                        <a class="nav-link" asp-controller="Admin" asp-action="Index">Quản trị</a>
+                    }
+                    <span class="nav-link" style="color:var(--green-900);font-weight:600;">👤 @User.Identity.Name</span>
+                    <a class="nav-link" asp-controller="Account" asp-action="Logout" style="color:#b42318;">Đăng xuất</a>
+                }
+                else
+                {
+                    <a class="nav-link" asp-controller="Account" asp-action="Login">Đăng nhập</a>
+                    <a class="nav-link" asp-controller="Account" asp-action="Register">Đăng ký</a>
+                }
+                <a class="nav-cart" asp-controller="GioHang" asp-action="Index">
+                    🛒 Giỏ <span id="navCartBadge" class="cart-badge">@cartCount</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding-top:20px;">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">@TempData["Success"]</div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">@TempData["Error"]</div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-grid">
+            <div>
+                <h4>NGUYÊN PHÁT FURNITURE</h4>
+                <p>Hệ thống kinh doanh nội thất trực tuyến tích hợp công nghệ xem sản phẩm 3D (Three.js GLB), Chatbot tư vấn theo CSDL thực tế và phân hệ 12 bài thực hành Công nghệ XML.</p>
+            </div>
+            <div>
+                <h4>Khám phá</h4>
+                <div><a asp-controller="SanPham" asp-action="Index">Tất cả sản phẩm</a></div>
+                <div><a asp-controller="SanPham" asp-action="Index" asp-route-ChiCo3D="true">Sản phẩm có mô hình 3D</a></div>
+                <div><a asp-controller="DonHang" asp-action="Index">Tra cứu lịch sử đơn hàng</a></div>
+                <div><a asp-controller="Admin" asp-action="Index">Trang quản trị viên</a></div>
+            </div>
+            <div>
+                <h4>Trung tâm Công nghệ XML</h4>
+                <div><a asp-controller="Xml" asp-action="Index">Tổng hợp 12 bài thực hành XML</a></div>
+                <div><a asp-controller="Xml" asp-action="Bai8">Bài 8: Live Search trên XML</a></div>
+                <div><a asp-controller="Xml" asp-action="Bai11">Bài 11: Đồng bộ SQL Server ↔ MySQL</a></div>
+                <div><a asp-controller="Xml" asp-action="Bai12">Bài 12: Báo cáo doanh thu XSLT</a></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Chatbot Tư vấn Nội thất -->
+    <button type="button" id="chatbotLauncher" class="chatbot-launcher">
+        💬 Tư vấn nội thất
+    </button>
+
+    <div id="chatbotBox" class="chatbot-box" aria-live="polite">
+        <div class="chatbot-head">
+            <div>
+                <strong>Trợ lý Nguyên Phát Furniture</strong>
+                <small>Tư vấn từ dữ liệu kho thực tế</small>
+            </div>
+            <button type="button" id="chatbotClose" class="chatbot-close" aria-label="Đóng">&times;</button>
+        </div>
+        <div id="chatbotMessages" class="chatbot-messages">
+            <div class="chat-msg chat-bot">Xin chào anh/chị! Em là trợ lý tư vấn của <strong>Nguyên Phát Furniture</strong>. Anh/chị cần tìm nội thất theo phòng, chất liệu gỗ hay mức ngân sách nào ạ?</div>
+        </div>
+        <div class="chat-chips">
+            <button type="button" class="chat-chip" data-q="Tư vấn sofa dưới 20 triệu">Sofa dưới 20tr</button>
+            <button type="button" class="chat-chip" data-q="Sản phẩm nào có xem 3D?">Có xem 3D</button>
+            <button type="button" class="chat-chip" data-q="Bàn ăn gỗ sồi kích thước bao nhiêu?">Bàn ăn gỗ sồi</button>
+            <button type="button" class="chat-chip" data-q="Gợi ý nội thất phòng ngủ">Phòng ngủ</button>
+        </div>
+        <form id="chatbotForm" class="chatbot-form">
+            <input type="text" id="chatbotInput" placeholder="Nhập câu hỏi tư vấn..." autocomplete="off" />
+            <button type="submit" class="btn btn-primary btn-sm">Gửi</button>
+        </form>
+    </div>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/chatbot.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

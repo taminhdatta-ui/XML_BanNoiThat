@@ -1,0 +1,17 @@
+<div class="panel" style="padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-outline btn-sm" asp-controller="Admin" asp-action="Index">Tổng quan</a>
+        <a class="btn btn-primary btn-sm" asp-controller="Admin" asp-action="BaoCao">📊 Báo cáo doanh thu</a>
+        <a class="btn btn-outline btn-sm" asp-controller="Admin" asp-action="SanPham">Sản phẩm &amp; 3D</a>
+        <a class="btn btn-outline btn-sm" asp-controller="Admin" asp-action="DanhMuc">Danh mục</a>
+        <a class="btn btn-outline btn-sm" asp-controller="Admin" asp-action="DonHang">Đơn hàng</a>
+        <a class="btn btn-outline btn-sm" asp-controller="Admin" asp-action="NhanVien">Nhân viên</a>
+        <a class="btn btn-wood btn-sm" asp-controller="Admin" asp-action="UngDung12">Ứng dụng 12 XML</a>
+        <a class="btn btn-outline btn-sm" asp-controller="Admin" asp-action="XuatBaoCaoXml">Xuất XML</a>
+        <a class="btn btn-primary btn-sm" asp-controller="Admin" asp-action="XuatBaoCaoHtml" target="_blank">Xuất HTML (XSLT)</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px;font-size:13px;">
+        <span>Xin chào, <strong>@User.Identity?.Name</strong></span>
+        <a asp-controller="Admin" asp-action="Logout" class="btn btn-danger btn-sm">Đăng xuất</a>
+    </div>
+</div>

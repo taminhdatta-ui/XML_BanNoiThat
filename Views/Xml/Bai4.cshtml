@@ -1,0 +1,44 @@
+@{
+    ViewData["Title"] = "Bài 4: XML sang SQL Server";
+}
+
+<partial name="_XmlNav" />
+
+<div class="panel">
+    <h2 style="margin-top:0;color:var(--green-900);">Bài 4 — Đọc tệp XML bằng DataSet.ReadXml() &amp; Cập nhật SQL Server</h2>
+    <p>Đọc tệp XML vào <code>DataSet</code>, duyệt từng dòng <code>DataTable</code> để thêm mới (INSERT) hoặc cập nhật (UPDATE) vào SQL Server trong một giao dịch.</p>
+
+    <form asp-action="Bai4Run" method="post" enctype="multipart/form-data" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px;">
+        @Html.AntiForgeryToken()
+        <input type="file" name="xmlFile" accept=".xml" class="form-control" style="max-width:340px;" />
+        <button type="submit" class="btn btn-primary">Thực thi DataSet.ReadXml → SQL Server</button>
+    </form>
+
+    @if (ViewBag.Executed == true)
+    {
+        <div class="alert alert-success">
+            <strong>Hoàn tất!</strong> Thêm mới: <strong>@ViewBag.Added</strong> • Cập nhật: <strong>@ViewBag.Updated</strong> • Giữ nguyên: <strong>@ViewBag.Skipped</strong>
+        </div>
+        @if (ViewBag.Details is List<string> details)
+        {
+            <ul>
+                @foreach (var d in details)
+                {
+                    <li>@d</li>
+                }
+            </ul>
+        }
+        @if (ViewBag.Errors is List<string> errs && errs.Count > 0)
+        {
+            <div class="alert alert-danger">
+                @foreach (var e in errs)
+                {
+                    <div>@e</div>
+                }
+            </div>
+        }
+    }
+
+    <h4>Nội dung nguồn đang đọc: <code>@ViewBag.XmlPath</code></h4>
+    <pre class="code-box">@ViewBag.XmlPreview</pre>
+</div>

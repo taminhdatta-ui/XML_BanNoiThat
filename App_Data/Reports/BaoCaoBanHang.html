@@ -1,0 +1,255 @@
+﻿<html lang="vi">
+  <head>
+    <META http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta charset="utf-8">
+    <title>Báo Cáo Doanh Thu - Nguyên Phát Furniture</title>
+    <style>
+          * { box-sizing: border-box; }
+          body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f1ea; color: #1f2937; margin: 0; padding: 32px; }
+          .sheet { max-width: 1080px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 36px; box-shadow: 0 10px 30px rgba(27,67,50,.1); border: 1px solid #e5dfd5; }
+          .top { display: flex; justify-content: space-between; gap: 20px; border-bottom: 3px solid #1B4332; padding-bottom: 20px; margin-bottom: 24px; }
+          .brand { font-size: 24px; font-weight: 800; color: #1B4332; letter-spacing: .4px; }
+          .sub { color: #52606d; font-size: 13px; margin-top: 4px; line-height: 1.5; }
+          .report-title { text-align: right; }
+          .report-title h1 { margin: 0; font-size: 22px; color: #8C6239; text-transform: uppercase; }
+          .report-title p { margin: 6px 0 0; font-size: 13px; color: #4b5563; }
+          .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+          .kpi { background: #f8f6f0; border: 1px solid #e5dfd5; border-left: 4px solid #1B4332; border-radius: 10px; padding: 14px 16px; }
+          .kpi-label { font-size: 12px; color: #6b7280; text-transform: uppercase; font-weight: 600; }
+          .kpi-val { font-size: 20px; font-weight: 800; color: #1B4332; margin-top: 6px; }
+          table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+          th { background: #1B4332; color: #fff; padding: 12px; font-size: 13px; text-align: left; }
+          th.num, td.num { text-align: right; }
+          td { padding: 11px 12px; border-bottom: 1px solid #ece7dc; font-size: 14px; }
+          tr:nth-child(even) td { background: #faf8f4; }
+          .bar-bg { width: 110px; height: 8px; background: #e5dfd5; border-radius: 99px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 8px; }
+          .bar-fill { height: 100%; background: linear-gradient(90deg, #1B4332, #8C6239); }
+          tfoot td { background: #eef5f0 !important; font-weight: 800; color: #1B4332; border-top: 2px solid #1B4332; font-size: 15px; }
+          .actions { margin-top: 26px; display: flex; justify-content: space-between; align-items: center; }
+          .btn-print { background: #1B4332; color: #fff; border: none; padding: 11px 22px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+          .sign { text-align: right; font-size: 13px; color: #4b5563; }
+          @media print {
+            body { background: #fff; padding: 0; }
+            .sheet { box-shadow: none; border: none; padding: 12px; }
+            .btn-print { display: none; }
+          }
+        </style>
+  </head>
+  <body>
+    <div class="sheet">
+      <div class="top">
+        <div>
+          <div class="brand">NGUYÊN PHÁT FURNITURE</div>
+          <div class="sub">
+                Địa chỉ: 48 Cao Thắng, Thanh Bình, Hải Châu, Đà Nẵng<br>
+                Hotline: 0905 688 999 • Website: https://nguyenphatfurniture.vn</div>
+        </div>
+        <div class="report-title">
+          <h1>Báo Cáo Thống Kê Bán Nội Thất</h1>
+          <p>Ngày xuất: <strong>17/12/2026 13:27</strong></p>
+          <p>Kỳ thống kê: 17/11/2026 – 17/12/2026</p>
+        </div>
+      </div>
+      <div class="kpis">
+        <div class="kpi">
+          <div class="kpi-label">Tổng đơn hàng</div>
+          <div class="kpi-val">11</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Tổng số lượng bán</div>
+          <div class="kpi-val">26 sản phẩm</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Số mặt hàng phát sinh</div>
+          <div class="kpi-val">14</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Tổng doanh thu</div>
+          <div class="kpi-val">230,650,000 đ</div>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>STT</th>
+            <th>Mã SP</th>
+            <th>Tên sản phẩm</th>
+            <th>Danh mục</th>
+            <th class="num">Đơn giá TB</th>
+            <th class="num">SL đã bán</th>
+            <th class="num">Tỷ trọng</th>
+            <th class="num">Doanh thu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>#SP8</td>
+            <td><strong>Sofa Nhung Hoàng Gia Velvet</strong></td>
+            <td>Phòng khách</td>
+            <td class="num">21,500,000 đ</td>
+            <td class="num">2</td>
+            <td class="num"><span class="bar-bg"><span class="bar-fill" style="width: 18.6%;"></span></span>18.6%
+                  </td>
+            <td class="num"><strong>43,000,000 đ</strong></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>#SP9</td>
+            <td><strong>Sofa Da Bò Khung Gỗ Sồi</strong></td>
+            <td>Phòng khách</td>
+            <td class="num">28,900,000 đ</td>
+            <td class="num">1</td>
+            <td class="num"><span class="bar-bg"><span class="bar-fill" style="width: 12.5%;"></span></span>12.5%
+                  </td>
+            <td class="num"><strong>28,900,000 đ</strong></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>#SP3</td>
+            <td><strong>Giường Ngủ Gỗ Óc Chó Verona</strong></td>
+            <td>Phòng ngủ</td>
+            <td class="num">24,900,000 đ</td>
+            <td class="num">1</td>
+            <td class="num"><span class="bar-bg"><span class="bar-fill" style="width: 10.8%;"></span></span>10.8%
+                  </td>
+            <td class="num"><strong>24,900,000 đ</strong></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>#SP6</td>
+            <td><strong>Ghế Thư Giãn Classic Lounge</strong></td>
+            <td>Ghế thư giãn &amp; Đọc sách</td>
+            <td class="num">11,900,000 đ</td>
+            <td class="num">2</td>
+            <td class="num"><span class="bar-bg"><span class="bar-fill" style="width: 10.3%;"></span></span>10.3%
+                  </td>
+            <td class="num"><strong>23,800,000 đ</strong></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>#SP10</td>
+            <td><strong>Ghế Bành Thư Giãn Sheen</strong></td>
+            <td>Ghế thư giãn &amp; Đọc sách</td>
+            <td class="num">7,600,000 đ</td>
+            <td class="num">3</td>
+            <td class="num"><span class="bar-bg"><span class="bar-fill" style="width: 9.9%;"></span></span>9.9%
+                  </td>
+            <td class="num"><strong>22,800,000 đ</strong></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>#SP1</td>
+            <td><strong>Sofa Góc L Emerald Velvet</strong></td>
+            <td>Phòng khách</td>
+            <td class="num">18,500,000 đ</td>
+            <td class="num">1</td>
+            <td class="num"><span class="bar-bg"><span class="bar-fill" style="width: 8.0%;"></span></span>8.0%
+                  </td>
+            <td class="num"><strong>18,500,000 đ</strong></td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>#SP2</td>
+            <td><strong>Bàn Ăn Gỗ Sồi Nordic 6 Ghế</strong></td>
+            <td>Phòng ăn</td>
+            <td class="num">14,200,000 đ</td>
+            <td class="num">1</td>
+            <td class="num"><span class="bar-bg"><span class="bar-fill" style="width: 6.2%;"></span></span>6.2%
+                  </td>
+            <td class="num"><strong>14,200,000 đ</strong></td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>#SP16</td>
+            <td><strong>Kệ Sách Đứng 5 Tầng Forest</strong></td>
+            <td>Tủ &amp; Kệ lưu trữ</td>
+            <td class="num">3,200,000 đ</td>
+            <td class="num">4</td>
+            <td class="num"><span class="bar-bg"><span class="bar-fill" style="width: 5.5%;"></span></span>5.5%
+                  </td>
+            <td class="num"><strong>12,800,000 đ</strong></td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>#SP5</td>
+            <td><strong>Bàn Làm Việc Minimalist Oak</strong></td>
+            <td>Phòng làm việc</td>
+            <td class="num">5,400,000 đ</td>
+            <td class="num">2</td>
+            <td class="num"><span class="bar-bg"><span class="bar-fill" style="width: 4.7%;"></span></span>4.7%
+                  </td>
+            <td class="num"><strong>10,800,000 đ</strong></td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>#SP11</td>
+            <td><strong>Ghế Armchair Cổ Điển Damask</strong></td>
+            <td>Ghế thư giãn &amp; Đọc sách</td>
+            <td class="num">9,400,000 đ</td>
+            <td class="num">1</td>
+            <td class="num"><span class="bar-bg"><span class="bar-fill" style="width: 4.1%;"></span></span>4.1%
+                  </td>
+            <td class="num"><strong>9,400,000 đ</strong></td>
+          </tr>
+          <tr>
+            <td>11</td>
+            <td>#SP4</td>
+            <td><strong>Kệ Tivi Bắc Âu Oslo</strong></td>
+            <td>Phòng khách</td>
+            <td class="num">6,800,000 đ</td>
+            <td class="num">1</td>
+            <td class="num"><span class="bar-bg"><span class="bar-fill" style="width: 2.9%;"></span></span>2.9%
+                  </td>
+            <td class="num"><strong>6,800,000 đ</strong></td>
+          </tr>
+          <tr>
+            <td>12</td>
+            <td>#SP12</td>
+            <td><strong>Đèn Bàn Nghệ Thuật Iridescence</strong></td>
+            <td>Đèn &amp; Decor nội thất</td>
+            <td class="num">2,950,000 đ</td>
+            <td class="num">2</td>
+            <td class="num"><span class="bar-bg"><span class="bar-fill" style="width: 2.6%;"></span></span>2.6%
+                  </td>
+            <td class="num"><strong>5,900,000 đ</strong></td>
+          </tr>
+          <tr>
+            <td>13</td>
+            <td>#SP14</td>
+            <td><strong>Cây Trang Trí Nội Thất Ceramic</strong></td>
+            <td>Đèn &amp; Decor nội thất</td>
+            <td class="num">1,850,000 đ</td>
+            <td class="num">3</td>
+            <td class="num"><span class="bar-bg"><span class="bar-fill" style="width: 2.4%;"></span></span>2.4%
+                  </td>
+            <td class="num"><strong>5,550,000 đ</strong></td>
+          </tr>
+          <tr>
+            <td>14</td>
+            <td>#SP13</td>
+            <td><strong>Bình Hoa Thủy Tinh Pha Lê Decor</strong></td>
+            <td>Đèn &amp; Decor nội thất</td>
+            <td class="num">1,650,000 đ</td>
+            <td class="num">2</td>
+            <td class="num"><span class="bar-bg"><span class="bar-fill" style="width: 1.4%;"></span></span>1.4%
+                  </td>
+            <td class="num"><strong>3,300,000 đ</strong></td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="5">TỔNG CỘNG DOANH THU BÁN HÀNG</td>
+            <td class="num">26</td>
+            <td class="num">100%</td>
+            <td class="num">230,650,000 đ</td>
+          </tr>
+        </tfoot>
+      </table>
+      <div class="actions"><button class="btn-print" onclick="window.print()">In báo cáo</button><div class="sign">
+              Người lập báo cáo: <strong>Hệ thống Nguyên Phát Furniture XML</strong><br>
+              Tạo từ: <code>BaoCaoBanHang.xml</code> + <code>BaoCaoTemplate.xslt</code></div>
+      </div>
+    </div>
+  </body>
+</html>

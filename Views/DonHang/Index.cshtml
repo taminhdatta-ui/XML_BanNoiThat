@@ -1,0 +1,57 @@
+@model Website_BánNộiThất_XML.Models.OrderHistoryViewModel
+@{
+    ViewData["Title"] = "Lịch sử đơn hàng";
+}
+
+<div class="panel">
+    <h2 style="margin-top:0;color:var(--green-900);">Tra cứu lịch sử đơn hàng</h2>
+    <form method="get" asp-action="Index" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;">
+        <div class="form-group" style="margin:0;flex:1;min-width:220px;">
+            <label class="form-label">Số điện thoại</label>
+            <input name="soDienThoai" value="@Model.SoDienThoai" class="form-control" placeholder="Ví dụ: 0905123456" />
+        </div>
+        <div class="form-group" style="margin:0;width:180px;">
+            <label class="form-label">Mã đơn hàng</label>
+            <input type="number" name="maDonHang" value="@Model.MaDonHang" class="form-control" placeholder="VD: 1" />
+        </div>
+        <button type="submit" class="btn btn-primary">Tra cứu</button>
+        <a asp-action="Index" class="btn btn-outline">Đơn gần đây</a>
+    </form>
+</div>
+
+@if (Model.DonHangs.Count == 0)
+{
+    <div class="panel">Không tìm thấy đơn hàng nào khớp thông tin tra cứu.</div>
+}
+else
+{
+    <div class="panel table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Mã ĐH</th>
+                    <th>Khách hàng</th>
+                    <th>SĐT</th>
+                    <th>Ngày đặt</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var dh in Model.DonHangs)
+                {
+                    <tr>
+                        <td><strong>#DH@(dh.MaDonHang)</strong></td>
+                        <td>@dh.TenKhachHang</td>
+                        <td>@dh.SoDienThoai</td>
+                        <td>@dh.NgayDat.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td><strong>@dh.TongTien.ToString("N0") đ</strong></td>
+                        <td><span class="badge badge-green">@dh.TrangThai</span></td>
+                        <td><a asp-action="ChiTiet" asp-route-id="@dh.MaDonHang" class="btn btn-outline btn-sm">Chi tiết</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<SanPhams>
+  <SanPham MaSanPham="101">
+    <TenSanPham>Đôn Sofa Tròn Vải Bố</TenSanPham>
+    <MaDanhMuc>6</MaDanhMuc>
+    <MoTa>Đôn ngồi nhỏ gọn bọc vải bố cao cấp, chân gỗ sồi tự nhiên.</MoTa>
+    <GiaBan>1450000</GiaBan>
+    <SoLuongTon>18</SoLuongTon>
+    <HinhAnh>/images/products/ghe-thu-gian.svg</HinhAnh>
+    <Model3D></Model3D>
+    <ChatLieu>Gỗ Sồi &amp; Vải Bố</ChatLieu>
+    <KichThuoc>45 x 45 x 42 cm</KichThuoc>
+    <MauSac>Xanh Rêu</MauSac>
+    <TrangThai>Mới</TrangThai>
+  </SanPham>
+  <SanPham MaSanPham="102">
+    <TenSanPham>Bàn Console Hành Lang Timber</TenSanPham>
+    <MaDanhMuc>1</MaDanhMuc>
+    <MoTa>Bàn console thanh lịch đặt sảnh hoặc sau sofa, 2 hộc kéo tiện dụng.</MoTa>
+    <GiaBan>4250000</GiaBan>
+    <SoLuongTon>9</SoLuongTon>
+    <HinhAnh>/images/products/ke-tivi-oslo.svg</HinhAnh>
+    <Model3D>/models/ke-tivi-bac-au.glb</Model3D>
+    <ChatLieu>Gỗ Tần Bì</ChatLieu>
+    <KichThuoc>120 x 35 x 78 cm</KichThuoc>
+    <MauSac>Nâu Sồi</MauSac>
+    <TrangThai>Đang bán</TrangThai>
+  </SanPham>
+</SanPhams>

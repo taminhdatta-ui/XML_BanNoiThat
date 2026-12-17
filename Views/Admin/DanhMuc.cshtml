@@ -1,0 +1,62 @@
+@model List<Website_BánNộiThất_XML.Models.DanhMuc>
+@{
+    ViewData["Title"] = "Quản lý danh mục";
+    var edit = ViewBag.EditItem as Website_BánNộiThất_XML.Models.DanhMuc ?? new Website_BánNộiThất_XML.Models.DanhMuc();
+}
+
+<partial name="_AdminNav" />
+
+<div class="split-2">
+    <div class="panel">
+        <h3 style="margin-top:0;">@(edit.MaDanhMuc > 0 ? $"Sửa danh mục #{edit.MaDanhMuc}" : "Thêm danh mục mới")</h3>
+        <form asp-action="LuuDanhMuc" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="MaDanhMuc" value="@edit.MaDanhMuc" />
+            <div class="form-group">
+                <label class="form-label">Tên danh mục *</label>
+                <input name="TenDanhMuc" value="@edit.TenDanhMuc" class="form-control" required />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Mô tả</label>
+                <textarea name="MoTa" class="form-control" rows="3">@edit.MoTa</textarea>
+            </div>
+            <div style="display:flex;gap:8px;">
+                <button type="submit" class="btn btn-primary">Lưu danh mục</button>
+                @if (edit.MaDanhMuc > 0)
+                {
+                    <a asp-action="DanhMuc" class="btn btn-outline">Hủy sửa</a>
+                }
+            </div>
+        </form>
+    </div>
+
+    <div class="panel table-wrap">
+        <h3 style="margin-top:0;">Danh sách danh mục (@Model.Count)</h3>
+        <table class="data-table">
+            <thead>
+                <tr><th>Mã</th><th>Tên danh mục</th><th>Số SP</th><th>Thao tác</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var dm in Model)
+                {
+                    <tr>
+                        <td>#@dm.MaDanhMuc</td>
+                        <td>
+                            <strong>@dm.TenDanhMuc</strong>
+                            <div style="font-size:12px;color:var(--muted);">@dm.MoTa</div>
+                        </td>
+                        <td>@dm.SoSanPham</td>
+                        <td style="white-space:nowrap;">
+                            <a asp-action="DanhMuc" asp-route-editId="@dm.MaDanhMuc" class="btn btn-outline btn-sm">Sửa</a>
+                            <form asp-action="XoaDanhMuc" method="post" style="display:inline;" onsubmit="return confirm('Xóa danh mục này?');">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@dm.MaDanhMuc" />
+                                <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

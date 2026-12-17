@@ -1,0 +1,211 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<SanPhams>
+  <SanPham MaSanPham="1">
+    <TenSanPham>Sofa Góc L Emerald Velvet</TenSanPham>
+    <MaDanhMuc>1</MaDanhMuc>
+    <MoTa>Sofa chữ L nệm mousse D40 đàn hồi cao, bọc vải nhung xanh rêu sang trọng, chân gỗ óc chó tự nhiên.</MoTa>
+    <GiaBan>18500000</GiaBan>
+    <SoLuongTon>14</SoLuongTon>
+    <HinhAnh>/images/products/sofa-emerald.jpg</HinhAnh>
+    <Model3D>/models/GlamVelvetSofa.glb</Model3D>
+    <ChatLieu>Gỗ Óc Chó &amp; Vải Nhung</ChatLieu>
+    <KichThuoc>260 x 165 x 82 cm</KichThuoc>
+    <MauSac>Xanh Rêu</MauSac>
+    <TrangThai>Nổi bật</TrangThai>
+  </SanPham>
+  <SanPham MaSanPham="2">
+    <TenSanPham>Bàn Ăn Gỗ Sồi Nordic 6 Ghế</TenSanPham>
+    <MaDanhMuc>2</MaDanhMuc>
+    <MoTa>Bộ bàn ăn 6 ghế chế tác từ gỗ sồi Nga nhập khẩu, xử lý chống mối mọt, giữ trọn vân gỗ ấm áp.</MoTa>
+    <GiaBan>14200000</GiaBan>
+    <SoLuongTon>10</SoLuongTon>
+    <HinhAnh>/images/products/ban-an-nordic.jpg</HinhAnh>
+    <Model3D>/models/ban-an-go-soi.glb</Model3D>
+    <ChatLieu>Gỗ Sồi Nga</ChatLieu>
+    <KichThuoc>180 x 90 x 75 cm</KichThuoc>
+    <MauSac>Vàng Sồi</MauSac>
+    <TrangThai>Nổi bật</TrangThai>
+  </SanPham>
+  <SanPham MaSanPham="3">
+    <TenSanPham>Giường Ngủ Gỗ Óc Chó Verona</TenSanPham>
+    <MaDanhMuc>3</MaDanhMuc>
+    <MoTa>Giường ngủ king size gỗ óc chó Bắc Mỹ kết hợp tựa đầu bọc nệm êm ái, kết cấu mộng gỗ chắc chắn.</MoTa>
+    <GiaBan>24900000</GiaBan>
+    <SoLuongTon>7</SoLuongTon>
+    <HinhAnh>/images/products/giuong-verona.jpg</HinhAnh>
+    <Model3D>/models/giuong-ngu-go-oc-cho.glb</Model3D>
+    <ChatLieu>Gỗ Óc Chó</ChatLieu>
+    <KichThuoc>200 x 180 x 105 cm</KichThuoc>
+    <MauSac>Nâu Óc Chó</MauSac>
+    <TrangThai>Nổi bật</TrangThai>
+  </SanPham>
+  <SanPham MaSanPham="4">
+    <TenSanPham>Kệ Tivi Bắc Âu Oslo</TenSanPham>
+    <MaDanhMuc>1</MaDanhMuc>
+    <MoTa>Kệ tivi 2m với 2 hộc tủ đóng mở giảm chấn và 2 ngăn mở tiện dụng cho phòng khách hiện đại.</MoTa>
+    <GiaBan>6800000</GiaBan>
+    <SoLuongTon>16</SoLuongTon>
+    <HinhAnh>/images/products/ke-tivi-oslo.jpg</HinhAnh>
+    <Model3D>/models/ke-tivi-bac-au.glb</Model3D>
+    <ChatLieu>Gỗ Sồi &amp; MDF Lõi Xanh</ChatLieu>
+    <KichThuoc>200 x 40 x 52 cm</KichThuoc>
+    <MauSac>Vàng Sồi</MauSac>
+    <TrangThai>Mới</TrangThai>
+  </SanPham>
+  <SanPham MaSanPham="5">
+    <TenSanPham>Bàn Làm Việc Minimalist Oak</TenSanPham>
+    <MaDanhMuc>4</MaDanhMuc>
+    <MoTa>Bàn làm việc 2 ngăn kéo giấu ray giảm chấn, mặt bàn rộng cho 2 màn hình, chân thép sơn tĩnh điện.</MoTa>
+    <GiaBan>5400000</GiaBan>
+    <SoLuongTon>22</SoLuongTon>
+    <HinhAnh>/images/products/ban-lam-viec-oak.jpg</HinhAnh>
+    <Model3D>/models/ban-lam-viec-minimal.glb</Model3D>
+    <ChatLieu>Gỗ Sồi &amp; Thép Sơn Tĩnh Điện</ChatLieu>
+    <KichThuoc>140 x 70 x 75 cm</KichThuoc>
+    <MauSac>Nâu Sồi</MauSac>
+    <TrangThai>Mới</TrangThai>
+  </SanPham>
+  <SanPham MaSanPham="6">
+    <TenSanPham>Ghế Thư Giãn Classic Lounge</TenSanPham>
+    <MaDanhMuc>6</MaDanhMuc>
+    <MoTa>Ghế thư giãn kèm đôn gác chân, vỏ gỗ óc chó uốn cong ép nhiệt kết hợp da bò tổng hợp cao cấp.</MoTa>
+    <GiaBan>11900000</GiaBan>
+    <SoLuongTon>10</SoLuongTon>
+    <HinhAnh>/images/products/ghe-thu-gian.jpg</HinhAnh>
+    <Model3D>/models/SheenChair.glb</Model3D>
+    <ChatLieu>Gỗ Óc Chó &amp; Da Cao Cấp</ChatLieu>
+    <KichThuoc>84 x 85 x 84 cm</KichThuoc>
+    <MauSac>Xanh Rêu</MauSac>
+    <TrangThai>Nổi bật</TrangThai>
+  </SanPham>
+  <SanPham MaSanPham="7">
+    <TenSanPham>Tủ Giày Thông Minh Heritage</TenSanPham>
+    <MaDanhMuc>5</MaDanhMuc>
+    <MoTa>Tủ giày gỗ óc chó 4 ngăn tay nắm đồng xước, tối ưu không gian lối vào căn hộ.</MoTa>
+    <GiaBan>4300000</GiaBan>
+    <SoLuongTon>18</SoLuongTon>
+    <HinhAnh>/images/products/tu-giay-heritage.jpg</HinhAnh>
+    <Model3D></Model3D>
+    <ChatLieu>Gỗ Óc Chó &amp; Đồng Thau</ChatLieu>
+    <KichThuoc>105 x 34 x 118 cm</KichThuoc>
+    <MauSac>Nâu Óc Chó</MauSac>
+    <TrangThai>Mới</TrangThai>
+  </SanPham>
+  <SanPham MaSanPham="8">
+    <TenSanPham>Sofa Nhung Hoàng Gia Velvet</TenSanPham>
+    <MaDanhMuc>1</MaDanhMuc>
+    <MoTa>Sofa văng 3 chỗ đường nét uốn lượn mềm mại, chất liệu nhung dệt cao cấp bắt sáng tự nhiên.</MoTa>
+    <GiaBan>21500000</GiaBan>
+    <SoLuongTon>8</SoLuongTon>
+    <HinhAnh>/images/products/sofa-velvet-khronos.jpg</HinhAnh>
+    <Model3D>/models/GlamVelvetSofa.glb</Model3D>
+    <ChatLieu>Vải Nhung Cao Cấp &amp; Gỗ Sồi</ChatLieu>
+    <KichThuoc>225 x 92 x 80 cm</KichThuoc>
+    <MauSac>Xanh Ngọc</MauSac>
+    <TrangThai>Nổi bật</TrangThai>
+  </SanPham>
+  <SanPham MaSanPham="9">
+    <TenSanPham>Sofa Da Bò Khung Gỗ Sồi</TenSanPham>
+    <MaDanhMuc>1</MaDanhMuc>
+    <MoTa>Sofa da bò thật kết hợp khung gỗ sồi chạm khắc tinh xảo, phù hợp biệt thự và phòng khách rộng.</MoTa>
+    <GiaBan>28900000</GiaBan>
+    <SoLuongTon>5</SoLuongTon>
+    <HinhAnh>/images/products/sofa-da-go-khronos.jpg</HinhAnh>
+    <Model3D>/models/SheenWoodLeatherSofa.glb</Model3D>
+    <ChatLieu>Gỗ Sồi &amp; Da Bò Ý</ChatLieu>
+    <KichThuoc>240 x 95 x 84 cm</KichThuoc>
+    <MauSac>Nâu Da Bò</MauSac>
+    <TrangThai>Đang bán</TrangThai>
+  </SanPham>
+  <SanPham MaSanPham="10">
+    <TenSanPham>Ghế Bành Thư Giãn Sheen</TenSanPham>
+    <MaDanhMuc>6</MaDanhMuc>
+    <MoTa>Ghế bành đơn phong cách Scandinavian, vải dệt mềm thoáng khí, tựa lưng ôm trọn cột sống.</MoTa>
+    <GiaBan>7600000</GiaBan>
+    <SoLuongTon>15</SoLuongTon>
+    <HinhAnh>/images/products/ghe-sheen-khronos.jpg</HinhAnh>
+    <Model3D>/models/SheenChair.glb</Model3D>
+    <ChatLieu>Vải Nỉ Bỉ &amp; Gỗ Tần Bì</ChatLieu>
+    <KichThuoc>78 x 82 x 86 cm</KichThuoc>
+    <MauSac>Xám Tro</MauSac>
+    <TrangThai>Mới</TrangThai>
+  </SanPham>
+  <SanPham MaSanPham="11">
+    <TenSanPham>Ghế Armchair Cổ Điển Damask</TenSanPham>
+    <MaDanhMuc>6</MaDanhMuc>
+    <MoTa>Ghế armchair họa tiết cổ điển sang trọng, khung gỗ tự nhiên chạm trổ thủ công.</MoTa>
+    <GiaBan>9400000</GiaBan>
+    <SoLuongTon>9</SoLuongTon>
+    <HinhAnh>/images/products/ghe-damask-khronos.jpg</HinhAnh>
+    <Model3D>/models/ChairDamaskPurplegold.glb</Model3D>
+    <ChatLieu>Gỗ Dẻ Gai &amp; Gấm Damask</ChatLieu>
+    <KichThuoc>74 x 78 x 96 cm</KichThuoc>
+    <MauSac>Tím Ánh Kim</MauSac>
+    <TrangThai>Đang bán</TrangThai>
+  </SanPham>
+  <SanPham MaSanPham="12">
+    <TenSanPham>Đèn Bàn Nghệ Thuật Iridescence</TenSanPham>
+    <MaDanhMuc>7</MaDanhMuc>
+    <MoTa>Đèn bàn trang trí chao thủy tinh ánh sắc kết hợp chân đồng tạo điểm nhấn ấm áp cho phòng ngủ.</MoTa>
+    <GiaBan>2950000</GiaBan>
+    <SoLuongTon>24</SoLuongTon>
+    <HinhAnh>/images/products/den-ban-khronos.jpg</HinhAnh>
+    <Model3D>/models/IridescenceLamp.glb</Model3D>
+    <ChatLieu>Thủy Tinh &amp; Đồng Thau</ChatLieu>
+    <KichThuoc>32 x 32 x 52 cm</KichThuoc>
+    <MauSac>Ánh Đồng</MauSac>
+    <TrangThai>Mới</TrangThai>
+  </SanPham>
+  <SanPham MaSanPham="13">
+    <TenSanPham>Bình Hoa Thủy Tinh Pha Lê Decor</TenSanPham>
+    <MaDanhMuc>7</MaDanhMuc>
+    <MoTa>Bình hoa thủy tinh trong suốt kèm cụm hoa trang trí đặt bàn ăn hoặc kệ console.</MoTa>
+    <GiaBan>1650000</GiaBan>
+    <SoLuongTon>30</SoLuongTon>
+    <HinhAnh>/images/products/binh-hoa-khronos.jpg</HinhAnh>
+    <Model3D>/models/GlassVaseFlowers.glb</Model3D>
+    <ChatLieu>Thủy Tinh Pha Lê</ChatLieu>
+    <KichThuoc>22 x 22 x 38 cm</KichThuoc>
+    <MauSac>Trong Suốt</MauSac>
+    <TrangThai>Đang bán</TrangThai>
+  </SanPham>
+  <SanPham MaSanPham="14">
+    <TenSanPham>Cây Trang Trí Nội Thất Ceramic</TenSanPham>
+    <MaDanhMuc>7</MaDanhMuc>
+    <MoTa>Chậu cây xanh trang trí phong thủy cho phòng khách và góc làm việc thêm sức sống.</MoTa>
+    <GiaBan>1850000</GiaBan>
+    <SoLuongTon>20</SoLuongTon>
+    <HinhAnh>/images/products/cay-canh-khronos.jpg</HinhAnh>
+    <Model3D>/models/DiffuseTransmissionPlant.glb</Model3D>
+    <ChatLieu>Gốm Sứ &amp; Lá Nhựa Cao Cấp</ChatLieu>
+    <KichThuoc>35 x 35 x 72 cm</KichThuoc>
+    <MauSac>Xanh Lá</MauSac>
+    <TrangThai>Đang bán</TrangThai>
+  </SanPham>
+  <SanPham MaSanPham="15">
+    <TenSanPham>Tủ Quần Áo Cánh Lùa Bamboo</TenSanPham>
+    <MaDanhMuc>3</MaDanhMuc>
+    <MoTa>Tủ quần áo 2 cánh lùa tiết kiệm diện tích, kết hợp nan mây đan thoáng khí và thanh treo nhôm.</MoTa>
+    <GiaBan>16500000</GiaBan>
+    <SoLuongTon>6</SoLuongTon>
+    <HinhAnh>/images/products/tu-quan-ao-bamboo.svg</HinhAnh>
+    <Model3D>/models/tu-quan-ao-canh-lua.glb</Model3D>
+    <ChatLieu>Gỗ Tần Bì &amp; Mây Tự Nhiên</ChatLieu>
+    <KichThuoc>180 x 60 x 210 cm</KichThuoc>
+    <MauSac>Nâu Sáng</MauSac>
+    <TrangThai>Đang bán</TrangThai>
+  </SanPham>
+  <SanPham MaSanPham="16">
+    <TenSanPham>Kệ Sách Đứng 5 Tầng Forest</TenSanPham>
+    <MaDanhMuc>5</MaDanhMuc>
+    <MoTa>Kệ sách 5 tầng khung thép sơn tĩnh điện xanh rêu kết hợp đợt gỗ cao su ghép thanh.</MoTa>
+    <GiaBan>3200000</GiaBan>
+    <SoLuongTon>24</SoLuongTon>
+    <HinhAnh>/images/products/ke-sach-forest.svg</HinhAnh>
+    <Model3D></Model3D>
+    <ChatLieu>Gỗ Cao Su &amp; Thép</ChatLieu>
+    <KichThuoc>80 x 30 x 175 cm</KichThuoc>
+    <MauSac>Xanh Rêu</MauSac>
+    <TrangThai>Đang bán</TrangThai>
+  </SanPham>
+</SanPhams>

@@ -1,0 +1,213 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<ChiTietDonHangs>
+  <ChiTietDonHang MaChiTiet="1">
+    <MaDonHang>1</MaDonHang>
+    <MaSanPham>1</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>18500000</DonGia>
+    <ThanhTien>18500000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="2">
+    <MaDonHang>1</MaDonHang>
+    <MaSanPham>12</MaSanPham>
+    <SoLuong>2</SoLuong>
+    <DonGia>2950000</DonGia>
+    <ThanhTien>5900000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="3">
+    <MaDonHang>2</MaDonHang>
+    <MaSanPham>2</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>14200000</DonGia>
+    <ThanhTien>14200000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="4">
+    <MaDonHang>2</MaDonHang>
+    <MaSanPham>13</MaSanPham>
+    <SoLuong>2</SoLuong>
+    <DonGia>1650000</DonGia>
+    <ThanhTien>3300000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="5">
+    <MaDonHang>3</MaDonHang>
+    <MaSanPham>3</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>24900000</DonGia>
+    <ThanhTien>24900000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="6">
+    <MaDonHang>4</MaDonHang>
+    <MaSanPham>4</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>6800000</DonGia>
+    <ThanhTien>6800000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="7">
+    <MaDonHang>4</MaDonHang>
+    <MaSanPham>6</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>11900000</DonGia>
+    <ThanhTien>11900000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="8">
+    <MaDonHang>5</MaDonHang>
+    <MaSanPham>15</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>16500000</DonGia>
+    <ThanhTien>16500000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="9">
+    <MaDonHang>6</MaDonHang>
+    <MaSanPham>5</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>5400000</DonGia>
+    <ThanhTien>5400000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="10">
+    <MaDonHang>6</MaDonHang>
+    <MaSanPham>7</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>4300000</DonGia>
+    <ThanhTien>4300000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="11">
+    <MaDonHang>7</MaDonHang>
+    <MaSanPham>8</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>21500000</DonGia>
+    <ThanhTien>21500000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="12">
+    <MaDonHang>7</MaDonHang>
+    <MaSanPham>14</MaSanPham>
+    <SoLuong>2</SoLuong>
+    <DonGia>1850000</DonGia>
+    <ThanhTien>3700000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="13">
+    <MaDonHang>8</MaDonHang>
+    <MaSanPham>9</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>28900000</DonGia>
+    <ThanhTien>28900000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="14">
+    <MaDonHang>9</MaDonHang>
+    <MaSanPham>10</MaSanPham>
+    <SoLuong>2</SoLuong>
+    <DonGia>7600000</DonGia>
+    <ThanhTien>15200000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="15">
+    <MaDonHang>9</MaDonHang>
+    <MaSanPham>12</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>2950000</DonGia>
+    <ThanhTien>2950000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="16">
+    <MaDonHang>10</MaDonHang>
+    <MaSanPham>11</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>9400000</DonGia>
+    <ThanhTien>9400000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="17">
+    <MaDonHang>10</MaDonHang>
+    <MaSanPham>16</MaSanPham>
+    <SoLuong>2</SoLuong>
+    <DonGia>3200000</DonGia>
+    <ThanhTien>6400000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="18">
+    <MaDonHang>11</MaDonHang>
+    <MaSanPham>1</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>18500000</DonGia>
+    <ThanhTien>18500000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="19">
+    <MaDonHang>11</MaDonHang>
+    <MaSanPham>13</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>1650000</DonGia>
+    <ThanhTien>1650000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="20">
+    <MaDonHang>12</MaDonHang>
+    <MaSanPham>3</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>24900000</DonGia>
+    <ThanhTien>24900000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="21">
+    <MaDonHang>12</MaDonHang>
+    <MaSanPham>12</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>2950000</DonGia>
+    <ThanhTien>2950000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="22">
+    <MaDonHang>13</MaDonHang>
+    <MaSanPham>2</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>14200000</DonGia>
+    <ThanhTien>14200000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="23">
+    <MaDonHang>13</MaDonHang>
+    <MaSanPham>4</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>6800000</DonGia>
+    <ThanhTien>6800000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="24">
+    <MaDonHang>14</MaDonHang>
+    <MaSanPham>6</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>11900000</DonGia>
+    <ThanhTien>11900000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="25">
+    <MaDonHang>14</MaDonHang>
+    <MaSanPham>14</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>1850000</DonGia>
+    <ThanhTien>1850000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="26">
+    <MaDonHang>15</MaDonHang>
+    <MaSanPham>5</MaSanPham>
+    <SoLuong>2</SoLuong>
+    <DonGia>5400000</DonGia>
+    <ThanhTien>10800000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="27">
+    <MaDonHang>15</MaDonHang>
+    <MaSanPham>16</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>3200000</DonGia>
+    <ThanhTien>3200000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="28">
+    <MaDonHang>16</MaDonHang>
+    <MaSanPham>8</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>21500000</DonGia>
+    <ThanhTien>21500000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="29">
+    <MaDonHang>16</MaDonHang>
+    <MaSanPham>10</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>7600000</DonGia>
+    <ThanhTien>7600000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang MaChiTiet="30">
+    <MaDonHang>16</MaDonHang>
+    <MaSanPham>13</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>1650000</DonGia>
+    <ThanhTien>1650000</ThanhTien>
+  </ChiTietDonHang>
+</ChiTietDonHangs>

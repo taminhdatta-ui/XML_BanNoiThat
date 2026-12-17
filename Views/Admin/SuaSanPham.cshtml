@@ -1,0 +1,90 @@
+@model Website_BánNộiThất_XML.Models.SanPham
+@{
+    ViewData["Title"] = Model.MaSanPham == 0 ? "Thêm sản phẩm" : $"Sửa sản phẩm #{Model.MaSanPham}";
+    var danhMucs = ViewBag.DanhMucs as List<Website_BánNộiThất_XML.Models.DanhMuc> ?? new();
+    var models3d = ViewBag.ExistingModels as List<string> ?? new();
+}
+
+<partial name="_AdminNav" />
+
+<div class="panel" style="max-width:860px;margin:0 auto;">
+    <h2 style="margin-top:0;color:var(--green-900);">@ViewData["Title"]</h2>
+    <form asp-action="SuaSanPham" method="post" enctype="multipart/form-data">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="MaSanPham" />
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="split-2">
+            <div class="form-group">
+                <label class="form-label">Tên sản phẩm *</label>
+                <input asp-for="TenSanPham" class="form-control" />
+                <span asp-validation-for="TenSanPham" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Danh mục *</label>
+                <select asp-for="MaDanhMuc" class="form-control">
+                    @foreach (var dm in danhMucs)
+                    {
+                        <option value="@dm.MaDanhMuc">@dm.TenDanhMuc</option>
+                    }
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Giá bán (VNĐ) *</label>
+                <input asp-for="GiaBan" type="number" class="form-control" />
+                <span asp-validation-for="GiaBan" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Số lượng tồn *</label>
+                <input asp-for="SoLuongTon" type="number" class="form-control" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Chất liệu</label>
+                <input asp-for="ChatLieu" class="form-control" placeholder="VD: Gỗ Óc Chó & Da Bò" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Kích thước</label>
+                <input asp-for="KichThuoc" class="form-control" placeholder="VD: 220 x 90 x 80 cm" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Màu sắc</label>
+                <input asp-for="MauSac" class="form-control" placeholder="VD: Xanh Rêu" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Trạng thái</label>
+                <select asp-for="TrangThai" class="form-control">
+                    <option value="Đang bán">Đang bán</option>
+                    <option value="Nổi bật">Nổi bật</option>
+                    <option value="Mới">Mới</option>
+                    <option value="Ngừng bán">Ngừng bán</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Đường dẫn hình ảnh</label>
+                <input asp-for="HinhAnh" class="form-control" placeholder="/images/products/sofa-emerald.svg" />
+                <input type="file" name="imageFile" accept=".png,.jpg,.jpeg,.webp,.svg" style="margin-top:6px;font-size:12px;" />
+            </div>
+            <div class="form-group">
+                <label class="form-label">Đường dẫn mô hình 3D (.glb / .gltf)</label>
+                <input asp-for="Model3D" list="glbModelsList" class="form-control" placeholder="/models/sofa-goc-l.glb (để trống nếu chưa có)" />
+                <datalist id="glbModelsList">
+                    @foreach (var m in models3d)
+                    {
+                        <option value="@m" />
+                    }
+                </datalist>
+                <input type="file" name="model3dFile" accept=".glb,.gltf" style="margin-top:6px;font-size:12px;" />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label">Mô tả chi tiết</label>
+            <textarea asp-for="MoTa" class="form-control" rows="4"></textarea>
+        </div>
+
+        <div style="display:flex;gap:10px;">
+            <button type="submit" class="btn btn-primary">Lưu sản phẩm</button>
+            <a asp-action="SanPham" class="btn btn-outline">Quay lại</a>
+        </div>
+    </form>
+</div>

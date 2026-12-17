@@ -1,0 +1,59 @@
+@model Website_BánNộiThất_XML.Models.XmlBai1ViewModel
+@{
+    ViewData["Title"] = "Bài 1: XmlDocument & XPath";
+}
+
+<partial name="_XmlNav" />
+
+<div class="panel">
+    <h2 style="margin-top:0;color:var(--green-900);">Bài 1 — Đọc tệp XML, duyệt cây DOM &amp; truy vấn XPath</h2>
+    <p style="color:var(--muted);">Tệp đang đọc: <code>@Model.FilePath</code></p>
+
+    <div class="kpi-grid">
+        <div class="kpi-card"><span>Tổng số Element</span><strong>@Model.TotalElements</strong></div>
+        <div class="kpi-card"><span>Tổng số Attribute</span><strong>@Model.TotalAttributes</strong></div>
+        <div class="kpi-card"><span>Độ sâu tối đa DOM</span><strong>@Model.MaxDepth</strong></div>
+        <div class="kpi-card"><span>Số sản phẩm</span><strong>@Model.Products.Count</strong></div>
+    </div>
+
+    @if (!string.IsNullOrEmpty(Model.Error))
+    {
+        <div class="alert alert-danger">@Model.Error</div>
+    }
+
+    <form method="get" asp-action="Bai1" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:16px;">
+        <div class="form-group" style="margin:0;flex:1;min-width:280px;">
+            <label class="form-label">Biểu thức XPath (SelectNodes)</label>
+            <input name="xpath" value="@Model.XPathQuery" class="form-control" />
+        </div>
+        <div class="form-group" style="margin:0;width:220px;">
+            <label class="form-label">Tìm sản phẩm</label>
+            <input name="keyword" value="@Model.SearchKeyword" class="form-control" placeholder="Từ khóa..." />
+        </div>
+        <button type="submit" class="btn btn-primary">Thực thi XPath</button>
+    </form>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+        <a asp-action="Bai1" asp-route-xpath="//SanPham[GiaBan >= 10000000]" class="btn btn-outline btn-sm">Giá ≥ 10 triệu</a>
+        <a asp-action="Bai1" asp-route-xpath="//SanPham[Model3D != '']" class="btn btn-outline btn-sm">Có mô hình 3D</a>
+        <a asp-action="Bai1" asp-route-xpath="//SanPham[contains(ChatLieu, 'Óc Chó')]" class="btn btn-outline btn-sm">Chất liệu Óc Chó</a>
+        <a asp-action="Bai1" asp-route-xpath="//SanPham/TenSanPham" class="btn btn-outline btn-sm">Chỉ lấy tên sản phẩm</a>
+    </div>
+
+    <div class="split-2">
+        <div>
+            <h4>Kết quả XPath (@Model.XPathMatchCount node khớp)</h4>
+            <pre class="code-box">@Model.XPathResultXml</pre>
+        </div>
+        <div>
+            <h4>Cấu trúc cây DOM (XmlNode)</h4>
+            <div class="code-box" style="max-height:360px;">
+                @foreach (var n in Model.Nodes)
+                {
+                    var indent = new string(' ', n.Depth * 3);
+                    <div>@indent&lt;@n.Name @n.Attributes&gt;@(string.IsNullOrEmpty(n.Value) ? "" : $" = {n.Value}")</div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

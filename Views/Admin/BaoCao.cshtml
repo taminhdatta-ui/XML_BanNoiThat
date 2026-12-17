@@ -1,0 +1,207 @@
+@using System.Text.Json
+@model Website_BánNộiThất_XML.Models.AdminRevenueReportViewModel
+@{
+    ViewData["Title"] = "Báo cáo doanh thu & Biểu đồ";
+}
+
+<partial name="_AdminNav" />
+
+<div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:14px;">
+        <div>
+            <h2 style="margin:0;color:var(--green-900);">Báo cáo thống kê &amp; Biểu đồ doanh thu</h2>
+            <p style="margin:4px 0 0;color:var(--muted);">Phân tích doanh thu theo ngày, danh mục, sản phẩm và trạng thái đơn hàng từ SQL Server.</p>
+        </div>
+        <form method="get" asp-action="BaoCao" style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;">
+            <div>
+                <label class="form-label">Từ ngày</label>
+                <input type="date" name="tuNgay" value="@Model.TuNgay.ToString("yyyy-MM-dd")" class="form-control" />
+            </div>
+            <div>
+                <label class="form-label">Đến ngày</label>
+                <input type="date" name="denNgay" value="@Model.DenNgay.ToString("yyyy-MM-dd")" class="form-control" />
+            </div>
+            <button type="submit" class="btn btn-primary">Lọc dữ liệu</button>
+            <a asp-action="XuatBaoCaoXml" class="btn btn-wood">Xuất XML</a>
+            <a asp-action="XuatBaoCaoHtml" target="_blank" class="btn btn-outline">Xuất HTML (XSLT)</a>
+            <button type="button" onclick="window.print()" class="btn btn-outline">In báo cáo</button>
+        </form>
+    </div>
+</div>
+
+<div class="kpi-grid">
+    <div class="kpi-card"><span>Tổng doanh thu (không tính hủy)</span><strong>@Model.TongDoanhThu.ToString("N0") đ</strong></div>
+    <div class="kpi-card"><span>Đơn hợp lệ / Hoàn thành</span><strong>@Model.TongDonHang đơn (@Model.DonHoanThanh xong)</strong></div>
+    <div class="kpi-card"><span>Sản phẩm đã bán</span><strong>@Model.TongSanPhamBan sản phẩm</strong></div>
+    <div class="kpi-card"><span>Giá trị TB / đơn</span><strong>@Model.GiaTriTrungBinhDon.ToString("N0") đ</strong></div>
+</div>
+
+<div class="split-2">
+    <div class="panel">
+        <h3 style="margin-top:0;color:var(--green-900);">Biểu đồ doanh thu theo ngày</h3>
+        <div style="height:310px;position:relative;">
+            <canvas id="chartDailyRevenue"></canvas>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3 style="margin-top:0;color:var(--green-900);">Tỷ trọng doanh thu theo danh mục</h3>
+        <div style="height:310px;position:relative;">
+            <canvas id="chartCategoryShare"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="split-2">
+    <div class="panel">
+        <h3 style="margin-top:0;color:var(--green-900);">Top sản phẩm doanh thu cao nhất</h3>
+        <div style="height:320px;position:relative;">
+            <canvas id="chartTopProducts"></canvas>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3 style="margin-top:0;color:var(--green-900);">Cơ cấu đơn hàng theo trạng thái</h3>
+        <div style="height:320px;position:relative;">
+            <canvas id="chartOrderStatus"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="panel table-wrap">
+    <h3 style="margin-top:0;color:var(--green-900);">Bảng tổng hợp doanh thu theo danh mục</h3>
+    <table class="data-table">
+        <thead>
+            <tr><th>Danh mục</th><th>Số đơn</th><th>Số lượng bán</th><th>Doanh thu</th><th>Tỷ trọng</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var c in Model.DoanhThuTheoDanhMuc)
+            {
+                var pct = Model.TongDoanhThu > 0 ? Math.Round(c.DoanhThu * 100m / Model.TongDoanhThu, 1) : 0;
+                <tr>
+                    <td><strong>@c.Label</strong></td>
+                    <td>@c.SoDon</td>
+                    <td>@c.SoLuong</td>
+                    <td><strong>@c.DoanhThu.ToString("N0") đ</strong></td>
+                    <td>@pct%</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@section Scripts {
+    <script src="~/lib/chartjs/chart.umd.min.js"></script>
+    <script>
+        (function () {
+            const dailyLabels = @Html.Raw(JsonSerializer.Serialize(Model.DoanhThuTheoNgay.Select(x => x.Label)));
+            const dailyRev = @Html.Raw(JsonSerializer.Serialize(Model.DoanhThuTheoNgay.Select(x => x.DoanhThu)));
+            const dailyOrders = @Html.Raw(JsonSerializer.Serialize(Model.DoanhThuTheoNgay.Select(x => x.SoDon)));
+
+            const catLabels = @Html.Raw(JsonSerializer.Serialize(Model.DoanhThuTheoDanhMuc.Select(x => x.Label)));
+            const catRev = @Html.Raw(JsonSerializer.Serialize(Model.DoanhThuTheoDanhMuc.Select(x => x.DoanhThu)));
+
+            const prodLabels = @Html.Raw(JsonSerializer.Serialize(Model.DoanhThuTheoSanPham.Select(x => x.Label)));
+            const prodRev = @Html.Raw(JsonSerializer.Serialize(Model.DoanhThuTheoSanPham.Select(x => x.DoanhThu)));
+
+            const stLabels = @Html.Raw(JsonSerializer.Serialize(Model.DoanhThuTheoTrangThai.Select(x => x.Label)));
+            const stCounts = @Html.Raw(JsonSerializer.Serialize(Model.DoanhThuTheoTrangThai.Select(x => x.SoDon)));
+
+            const palette = ['#1B4332', '#2D6A4F', '#8C6239', '#B08968', '#52796F', '#D4A373', '#344E41', '#6F4E37'];
+
+            new Chart(document.getElementById('chartDailyRevenue'), {
+                type: 'bar',
+                data: {
+                    labels: dailyLabels,
+                    datasets: [
+                        {
+                            label: 'Doanh thu (VNĐ)',
+                            data: dailyRev,
+                            backgroundColor: 'rgba(27, 67, 50, 0.82)',
+                            borderColor: '#1B4332',
+                            borderRadius: 6,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Số đơn hàng',
+                            data: dailyOrders,
+                            type: 'line',
+                            borderColor: '#8C6239',
+                            backgroundColor: '#8C6239',
+                            tension: 0.3,
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { callback: v => Number(v).toLocaleString('vi-VN') + ' đ' }
+                        },
+                        y1: {
+                            beginAtZero: true,
+                            position: 'right',
+                            grid: { drawOnChartArea: false },
+                            ticks: { stepSize: 1 }
+                        }
+                    }
+                }
+            });
+
+            new Chart(document.getElementById('chartCategoryShare'), {
+                type: 'doughnut',
+                data: {
+                    labels: catLabels,
+                    datasets: [{ data: catRev, backgroundColor: palette, borderWidth: 2 }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'right' }
+                    }
+                }
+            });
+
+            new Chart(document.getElementById('chartTopProducts'), {
+                type: 'bar',
+                data: {
+                    labels: prodLabels,
+                    datasets: [{
+                        label: 'Doanh thu (VNĐ)',
+                        data: prodRev,
+                        backgroundColor: '#2D6A4F',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        x: { ticks: { callback: v => (v / 1000000).toFixed(0) + 'tr' } }
+                    }
+                }
+            });
+
+            new Chart(document.getElementById('chartOrderStatus'), {
+                type: 'pie',
+                data: {
+                    labels: stLabels,
+                    datasets: [{
+                        data: stCounts,
+                        backgroundColor: ['#1B4332', '#8C6239', '#D4A373', '#B91C1C']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+        })();
+    </script>
+}

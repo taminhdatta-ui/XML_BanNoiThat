@@ -1,0 +1,25 @@
+@model Website_BánNộiThất_XML.Models.SanPham
+<article class="product-card">
+    <a class="product-thumb" asp-controller="SanPham" asp-action="ChiTiet" asp-route-id="@Model.MaSanPham">
+        <img src="@(string.IsNullOrWhiteSpace(Model.HinhAnh) ? "/images/products/sofa-emerald.svg" : Model.HinhAnh)" alt="@Model.TenSanPham" />
+        <div class="product-badges">
+            @if (!string.IsNullOrWhiteSpace(Model.Model3D))
+            {
+                <span class="pill-3d">🧊 3D</span>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.TrangThai))
+            {
+                <span class="pill-status">@Model.TrangThai</span>
+            }
+        </div>
+    </a>
+    <div class="product-body">
+        <div class="product-cat">@Model.TenDanhMuc</div>
+        <a class="product-title" asp-controller="SanPham" asp-action="ChiTiet" asp-route-id="@Model.MaSanPham">@Model.TenSanPham</a>
+        <div class="product-specs">@Model.ChatLieu • @Model.MauSac</div>
+        <div class="product-foot">
+            <span class="product-price">@Model.GiaBan.ToString("N0") đ</span>
+            <button type="button" class="btn btn-primary btn-sm" onclick="addToCartAjax(@Model.MaSanPham)">+ Giỏ</button>
+        </div>
+    </div>
+</article>

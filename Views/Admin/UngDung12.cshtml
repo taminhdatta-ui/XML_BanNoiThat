@@ -1,0 +1,91 @@
+@{
+    ViewData["Title"] = "Ứng dụng 12 trong Quản trị (XML + XSLT & Khởi tạo CSDL)";
+    var xmlApps = new (int num, string title, string desc)[]
+    {
+        (1, "XmlDocument & XPath", "Duyệt DOM & truy vấn XPath trên SanPham.xml"),
+        (2, "Quản lý XML CRUD", "Thêm/sửa/xóa sản phẩm trực tiếp trên XML"),
+        (3, "SQL Server → XML", "Xuất DataSet & FOR XML PATH"),
+        (4, "XML → SQL Server", "Đọc DataSet.ReadXml & Upsert vào SQL Server"),
+        (5, "XDocument & LINQ", "Lọc, sắp xếp sản phẩm bằng LINQ to XML"),
+        (6, "LINQ nhiều tệp XML", "Join 4 tệp XML thống kê doanh thu"),
+        (7, "XML → HTML (XSLT)", "Biến đổi XML thành trang HTML card"),
+        (8, "Live Search XML", "Tìm kiếm tức thời qua Fetch API"),
+        (9, "SQL / MySQL → XML", "Chọn nguồn CSDL & tải tệp XML"),
+        (10, "Import XML có kiểm tra", "Validate SanPhamMau.xml trước khi nhập CSDL"),
+        (11, "Đồng bộ 2 CSDL", "Đồng bộ SQL Server ↔ XML ↔ MySQL"),
+        (12, "Báo cáo XML + XSLT", "Khởi tạo CSDL & xuất BaoCaoBanHang.html")
+    };
+}
+
+<partial name="_AdminNav" />
+
+<div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+            <h2 style="margin:0;color:var(--green-900);">Ứng dụng 12 — Quản trị CSDL &amp; Báo cáo thống kê XML + XSLT</h2>
+            <p style="margin:4px 0 0;color:var(--muted);">Tích hợp trực tiếp phân hệ Bài 12 và 12 ứng dụng Công nghệ XML vào bảng điều khiển quản trị.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <form asp-action="UngDung12InitDb" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="kind" value="SqlServer" />
+                <button type="submit" class="btn btn-primary btn-sm">Chạy SqlServer.sql</button>
+            </form>
+            <form asp-action="UngDung12InitDb" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="kind" value="MySql" />
+                <button type="submit" class="btn btn-wood btn-sm">Chạy MySql.sql</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="panel">
+    <h3 style="margin-top:0;color:var(--green-900);">Xuất báo cáo doanh thu XML + XSLT (<code>BaoCaoBanHang.xml</code> → <code>BaoCaoBanHang.html</code>)</h3>
+
+    <form method="get" asp-action="UngDung12" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:16px;">
+        <div class="form-group" style="margin:0;">
+            <label class="form-label">Từ ngày</label>
+            <input type="date" name="tuNgay" value="@ViewBag.TuNgay" class="form-control" />
+        </div>
+        <div class="form-group" style="margin:0;">
+            <label class="form-label">Đến ngày</label>
+            <input type="date" name="denNgay" value="@ViewBag.DenNgay" class="form-control" />
+        </div>
+        <button type="submit" class="btn btn-primary">Tạo báo cáo XML &amp; XSLT</button>
+        <a asp-action="XuatBaoCaoXml" class="btn btn-outline">Tải BaoCaoBanHang.xml</a>
+        <a asp-action="XuatBaoCaoHtml" target="_blank" class="btn btn-wood">Mở BaoCaoBanHang.html (In)</a>
+    </form>
+
+    @if (ViewBag.ReportError != null)
+    {
+        <div class="alert alert-danger">@ViewBag.ReportError</div>
+    }
+    else
+    {
+        <div style="margin-bottom:16px;">
+            <h4>1. Xem trước Báo cáo HTML (Biến đổi qua <code>XslCompiledTransform</code>)</h4>
+            <iframe srcdoc="@ViewBag.HtmlContent" style="width:100%;height:540px;border:1px solid var(--border);border-radius:12px;background:#fff;"></iframe>
+        </div>
+
+        <div>
+            <h4>2. Dữ liệu nguồn <code>BaoCaoBanHang.xml</code> (Sinh bằng <code>XDocument</code> &amp; <code>XElement</code>)</h4>
+            <pre class="code-box">@ViewBag.XmlContent</pre>
+        </div>
+    }
+</div>
+
+<div class="panel">
+    <h3 style="margin-top:0;color:var(--green-900);">Danh mục 12 ứng dụng Công nghệ XML trong hệ thống</h3>
+    <div class="xml-grid">
+        @foreach (var app in xmlApps)
+        {
+            <div class="xml-card">
+                <div class="xml-num">Ứng dụng @app.num</div>
+                <h4 style="margin:0;color:var(--green-900);">@app.title</h4>
+                <p style="margin:0;font-size:13px;color:var(--muted);flex:1;">@app.desc</p>
+                <a asp-controller="Xml" asp-action="@("Bai" + app.num)" class="btn btn-outline btn-sm" style="align-self:start;margin-top:6px;">Mở Bài @app.num →</a>
+            </div>
+        }
+    </div>
+</div>

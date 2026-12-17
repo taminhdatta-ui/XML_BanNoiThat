@@ -1,0 +1,134 @@
+@model List<Website_BánNộiThất_XML.Models.TaiKhoan>
+@{
+    ViewData["Title"] = "Quản lý nhân viên";
+    var edit = ViewBag.EditItem as Website_BánNộiThất_XML.Models.NhanVienFormModel ?? new Website_BánNộiThất_XML.Models.NhanVienFormModel();
+}
+
+<partial name="_AdminNav" />
+
+<div class="split-2">
+    <div class="panel">
+        <h2 style="margin-top:0;color:var(--green-900);">@(edit.MaTaiKhoan == 0 ? "Thêm nhân viên mới" : $"Sửa nhân viên #{edit.MaTaiKhoan}")</h2>
+        <form asp-action="LuuNhanVien" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="MaTaiKhoan" value="@edit.MaTaiKhoan" />
+            <div asp-validation-summary="All" class="text-danger" style="margin-bottom:10px;font-size:13px;"></div>
+
+            <div class="form-group">
+                <label class="form-label">Họ và tên *</label>
+                <input name="HoTen" value="@edit.HoTen" class="form-control" required placeholder="Nguyễn Văn An" />
+            </div>
+
+            <div class="split-2" style="gap:10px;">
+                <div class="form-group">
+                    <label class="form-label">Tên đăng nhập *</label>
+                    <input name="TenDangNhap" value="@edit.TenDangNhap" class="form-control" required placeholder="nhanvien2" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Mật khẩu @(edit.MaTaiKhoan == 0 ? "*" : "(để trống nếu giữ nguyên)")</label>
+                    <input name="MatKhau" type="password" class="form-control" @(edit.MaTaiKhoan == 0 ? "required" : "") placeholder="Tối thiểu 6 ký tự" />
+                </div>
+            </div>
+
+            <div class="split-2" style="gap:10px;">
+                <div class="form-group">
+                    <label class="form-label">Số điện thoại</label>
+                    <input name="SoDienThoai" value="@edit.SoDienThoai" class="form-control" placeholder="0905xxxxxx" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input name="Email" type="email" value="@edit.Email" class="form-control" placeholder="nv@nguyenphat.vn" />
+                </div>
+            </div>
+
+            <div class="split-2" style="gap:10px;">
+                <div class="form-group">
+                    <label class="form-label">Vai trò</label>
+                    <select name="VaiTro" class="form-control">
+                        <option value="NhanVien" selected="@(edit.VaiTro == "NhanVien")">Nhân viên</option>
+                        <option value="Admin" selected="@(edit.VaiTro == "Admin")">Quản trị viên (Admin)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Trạng thái</label>
+                    <select name="TrangThai" class="form-control">
+                        <option value="Hoạt động" selected="@(edit.TrangThai != "Khóa")">Hoạt động</option>
+                        <option value="Khóa" selected="@(edit.TrangThai == "Khóa")">Khóa</option>
+                    </select>
+                </div>
+            </div>
+
+            <div style="display:flex;gap:8px;">
+                <button type="submit" class="btn btn-primary">Lưu nhân viên</button>
+                @if (edit.MaTaiKhoan > 0)
+                {
+                    <a asp-action="NhanVien" class="btn btn-outline">Hủy sửa</a>
+                }
+            </div>
+        </form>
+    </div>
+
+    <div class="panel table-wrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+            <h2 style="margin:0;color:var(--green-900);">Danh sách nhân viên (@Model.Count)</h2>
+            <form method="get" asp-action="NhanVien" style="display:flex;gap:8px;">
+                <input name="search" value="@ViewBag.Search" class="form-control" placeholder="Tìm tên, tài khoản, SĐT..." />
+                <button type="submit" class="btn btn-primary btn-sm">Tìm</button>
+            </form>
+        </div>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Mã</th>
+                    <th>Họ tên</th>
+                    <th>Tài khoản</th>
+                    <th>Liên hệ</th>
+                    <th>Vai trò</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var nv in Model)
+                {
+                    <tr>
+                        <td>#NV@(nv.MaTaiKhoan)</td>
+                        <td><strong>@(string.IsNullOrWhiteSpace(nv.HoTen) ? nv.TenDangNhap : nv.HoTen)</strong></td>
+                        <td><code>@nv.TenDangNhap</code></td>
+                        <td style="font-size:12.5px;">
+                            @if (!string.IsNullOrWhiteSpace(nv.SoDienThoai))
+                            {
+                                <div>@nv.SoDienThoai</div>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(nv.Email))
+                            {
+                                <div style="color:var(--muted);">@nv.Email</div>
+                            }
+                        </td>
+                        <td>
+                            <span class="badge @(nv.VaiTro == "Admin" ? "badge-wood" : "badge-green")">
+                                @(nv.VaiTro == "Admin" ? "Admin" : "Nhân viên")
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge @(nv.TrangThai == "Khóa" ? "badge-danger" : "badge-green")">
+                                @nv.TrangThai
+                            </span>
+                        </td>
+                        <td>
+                            <div style="display:flex;gap:6px;">
+                                <a asp-action="NhanVien" asp-route-editId="@nv.MaTaiKhoan" class="btn btn-outline btn-sm">Sửa</a>
+                                <form asp-action="XoaNhanVien" method="post" onsubmit="return confirm('Xóa nhân viên @nv.TenDangNhap?');">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@nv.MaTaiKhoan" />
+                                    <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

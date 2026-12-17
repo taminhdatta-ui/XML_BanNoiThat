@@ -1,0 +1,108 @@
+@model Website_BánNộiThất_XML.Models.XmlBai1ViewModel
+@{
+    ViewData["Title"] = "Bài 2: Quản lý XML bằng XmlDocument";
+    var danhMucs = ViewBag.DanhMucs as List<Website_BánNộiThất_XML.Models.DanhMuc> ?? new();
+    var edit = ViewBag.EditProduct as Website_BánNộiThất_XML.Models.SanPham ?? new Website_BánNộiThất_XML.Models.SanPham();
+}
+
+<partial name="_XmlNav" />
+
+<div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div>
+            <h2 style="margin:0;color:var(--green-900);">Bài 2 — Quản lý sản phẩm trên SanPham.xml (XmlDocument CRUD)</h2>
+            <p style="margin:4px 0 0;color:var(--muted);">Sử dụng <code>CreateElement</code>, <code>AppendChild</code>, <code>RemoveChild</code>, <code>Save()</code> trên tệp XML.</p>
+        </div>
+        <form asp-action="Bai2ReloadFromSql" method="post">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-wood btn-sm">Nạp lại từ SQL Server</button>
+        </form>
+    </div>
+</div>
+
+<div class="split-2">
+    <div class="panel">
+        <h3 style="margin-top:0;">@(edit.MaSanPham > 0 ? $"Cập nhật node #SP{edit.MaSanPham} trong XML" : "Thêm node <SanPham> mới vào XML")</h3>
+        <form asp-action="Bai2Save" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="MaSanPham" value="@edit.MaSanPham" />
+            <div class="form-group">
+                <label class="form-label">Tên sản phẩm *</label>
+                <input name="TenSanPham" value="@edit.TenSanPham" class="form-control" required />
+            </div>
+            <div class="split-2">
+                <div class="form-group">
+                    <label class="form-label">Danh mục</label>
+                    <select name="MaDanhMuc" class="form-control">
+                        @foreach (var dm in danhMucs)
+                        {
+                            <option value="@dm.MaDanhMuc" selected="@(edit.MaDanhMuc == dm.MaDanhMuc)">@dm.TenDanhMuc</option>
+                        }
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Giá bán *</label>
+                    <input type="number" name="GiaBan" value="@(edit.GiaBan > 0 ? edit.GiaBan : 5000000)" class="form-control" required />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Số lượng tồn</label>
+                    <input type="number" name="SoLuongTon" value="@(edit.SoLuongTon > 0 ? edit.SoLuongTon : 10)" class="form-control" />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Chất liệu</label>
+                    <input name="ChatLieu" value="@edit.ChatLieu" class="form-control" placeholder="Gỗ Sồi..." />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Màu sắc</label>
+                    <input name="MauSac" value="@edit.MauSac" class="form-control" placeholder="Nâu Sồi..." />
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Kích thước</label>
+                    <input name="KichThuoc" value="@edit.KichThuoc" class="form-control" placeholder="120 x 60 x 75 cm" />
+                </div>
+            </div>
+            <div style="display:flex;gap:8px;">
+                <button type="submit" class="btn btn-primary">Lưu vào SanPham.xml</button>
+                @if (edit.MaSanPham > 0)
+                {
+                    <a asp-action="Bai2" class="btn btn-outline">Hủy</a>
+                }
+            </div>
+        </form>
+    </div>
+
+    <div class="panel table-wrap">
+        <form method="get" asp-action="Bai2" style="display:flex;gap:8px;margin-bottom:12px;">
+            <input name="keyword" value="@Model.SearchKeyword" class="form-control" placeholder="Tìm trong SanPham.xml..." />
+            <button type="submit" class="btn btn-primary btn-sm">Tìm</button>
+            <a asp-action="Bai2" class="btn btn-outline btn-sm">Tất cả</a>
+        </form>
+        <table class="data-table">
+            <thead>
+                <tr><th>Mã</th><th>Tên sản phẩm</th><th>Giá bán</th><th>Tồn</th><th>Thao tác</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var sp in Model.Products)
+                {
+                    <tr>
+                        <td>#@sp.MaSanPham</td>
+                        <td>
+                            <strong>@sp.TenSanPham</strong>
+                            <div style="font-size:12px;color:var(--muted);">@sp.ChatLieu • @sp.MauSac</div>
+                        </td>
+                        <td>@sp.GiaBan.ToString("N0") đ</td>
+                        <td>@sp.SoLuongTon</td>
+                        <td style="white-space:nowrap;">
+                            <a asp-action="Bai2" asp-route-editId="@sp.MaSanPham" class="btn btn-outline btn-sm">Sửa</a>
+                            <form asp-action="Bai2Delete" method="post" style="display:inline;" onsubmit="return confirm('Xóa phần tử này khỏi SanPham.xml?');">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@sp.MaSanPham" />
+                                <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

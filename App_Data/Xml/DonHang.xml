@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<DonHangs>
+  <DonHang MaDonHang="1">
+    <MaKhachHang>1</MaKhachHang>
+    <NgayDat>2026-11-06T02:50:54</NgayDat>
+    <TongTien>24400000</TongTien>
+    <TrangThai>Hoàn thành</TrangThai>
+  </DonHang>
+  <DonHang MaDonHang="2">
+    <MaKhachHang>2</MaKhachHang>
+    <NgayDat>2026-11-08T02:50:54</NgayDat>
+    <TongTien>17500000</TongTien>
+    <TrangThai>Hoàn thành</TrangThai>
+  </DonHang>
+  <DonHang MaDonHang="3">
+    <MaKhachHang>3</MaKhachHang>
+    <NgayDat>2026-11-10T02:50:54</NgayDat>
+    <TongTien>24900000</TongTien>
+    <TrangThai>Hoàn thành</TrangThai>
+  </DonHang>
+  <DonHang MaDonHang="4">
+    <MaKhachHang>4</MaKhachHang>
+    <NgayDat>2026-11-12T02:50:54</NgayDat>
+    <TongTien>18700000</TongTien>
+    <TrangThai>Hoàn thành</TrangThai>
+  </DonHang>
+  <DonHang MaDonHang="5">
+    <MaKhachHang>5</MaKhachHang>
+    <NgayDat>2026-11-14T02:50:54</NgayDat>
+    <TongTien>16500000</TongTien>
+    <TrangThai>Đã hủy</TrangThai>
+  </DonHang>
+  <DonHang MaDonHang="6">
+    <MaKhachHang>6</MaKhachHang>
+    <NgayDat>2026-11-16T02:50:54</NgayDat>
+    <TongTien>9700000</TongTien>
+    <TrangThai>Hoàn thành</TrangThai>
+  </DonHang>
+  <DonHang MaDonHang="7">
+    <MaKhachHang>7</MaKhachHang>
+    <NgayDat>2026-11-18T02:50:54</NgayDat>
+    <TongTien>25200000</TongTien>
+    <TrangThai>Hoàn thành</TrangThai>
+  </DonHang>
+  <DonHang MaDonHang="8">
+    <MaKhachHang>8</MaKhachHang>
+    <NgayDat>2026-11-20T02:50:54</NgayDat>
+    <TongTien>28900000</TongTien>
+    <TrangThai>Hoàn thành</TrangThai>
+  </DonHang>
+  <DonHang MaDonHang="9">
+    <MaKhachHang>9</MaKhachHang>
+    <NgayDat>2026-11-22T02:50:54</NgayDat>
+    <TongTien>18150000</TongTien>
+    <TrangThai>Hoàn thành</TrangThai>
+  </DonHang>
+  <DonHang MaDonHang="10">
+    <MaKhachHang>10</MaKhachHang>
+    <NgayDat>2026-11-24T02:50:54</NgayDat>
+    <TongTien>15800000</TongTien>
+    <TrangThai>Hoàn thành</TrangThai>
+  </DonHang>
+  <DonHang MaDonHang="11">
+    <MaKhachHang>11</MaKhachHang>
+    <NgayDat>2026-11-25T02:50:54</NgayDat>
+    <TongTien>20150000</TongTien>
+    <TrangThai>Đang giao</TrangThai>
+  </DonHang>
+  <DonHang MaDonHang="12">
+    <MaKhachHang>12</MaKhachHang>
+    <NgayDat>2026-11-26T02:50:54</NgayDat>
+    <TongTien>27850000</TongTien>
+    <TrangThai>Đang giao</TrangThai>
+  </DonHang>
+  <DonHang MaDonHang="13">
+    <MaKhachHang>13</MaKhachHang>
+    <NgayDat>2026-11-27T02:50:54</NgayDat>
+    <TongTien>21000000</TongTien>
+    <TrangThai>Đang giao</TrangThai>
+  </DonHang>
+  <DonHang MaDonHang="14">
+    <MaKhachHang>14</MaKhachHang>
+    <NgayDat>2026-11-28T02:50:54</NgayDat>
+    <TongTien>13750000</TongTien>
+    <TrangThai>Chờ xác nhận</TrangThai>
+  </DonHang>
+  <DonHang MaDonHang="15">
+    <MaKhachHang>1</MaKhachHang>
+    <NgayDat>2026-11-29T02:50:54</NgayDat>
+    <TongTien>14000000</TongTien>
+    <TrangThai>Chờ xác nhận</TrangThai>
+  </DonHang>
+  <DonHang MaDonHang="16">
+    <MaKhachHang>3</MaKhachHang>
+    <NgayDat>2026-11-30T02:50:54</NgayDat>
+    <TongTien>30750000</TongTien>
+    <TrangThai>Hoàn thành</TrangThai>
+  </DonHang>
+</DonHangs>

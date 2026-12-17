@@ -1,0 +1,79 @@
+@model List<Website_BánNộiThất_XML.Models.SanPham>
+@{
+    ViewData["Title"] = "Quản lý sản phẩm";
+    var danhMucs = ViewBag.DanhMucs as List<Website_BánNộiThất_XML.Models.DanhMuc> ?? new();
+}
+
+<partial name="_AdminNav" />
+
+<div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+        <h2 style="margin:0;color:var(--green-900);">Quản lý sản phẩm (@Model.Count)</h2>
+        <a asp-action="SuaSanPham" class="btn btn-primary">+ Thêm sản phẩm mới</a>
+    </div>
+
+    <form method="get" asp-action="SanPham" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+        <input name="search" value="@ViewBag.Search" class="form-control" style="max-width:280px;" placeholder="Tìm tên, chất liệu..." />
+        <select name="maDanhMuc" class="form-control" style="max-width:220px;">
+            <option value="">-- Tất cả danh mục --</option>
+            @foreach (var dm in danhMucs)
+            {
+                <option value="@dm.MaDanhMuc" selected="@(ViewBag.MaDanhMuc != null && (int)ViewBag.MaDanhMuc == dm.MaDanhMuc)">@dm.TenDanhMuc</option>
+            }
+        </select>
+        <button type="submit" class="btn btn-outline">Lọc</button>
+    </form>
+
+    <div class="table-wrap">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Mã</th>
+                    <th>Hình</th>
+                    <th>Tên sản phẩm</th>
+                    <th>Danh mục</th>
+                    <th>Giá bán</th>
+                    <th>Tồn</th>
+                    <th>Mô hình 3D</th>
+                    <th>Trạng thái</th>
+                    <th>Thao tác</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var sp in Model)
+                {
+                    <tr>
+                        <td>#SP@(sp.MaSanPham)</td>
+                        <td><img src="@(string.IsNullOrWhiteSpace(sp.HinhAnh) ? "/images/products/sofa-emerald.svg" : sp.HinhAnh)" style="width:54px;height:40px;object-fit:cover;border-radius:6px;" /></td>
+                        <td>
+                            <strong>@sp.TenSanPham</strong>
+                            <div style="font-size:12px;color:var(--muted);">@sp.ChatLieu • @sp.MauSac</div>
+                        </td>
+                        <td>@sp.TenDanhMuc</td>
+                        <td><strong>@sp.GiaBan.ToString("N0") đ</strong></td>
+                        <td>@sp.SoLuongTon</td>
+                        <td>
+                            @if (!string.IsNullOrWhiteSpace(sp.Model3D))
+                            {
+                                <span class="badge badge-green">Có 3D</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-wood">Chưa có</span>
+                            }
+                        </td>
+                        <td>@sp.TrangThai</td>
+                        <td style="white-space:nowrap;">
+                            <a asp-action="SuaSanPham" asp-route-id="@sp.MaSanPham" class="btn btn-outline btn-sm">Sửa</a>
+                            <form asp-action="XoaSanPham" method="post" style="display:inline;" onsubmit="return confirm('Xác nhận xóa sản phẩm này?');">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@sp.MaSanPham" />
+                                <button type="submit" class="btn btn-danger btn-sm">Xóa</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

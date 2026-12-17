@@ -1,0 +1,56 @@
+@{
+    ViewData["Title"] = "Bài 12: Khởi tạo CSDL & Báo cáo XML + XSLT";
+}
+
+<partial name="_XmlNav" />
+
+<div class="panel">
+    <h2 style="margin-top:0;color:var(--green-900);">Bài 12 — Khởi tạo CSDL &amp; Xuất báo cáo thống kê XML + XSLT</h2>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+        <form asp-action="Bai12InitDb" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="kind" value="SqlServer" />
+            <button type="submit" class="btn btn-primary">Chạy SqlServer.sql (Tạo &amp; Nạp dữ liệu mẫu)</button>
+        </form>
+        <form asp-action="Bai12InitDb" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="kind" value="MySql" />
+            <button type="submit" class="btn btn-wood">Chạy MySql.sql (Tạo CSDL MySQL phụ)</button>
+        </form>
+    </div>
+</div>
+
+<div class="panel">
+    <h3 style="margin-top:0;color:var(--green-900);">Xuất báo cáo doanh thu nội thất (<code>BaoCaoBanHang.xml</code> + <code>BaoCaoTemplate.xslt</code> → <code>BaoCaoBanHang.html</code>)</h3>
+
+    <form method="get" asp-action="Bai12" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:16px;">
+        <div class="form-group" style="margin:0;">
+            <label class="form-label">Từ ngày</label>
+            <input type="date" name="tuNgay" value="@ViewBag.TuNgay" class="form-control" />
+        </div>
+        <div class="form-group" style="margin:0;">
+            <label class="form-label">Đến ngày</label>
+            <input type="date" name="denNgay" value="@ViewBag.DenNgay" class="form-control" />
+        </div>
+        <button type="submit" class="btn btn-primary">Tạo báo cáo XML &amp; XSLT</button>
+        <a asp-action="DownloadXml" asp-route-file="BaoCaoBanHang.xml" class="btn btn-outline">Tải BaoCaoBanHang.xml</a>
+        <a asp-action="OpenLocalReport" asp-route-file="BaoCaoBanHang.html" target="_blank" class="btn btn-wood">Mở BaoCaoBanHang.html (In báo cáo)</a>
+    </form>
+
+    @if (ViewBag.ReportError != null)
+    {
+        <div class="alert alert-danger">@ViewBag.ReportError</div>
+    }
+    else
+    {
+        <div style="margin-bottom:16px;">
+            <h4>1. Xem trước Báo cáo HTML (Biến đổi qua <code>XslCompiledTransform</code>)</h4>
+            <iframe srcdoc="@ViewBag.HtmlContent" style="width:100%;height:620px;border:1px solid var(--border);border-radius:12px;background:#fff;"></iframe>
+        </div>
+
+        <div>
+            <h4>2. Dữ liệu nguồn <code>BaoCaoBanHang.xml</code> (Sinh bằng <code>XDocument</code> &amp; <code>XElement</code>)</h4>
+            <pre class="code-box">@ViewBag.XmlContent</pre>
+        </div>
+    }
+</div>

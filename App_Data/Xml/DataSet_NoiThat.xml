@@ -1,0 +1,809 @@
+<?xml version="1.0" standalone="yes"?>
+<NguyenPhatFurnitureDataSet>
+  <xs:schema id="NguyenPhatFurnitureDataSet" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xs:element name="NguyenPhatFurnitureDataSet" msdata:IsDataSet="true" msdata:UseCurrentLocale="true">
+      <xs:complexType>
+        <xs:choice minOccurs="0" maxOccurs="unbounded">
+          <xs:element name="DanhMuc">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="MaDanhMuc" type="xs:int" minOccurs="0" />
+                <xs:element name="TenDanhMuc" type="xs:string" minOccurs="0" />
+                <xs:element name="MoTa" type="xs:string" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="SanPham">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="MaSanPham" type="xs:int" minOccurs="0" />
+                <xs:element name="TenSanPham" type="xs:string" minOccurs="0" />
+                <xs:element name="MaDanhMuc" type="xs:int" minOccurs="0" />
+                <xs:element name="MoTa" type="xs:string" minOccurs="0" />
+                <xs:element name="GiaBan" type="xs:decimal" minOccurs="0" />
+                <xs:element name="SoLuongTon" type="xs:int" minOccurs="0" />
+                <xs:element name="HinhAnh" type="xs:string" minOccurs="0" />
+                <xs:element name="Model3D" type="xs:string" minOccurs="0" />
+                <xs:element name="ChatLieu" type="xs:string" minOccurs="0" />
+                <xs:element name="KichThuoc" type="xs:string" minOccurs="0" />
+                <xs:element name="MauSac" type="xs:string" minOccurs="0" />
+                <xs:element name="TrangThai" type="xs:string" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="KhachHang">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="MaKhachHang" type="xs:int" minOccurs="0" />
+                <xs:element name="HoTen" type="xs:string" minOccurs="0" />
+                <xs:element name="SoDienThoai" type="xs:string" minOccurs="0" />
+                <xs:element name="Email" type="xs:string" minOccurs="0" />
+                <xs:element name="DiaChi" type="xs:string" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="DonHang">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="MaDonHang" type="xs:int" minOccurs="0" />
+                <xs:element name="MaKhachHang" type="xs:int" minOccurs="0" />
+                <xs:element name="NgayDat" type="xs:dateTime" minOccurs="0" />
+                <xs:element name="TongTien" type="xs:decimal" minOccurs="0" />
+                <xs:element name="TrangThai" type="xs:string" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+          <xs:element name="ChiTietDonHang">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:element name="MaChiTiet" type="xs:int" minOccurs="0" />
+                <xs:element name="MaDonHang" type="xs:int" minOccurs="0" />
+                <xs:element name="MaSanPham" type="xs:int" minOccurs="0" />
+                <xs:element name="SoLuong" type="xs:int" minOccurs="0" />
+                <xs:element name="DonGia" type="xs:decimal" minOccurs="0" />
+                <xs:element name="ThanhTien" type="xs:decimal" minOccurs="0" />
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:choice>
+      </xs:complexType>
+    </xs:element>
+  </xs:schema>
+  <DanhMuc>
+    <MaDanhMuc>1</MaDanhMuc>
+    <TenDanhMuc>Phòng khách</TenDanhMuc>
+    <MoTa>Sofa nhung, sofa da gỗ tự nhiên, bàn trà, kệ tivi hiện đại</MoTa>
+  </DanhMuc>
+  <DanhMuc>
+    <MaDanhMuc>2</MaDanhMuc>
+    <TenDanhMuc>Phòng ăn</TenDanhMuc>
+    <MoTa>Bộ bàn ăn gỗ sồi nguyên khối, ghế ăn thủ công sang trọng</MoTa>
+  </DanhMuc>
+  <DanhMuc>
+    <MaDanhMuc>3</MaDanhMuc>
+    <TenDanhMuc>Phòng ngủ</TenDanhMuc>
+    <MoTa>Giường ngủ gỗ óc chó Bắc Mỹ, tủ quần áo cánh lùa, tab đầu giường</MoTa>
+  </DanhMuc>
+  <DanhMuc>
+    <MaDanhMuc>4</MaDanhMuc>
+    <TenDanhMuc>Phòng làm việc</TenDanhMuc>
+    <MoTa>Bàn làm việc tối giản, ghế công thái học, kệ hồ sơ</MoTa>
+  </DanhMuc>
+  <DanhMuc>
+    <MaDanhMuc>5</MaDanhMuc>
+    <TenDanhMuc>Tủ &amp; Kệ lưu trữ</TenDanhMuc>
+    <MoTa>Tủ giày thông minh, kệ sách đa tầng khung thép gỗ</MoTa>
+  </DanhMuc>
+  <DanhMuc>
+    <MaDanhMuc>6</MaDanhMuc>
+    <TenDanhMuc>Ghế thư giãn &amp; Đọc sách</TenDanhMuc>
+    <MoTa>Ghế bành bọc vải nhung, ghế thư giãn kèm đôn gác chân</MoTa>
+  </DanhMuc>
+  <DanhMuc>
+    <MaDanhMuc>7</MaDanhMuc>
+    <TenDanhMuc>Đèn &amp; Decor nội thất</TenDanhMuc>
+    <MoTa>Đèn bàn nghệ thuật, bình hoa thủy tinh, cây xanh trang trí</MoTa>
+  </DanhMuc>
+  <SanPham>
+    <MaSanPham>1</MaSanPham>
+    <TenSanPham>Sofa Góc L Emerald Velvet</TenSanPham>
+    <MaDanhMuc>1</MaDanhMuc>
+    <MoTa>Sofa chữ L nệm mousse D40 đàn hồi cao, bọc vải nhung xanh rêu sang trọng, chân gỗ óc chó tự nhiên.</MoTa>
+    <GiaBan>18500000</GiaBan>
+    <SoLuongTon>14</SoLuongTon>
+    <HinhAnh>/images/products/sofa-emerald.jpg</HinhAnh>
+    <Model3D>/models/GlamVelvetSofa.glb</Model3D>
+    <ChatLieu>Gỗ Óc Chó &amp; Vải Nhung</ChatLieu>
+    <KichThuoc>260 x 165 x 82 cm</KichThuoc>
+    <MauSac>Xanh Rêu</MauSac>
+    <TrangThai>Nổi bật</TrangThai>
+  </SanPham>
+  <SanPham>
+    <MaSanPham>2</MaSanPham>
+    <TenSanPham>Bàn Ăn Gỗ Sồi Nordic 6 Ghế</TenSanPham>
+    <MaDanhMuc>2</MaDanhMuc>
+    <MoTa>Bộ bàn ăn 6 ghế chế tác từ gỗ sồi Nga nhập khẩu, xử lý chống mối mọt, giữ trọn vân gỗ ấm áp.</MoTa>
+    <GiaBan>14200000</GiaBan>
+    <SoLuongTon>10</SoLuongTon>
+    <HinhAnh>/images/products/ban-an-nordic.jpg</HinhAnh>
+    <Model3D>/models/ban-an-go-soi.glb</Model3D>
+    <ChatLieu>Gỗ Sồi Nga</ChatLieu>
+    <KichThuoc>180 x 90 x 75 cm</KichThuoc>
+    <MauSac>Vàng Sồi</MauSac>
+    <TrangThai>Nổi bật</TrangThai>
+  </SanPham>
+  <SanPham>
+    <MaSanPham>3</MaSanPham>
+    <TenSanPham>Giường Ngủ Gỗ Óc Chó Verona</TenSanPham>
+    <MaDanhMuc>3</MaDanhMuc>
+    <MoTa>Giường ngủ king size gỗ óc chó Bắc Mỹ kết hợp tựa đầu bọc nệm êm ái, kết cấu mộng gỗ chắc chắn.</MoTa>
+    <GiaBan>24900000</GiaBan>
+    <SoLuongTon>7</SoLuongTon>
+    <HinhAnh>/images/products/giuong-verona.jpg</HinhAnh>
+    <Model3D>/models/giuong-ngu-go-oc-cho.glb</Model3D>
+    <ChatLieu>Gỗ Óc Chó</ChatLieu>
+    <KichThuoc>200 x 180 x 105 cm</KichThuoc>
+    <MauSac>Nâu Óc Chó</MauSac>
+    <TrangThai>Nổi bật</TrangThai>
+  </SanPham>
+  <SanPham>
+    <MaSanPham>4</MaSanPham>
+    <TenSanPham>Kệ Tivi Bắc Âu Oslo</TenSanPham>
+    <MaDanhMuc>1</MaDanhMuc>
+    <MoTa>Kệ tivi 2m với 2 hộc tủ đóng mở giảm chấn và 2 ngăn mở tiện dụng cho phòng khách hiện đại.</MoTa>
+    <GiaBan>6800000</GiaBan>
+    <SoLuongTon>16</SoLuongTon>
+    <HinhAnh>/images/products/ke-tivi-oslo.jpg</HinhAnh>
+    <Model3D>/models/ke-tivi-bac-au.glb</Model3D>
+    <ChatLieu>Gỗ Sồi &amp; MDF Lõi Xanh</ChatLieu>
+    <KichThuoc>200 x 40 x 52 cm</KichThuoc>
+    <MauSac>Vàng Sồi</MauSac>
+    <TrangThai>Mới</TrangThai>
+  </SanPham>
+  <SanPham>
+    <MaSanPham>5</MaSanPham>
+    <TenSanPham>Bàn Làm Việc Minimalist Oak</TenSanPham>
+    <MaDanhMuc>4</MaDanhMuc>
+    <MoTa>Bàn làm việc 2 ngăn kéo giấu ray giảm chấn, mặt bàn rộng cho 2 màn hình, chân thép sơn tĩnh điện.</MoTa>
+    <GiaBan>5400000</GiaBan>
+    <SoLuongTon>22</SoLuongTon>
+    <HinhAnh>/images/products/ban-lam-viec-oak.jpg</HinhAnh>
+    <Model3D>/models/ban-lam-viec-minimal.glb</Model3D>
+    <ChatLieu>Gỗ Sồi &amp; Thép Sơn Tĩnh Điện</ChatLieu>
+    <KichThuoc>140 x 70 x 75 cm</KichThuoc>
+    <MauSac>Nâu Sồi</MauSac>
+    <TrangThai>Mới</TrangThai>
+  </SanPham>
+  <SanPham>
+    <MaSanPham>6</MaSanPham>
+    <TenSanPham>Ghế Thư Giãn Classic Lounge</TenSanPham>
+    <MaDanhMuc>6</MaDanhMuc>
+    <MoTa>Ghế thư giãn kèm đôn gác chân, vỏ gỗ óc chó uốn cong ép nhiệt kết hợp da bò tổng hợp cao cấp.</MoTa>
+    <GiaBan>11900000</GiaBan>
+    <SoLuongTon>10</SoLuongTon>
+    <HinhAnh>/images/products/ghe-thu-gian.jpg</HinhAnh>
+    <Model3D>/models/SheenChair.glb</Model3D>
+    <ChatLieu>Gỗ Óc Chó &amp; Da Cao Cấp</ChatLieu>
+    <KichThuoc>84 x 85 x 84 cm</KichThuoc>
+    <MauSac>Xanh Rêu</MauSac>
+    <TrangThai>Nổi bật</TrangThai>
+  </SanPham>
+  <SanPham>
+    <MaSanPham>7</MaSanPham>
+    <TenSanPham>Tủ Giày Thông Minh Heritage</TenSanPham>
+    <MaDanhMuc>5</MaDanhMuc>
+    <MoTa>Tủ giày gỗ óc chó 4 ngăn tay nắm đồng xước, tối ưu không gian lối vào căn hộ.</MoTa>
+    <GiaBan>4300000</GiaBan>
+    <SoLuongTon>18</SoLuongTon>
+    <HinhAnh>/images/products/tu-giay-heritage.jpg</HinhAnh>
+    <ChatLieu>Gỗ Óc Chó &amp; Đồng Thau</ChatLieu>
+    <KichThuoc>105 x 34 x 118 cm</KichThuoc>
+    <MauSac>Nâu Óc Chó</MauSac>
+    <TrangThai>Mới</TrangThai>
+  </SanPham>
+  <SanPham>
+    <MaSanPham>8</MaSanPham>
+    <TenSanPham>Sofa Nhung Hoàng Gia Velvet</TenSanPham>
+    <MaDanhMuc>1</MaDanhMuc>
+    <MoTa>Sofa văng 3 chỗ đường nét uốn lượn mềm mại, chất liệu nhung dệt cao cấp bắt sáng tự nhiên.</MoTa>
+    <GiaBan>21500000</GiaBan>
+    <SoLuongTon>8</SoLuongTon>
+    <HinhAnh>/images/products/sofa-velvet-khronos.jpg</HinhAnh>
+    <Model3D>/models/GlamVelvetSofa.glb</Model3D>
+    <ChatLieu>Vải Nhung Cao Cấp &amp; Gỗ Sồi</ChatLieu>
+    <KichThuoc>225 x 92 x 80 cm</KichThuoc>
+    <MauSac>Xanh Ngọc</MauSac>
+    <TrangThai>Nổi bật</TrangThai>
+  </SanPham>
+  <SanPham>
+    <MaSanPham>9</MaSanPham>
+    <TenSanPham>Sofa Da Bò Khung Gỗ Sồi</TenSanPham>
+    <MaDanhMuc>1</MaDanhMuc>
+    <MoTa>Sofa da bò thật kết hợp khung gỗ sồi chạm khắc tinh xảo, phù hợp biệt thự và phòng khách rộng.</MoTa>
+    <GiaBan>28900000</GiaBan>
+    <SoLuongTon>5</SoLuongTon>
+    <HinhAnh>/images/products/sofa-da-go-khronos.jpg</HinhAnh>
+    <Model3D>/models/SheenWoodLeatherSofa.glb</Model3D>
+    <ChatLieu>Gỗ Sồi &amp; Da Bò Ý</ChatLieu>
+    <KichThuoc>240 x 95 x 84 cm</KichThuoc>
+    <MauSac>Nâu Da Bò</MauSac>
+    <TrangThai>Đang bán</TrangThai>
+  </SanPham>
+  <SanPham>
+    <MaSanPham>10</MaSanPham>
+    <TenSanPham>Ghế Bành Thư Giãn Sheen</TenSanPham>
+    <MaDanhMuc>6</MaDanhMuc>
+    <MoTa>Ghế bành đơn phong cách Scandinavian, vải dệt mềm thoáng khí, tựa lưng ôm trọn cột sống.</MoTa>
+    <GiaBan>7600000</GiaBan>
+    <SoLuongTon>15</SoLuongTon>
+    <HinhAnh>/images/products/ghe-sheen-khronos.jpg</HinhAnh>
+    <Model3D>/models/SheenChair.glb</Model3D>
+    <ChatLieu>Vải Nỉ Bỉ &amp; Gỗ Tần Bì</ChatLieu>
+    <KichThuoc>78 x 82 x 86 cm</KichThuoc>
+    <MauSac>Xám Tro</MauSac>
+    <TrangThai>Mới</TrangThai>
+  </SanPham>
+  <SanPham>
+    <MaSanPham>11</MaSanPham>
+    <TenSanPham>Ghế Armchair Cổ Điển Damask</TenSanPham>
+    <MaDanhMuc>6</MaDanhMuc>
+    <MoTa>Ghế armchair họa tiết cổ điển sang trọng, khung gỗ tự nhiên chạm trổ thủ công.</MoTa>
+    <GiaBan>9400000</GiaBan>
+    <SoLuongTon>9</SoLuongTon>
+    <HinhAnh>/images/products/ghe-damask-khronos.jpg</HinhAnh>
+    <Model3D>/models/ChairDamaskPurplegold.glb</Model3D>
+    <ChatLieu>Gỗ Dẻ Gai &amp; Gấm Damask</ChatLieu>
+    <KichThuoc>74 x 78 x 96 cm</KichThuoc>
+    <MauSac>Tím Ánh Kim</MauSac>
+    <TrangThai>Đang bán</TrangThai>
+  </SanPham>
+  <SanPham>
+    <MaSanPham>12</MaSanPham>
+    <TenSanPham>Đèn Bàn Nghệ Thuật Iridescence</TenSanPham>
+    <MaDanhMuc>7</MaDanhMuc>
+    <MoTa>Đèn bàn trang trí chao thủy tinh ánh sắc kết hợp chân đồng tạo điểm nhấn ấm áp cho phòng ngủ.</MoTa>
+    <GiaBan>2950000</GiaBan>
+    <SoLuongTon>24</SoLuongTon>
+    <HinhAnh>/images/products/den-ban-khronos.jpg</HinhAnh>
+    <Model3D>/models/IridescenceLamp.glb</Model3D>
+    <ChatLieu>Thủy Tinh &amp; Đồng Thau</ChatLieu>
+    <KichThuoc>32 x 32 x 52 cm</KichThuoc>
+    <MauSac>Ánh Đồng</MauSac>
+    <TrangThai>Mới</TrangThai>
+  </SanPham>
+  <SanPham>
+    <MaSanPham>13</MaSanPham>
+    <TenSanPham>Bình Hoa Thủy Tinh Pha Lê Decor</TenSanPham>
+    <MaDanhMuc>7</MaDanhMuc>
+    <MoTa>Bình hoa thủy tinh trong suốt kèm cụm hoa trang trí đặt bàn ăn hoặc kệ console.</MoTa>
+    <GiaBan>1650000</GiaBan>
+    <SoLuongTon>30</SoLuongTon>
+    <HinhAnh>/images/products/binh-hoa-khronos.jpg</HinhAnh>
+    <Model3D>/models/GlassVaseFlowers.glb</Model3D>
+    <ChatLieu>Thủy Tinh Pha Lê</ChatLieu>
+    <KichThuoc>22 x 22 x 38 cm</KichThuoc>
+    <MauSac>Trong Suốt</MauSac>
+    <TrangThai>Đang bán</TrangThai>
+  </SanPham>
+  <SanPham>
+    <MaSanPham>14</MaSanPham>
+    <TenSanPham>Cây Trang Trí Nội Thất Ceramic</TenSanPham>
+    <MaDanhMuc>7</MaDanhMuc>
+    <MoTa>Chậu cây xanh trang trí phong thủy cho phòng khách và góc làm việc thêm sức sống.</MoTa>
+    <GiaBan>1850000</GiaBan>
+    <SoLuongTon>20</SoLuongTon>
+    <HinhAnh>/images/products/cay-canh-khronos.jpg</HinhAnh>
+    <Model3D>/models/DiffuseTransmissionPlant.glb</Model3D>
+    <ChatLieu>Gốm Sứ &amp; Lá Nhựa Cao Cấp</ChatLieu>
+    <KichThuoc>35 x 35 x 72 cm</KichThuoc>
+    <MauSac>Xanh Lá</MauSac>
+    <TrangThai>Đang bán</TrangThai>
+  </SanPham>
+  <SanPham>
+    <MaSanPham>15</MaSanPham>
+    <TenSanPham>Tủ Quần Áo Cánh Lùa Bamboo</TenSanPham>
+    <MaDanhMuc>3</MaDanhMuc>
+    <MoTa>Tủ quần áo 2 cánh lùa tiết kiệm diện tích, kết hợp nan mây đan thoáng khí và thanh treo nhôm.</MoTa>
+    <GiaBan>16500000</GiaBan>
+    <SoLuongTon>6</SoLuongTon>
+    <HinhAnh>/images/products/tu-quan-ao-bamboo.svg</HinhAnh>
+    <Model3D>/models/tu-quan-ao-canh-lua.glb</Model3D>
+    <ChatLieu>Gỗ Tần Bì &amp; Mây Tự Nhiên</ChatLieu>
+    <KichThuoc>180 x 60 x 210 cm</KichThuoc>
+    <MauSac>Nâu Sáng</MauSac>
+    <TrangThai>Đang bán</TrangThai>
+  </SanPham>
+  <SanPham>
+    <MaSanPham>16</MaSanPham>
+    <TenSanPham>Kệ Sách Đứng 5 Tầng Forest</TenSanPham>
+    <MaDanhMuc>5</MaDanhMuc>
+    <MoTa>Kệ sách 5 tầng khung thép sơn tĩnh điện xanh rêu kết hợp đợt gỗ cao su ghép thanh.</MoTa>
+    <GiaBan>3200000</GiaBan>
+    <SoLuongTon>24</SoLuongTon>
+    <HinhAnh>/images/products/ke-sach-forest.svg</HinhAnh>
+    <ChatLieu>Gỗ Cao Su &amp; Thép</ChatLieu>
+    <KichThuoc>80 x 30 x 175 cm</KichThuoc>
+    <MauSac>Xanh Rêu</MauSac>
+    <TrangThai>Đang bán</TrangThai>
+  </SanPham>
+  <KhachHang>
+    <MaKhachHang>1</MaKhachHang>
+    <HoTen>Nguyễn Minh Khang</HoTen>
+    <SoDienThoai>0905123456</SoDienThoai>
+    <Email>khang.nguyen@gmail.com</Email>
+    <DiaChi>120 Nguyễn Văn Linh, Hải Châu, Đà Nẵng</DiaChi>
+  </KhachHang>
+  <KhachHang>
+    <MaKhachHang>2</MaKhachHang>
+    <HoTen>Trần Thị Thảo Vy</HoTen>
+    <SoDienThoai>0914223344</SoDienThoai>
+    <Email>thaovy.tran@gmail.com</Email>
+    <DiaChi>45 Lê Duẩn, Thanh Khê, Đà Nẵng</DiaChi>
+  </KhachHang>
+  <KhachHang>
+    <MaKhachHang>3</MaKhachHang>
+    <HoTen>Lê Hoàng Phúc</HoTen>
+    <SoDienThoai>0935889900</SoDienThoai>
+    <Email>phuc.le@gmail.com</Email>
+    <DiaChi>88 Võ Nguyên Giáp, Sơn Trà, Đà Nẵng</DiaChi>
+  </KhachHang>
+  <KhachHang>
+    <MaKhachHang>4</MaKhachHang>
+    <HoTen>Phạm Ngọc Anh</HoTen>
+    <SoDienThoai>0987654321</SoDienThoai>
+    <Email>ngocanh.pham@gmail.com</Email>
+    <DiaChi>15 Trần Phú, Hội An, Quảng Nam</DiaChi>
+  </KhachHang>
+  <KhachHang>
+    <MaKhachHang>5</MaKhachHang>
+    <HoTen>Võ Quốc Bảo</HoTen>
+    <SoDienThoai>0906778899</SoDienThoai>
+    <Email>bao.vo@gmail.com</Email>
+    <DiaChi>210 Điện Biên Phủ, Thanh Khê, Đà Nẵng</DiaChi>
+  </KhachHang>
+  <KhachHang>
+    <MaKhachHang>6</MaKhachHang>
+    <HoTen>Đặng Thu Hà</HoTen>
+    <SoDienThoai>0978112233</SoDienThoai>
+    <Email>ha.dang@gmail.com</Email>
+    <DiaChi>32 Phan Châu Trinh, Hải Châu, Đà Nẵng</DiaChi>
+  </KhachHang>
+  <KhachHang>
+    <MaKhachHang>7</MaKhachHang>
+    <HoTen>Huỳnh Tấn Phát</HoTen>
+    <SoDienThoai>0918445566</SoDienThoai>
+    <Email>phat.huynh@gmail.com</Email>
+    <DiaChi>74 Ngô Quyền, Sơn Trà, Đà Nẵng</DiaChi>
+  </KhachHang>
+  <KhachHang>
+    <MaKhachHang>8</MaKhachHang>
+    <HoTen>Bùi Khánh Linh</HoTen>
+    <SoDienThoai>0932556677</SoDienThoai>
+    <Email>linh.bui@gmail.com</Email>
+    <DiaChi>19 Quang Trung, Hải Châu, Đà Nẵng</DiaChi>
+  </KhachHang>
+  <KhachHang>
+    <MaKhachHang>9</MaKhachHang>
+    <HoTen>Trương Gia Huy</HoTen>
+    <SoDienThoai>0909334455</SoDienThoai>
+    <Email>huy.truong@gmail.com</Email>
+    <DiaChi>102 Hùng Vương, Hải Châu, Đà Nẵng</DiaChi>
+  </KhachHang>
+  <KhachHang>
+    <MaKhachHang>10</MaKhachHang>
+    <HoTen>Ngô Bảo Trâm</HoTen>
+    <SoDienThoai>0912667788</SoDienThoai>
+    <Email>tram.ngo@gmail.com</Email>
+    <DiaChi>56 Nguyễn Hữu Thọ, Cẩm Lệ, Đà Nẵng</DiaChi>
+  </KhachHang>
+  <KhachHang>
+    <MaKhachHang>11</MaKhachHang>
+    <HoTen>Đoàn Đức Thịnh</HoTen>
+    <SoDienThoai>0945778811</SoDienThoai>
+    <Email>thinh.doan@gmail.com</Email>
+    <DiaChi>18 Lý Thường Kiệt, Hải Châu, Đà Nẵng</DiaChi>
+  </KhachHang>
+  <KhachHang>
+    <MaKhachHang>12</MaKhachHang>
+    <HoTen>Lý Thanh Nhã</HoTen>
+    <SoDienThoai>0968990011</SoDienThoai>
+    <Email>nha.ly@gmail.com</Email>
+    <DiaChi>90 Hoàng Diệu, Hải Châu, Đà Nẵng</DiaChi>
+  </KhachHang>
+  <KhachHang>
+    <MaKhachHang>13</MaKhachHang>
+    <HoTen>Hoàng Anh Tuấn</HoTen>
+    <SoDienThoai>0938114477</SoDienThoai>
+    <Email>tuan.hoang@gmail.com</Email>
+    <DiaChi>145 Tôn Đức Thắng, Liên Chiểu, Đà Nẵng</DiaChi>
+  </KhachHang>
+  <KhachHang>
+    <MaKhachHang>14</MaKhachHang>
+    <HoTen>Phan Mỹ Duyên</HoTen>
+    <SoDienThoai>0977225588</SoDienThoai>
+    <Email>duyen.phan@gmail.com</Email>
+    <DiaChi>27 Núi Thành, Hải Châu, Đà Nẵng</DiaChi>
+  </KhachHang>
+  <KhachHang>
+    <MaKhachHang>15</MaKhachHang>
+    <HoTen>Tạ Minh Đạt</HoTen>
+    <SoDienThoai>0938002129</SoDienThoai>
+    <Email>taminhdatta@gmail.com</Email>
+    <DiaChi>48 Cao Thắng</DiaChi>
+  </KhachHang>
+  <DonHang>
+    <MaDonHang>1</MaDonHang>
+    <MaKhachHang>1</MaKhachHang>
+    <NgayDat>2026-11-06T04:03:28.34+07:00</NgayDat>
+    <TongTien>24400000</TongTien>
+    <TrangThai>Hoàn thành</TrangThai>
+  </DonHang>
+  <DonHang>
+    <MaDonHang>2</MaDonHang>
+    <MaKhachHang>2</MaKhachHang>
+    <NgayDat>2026-11-08T04:03:28.34+07:00</NgayDat>
+    <TongTien>17500000</TongTien>
+    <TrangThai>Hoàn thành</TrangThai>
+  </DonHang>
+  <DonHang>
+    <MaDonHang>3</MaDonHang>
+    <MaKhachHang>3</MaKhachHang>
+    <NgayDat>2026-11-10T04:03:28.34+07:00</NgayDat>
+    <TongTien>24900000</TongTien>
+    <TrangThai>Hoàn thành</TrangThai>
+  </DonHang>
+  <DonHang>
+    <MaDonHang>4</MaDonHang>
+    <MaKhachHang>4</MaKhachHang>
+    <NgayDat>2026-11-12T04:03:28.34+07:00</NgayDat>
+    <TongTien>18700000</TongTien>
+    <TrangThai>Hoàn thành</TrangThai>
+  </DonHang>
+  <DonHang>
+    <MaDonHang>5</MaDonHang>
+    <MaKhachHang>5</MaKhachHang>
+    <NgayDat>2026-11-14T04:03:28.34+07:00</NgayDat>
+    <TongTien>16500000</TongTien>
+    <TrangThai>Đã hủy</TrangThai>
+  </DonHang>
+  <DonHang>
+    <MaDonHang>6</MaDonHang>
+    <MaKhachHang>6</MaKhachHang>
+    <NgayDat>2026-11-16T04:03:28.34+07:00</NgayDat>
+    <TongTien>9700000</TongTien>
+    <TrangThai>Hoàn thành</TrangThai>
+  </DonHang>
+  <DonHang>
+    <MaDonHang>7</MaDonHang>
+    <MaKhachHang>7</MaKhachHang>
+    <NgayDat>2026-11-18T04:03:28.34+07:00</NgayDat>
+    <TongTien>25200000</TongTien>
+    <TrangThai>Hoàn thành</TrangThai>
+  </DonHang>
+  <DonHang>
+    <MaDonHang>8</MaDonHang>
+    <MaKhachHang>8</MaKhachHang>
+    <NgayDat>2026-11-20T04:03:28.34+07:00</NgayDat>
+    <TongTien>28900000</TongTien>
+    <TrangThai>Hoàn thành</TrangThai>
+  </DonHang>
+  <DonHang>
+    <MaDonHang>9</MaDonHang>
+    <MaKhachHang>9</MaKhachHang>
+    <NgayDat>2026-11-22T04:03:28.34+07:00</NgayDat>
+    <TongTien>18150000</TongTien>
+    <TrangThai>Hoàn thành</TrangThai>
+  </DonHang>
+  <DonHang>
+    <MaDonHang>10</MaDonHang>
+    <MaKhachHang>10</MaKhachHang>
+    <NgayDat>2026-11-24T04:03:28.34+07:00</NgayDat>
+    <TongTien>15800000</TongTien>
+    <TrangThai>Hoàn thành</TrangThai>
+  </DonHang>
+  <DonHang>
+    <MaDonHang>11</MaDonHang>
+    <MaKhachHang>11</MaKhachHang>
+    <NgayDat>2026-11-25T04:03:28.34+07:00</NgayDat>
+    <TongTien>20150000</TongTien>
+    <TrangThai>Đang giao</TrangThai>
+  </DonHang>
+  <DonHang>
+    <MaDonHang>12</MaDonHang>
+    <MaKhachHang>12</MaKhachHang>
+    <NgayDat>2026-11-26T04:03:28.34+07:00</NgayDat>
+    <TongTien>27850000</TongTien>
+    <TrangThai>Đang giao</TrangThai>
+  </DonHang>
+  <DonHang>
+    <MaDonHang>13</MaDonHang>
+    <MaKhachHang>13</MaKhachHang>
+    <NgayDat>2026-11-27T04:03:28.34+07:00</NgayDat>
+    <TongTien>21000000</TongTien>
+    <TrangThai>Đang giao</TrangThai>
+  </DonHang>
+  <DonHang>
+    <MaDonHang>14</MaDonHang>
+    <MaKhachHang>14</MaKhachHang>
+    <NgayDat>2026-11-28T04:03:28.34+07:00</NgayDat>
+    <TongTien>13750000</TongTien>
+    <TrangThai>Chờ xác nhận</TrangThai>
+  </DonHang>
+  <DonHang>
+    <MaDonHang>15</MaDonHang>
+    <MaKhachHang>1</MaKhachHang>
+    <NgayDat>2026-11-29T04:03:28.34+07:00</NgayDat>
+    <TongTien>14000000</TongTien>
+    <TrangThai>Chờ xác nhận</TrangThai>
+  </DonHang>
+  <DonHang>
+    <MaDonHang>16</MaDonHang>
+    <MaKhachHang>3</MaKhachHang>
+    <NgayDat>2026-11-30T04:03:28.34+07:00</NgayDat>
+    <TongTien>30750000</TongTien>
+    <TrangThai>Hoàn thành</TrangThai>
+  </DonHang>
+  <DonHang>
+    <MaDonHang>17</MaDonHang>
+    <MaKhachHang>15</MaKhachHang>
+    <NgayDat>2026-11-30T04:21:29.397+07:00</NgayDat>
+    <TongTien>15100000</TongTien>
+    <TrangThai>Chờ xác nhận</TrangThai>
+  </DonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>1</MaChiTiet>
+    <MaDonHang>1</MaDonHang>
+    <MaSanPham>1</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>18500000</DonGia>
+    <ThanhTien>18500000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>2</MaChiTiet>
+    <MaDonHang>1</MaDonHang>
+    <MaSanPham>12</MaSanPham>
+    <SoLuong>2</SoLuong>
+    <DonGia>2950000</DonGia>
+    <ThanhTien>5900000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>3</MaChiTiet>
+    <MaDonHang>2</MaDonHang>
+    <MaSanPham>2</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>14200000</DonGia>
+    <ThanhTien>14200000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>4</MaChiTiet>
+    <MaDonHang>2</MaDonHang>
+    <MaSanPham>13</MaSanPham>
+    <SoLuong>2</SoLuong>
+    <DonGia>1650000</DonGia>
+    <ThanhTien>3300000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>5</MaChiTiet>
+    <MaDonHang>3</MaDonHang>
+    <MaSanPham>3</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>24900000</DonGia>
+    <ThanhTien>24900000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>6</MaChiTiet>
+    <MaDonHang>4</MaDonHang>
+    <MaSanPham>4</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>6800000</DonGia>
+    <ThanhTien>6800000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>7</MaChiTiet>
+    <MaDonHang>4</MaDonHang>
+    <MaSanPham>6</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>11900000</DonGia>
+    <ThanhTien>11900000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>8</MaChiTiet>
+    <MaDonHang>5</MaDonHang>
+    <MaSanPham>15</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>16500000</DonGia>
+    <ThanhTien>16500000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>9</MaChiTiet>
+    <MaDonHang>6</MaDonHang>
+    <MaSanPham>5</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>5400000</DonGia>
+    <ThanhTien>5400000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>10</MaChiTiet>
+    <MaDonHang>6</MaDonHang>
+    <MaSanPham>7</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>4300000</DonGia>
+    <ThanhTien>4300000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>11</MaChiTiet>
+    <MaDonHang>7</MaDonHang>
+    <MaSanPham>8</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>21500000</DonGia>
+    <ThanhTien>21500000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>12</MaChiTiet>
+    <MaDonHang>7</MaDonHang>
+    <MaSanPham>14</MaSanPham>
+    <SoLuong>2</SoLuong>
+    <DonGia>1850000</DonGia>
+    <ThanhTien>3700000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>13</MaChiTiet>
+    <MaDonHang>8</MaDonHang>
+    <MaSanPham>9</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>28900000</DonGia>
+    <ThanhTien>28900000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>14</MaChiTiet>
+    <MaDonHang>9</MaDonHang>
+    <MaSanPham>10</MaSanPham>
+    <SoLuong>2</SoLuong>
+    <DonGia>7600000</DonGia>
+    <ThanhTien>15200000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>15</MaChiTiet>
+    <MaDonHang>9</MaDonHang>
+    <MaSanPham>12</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>2950000</DonGia>
+    <ThanhTien>2950000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>16</MaChiTiet>
+    <MaDonHang>10</MaDonHang>
+    <MaSanPham>11</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>9400000</DonGia>
+    <ThanhTien>9400000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>17</MaChiTiet>
+    <MaDonHang>10</MaDonHang>
+    <MaSanPham>16</MaSanPham>
+    <SoLuong>2</SoLuong>
+    <DonGia>3200000</DonGia>
+    <ThanhTien>6400000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>18</MaChiTiet>
+    <MaDonHang>11</MaDonHang>
+    <MaSanPham>1</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>18500000</DonGia>
+    <ThanhTien>18500000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>19</MaChiTiet>
+    <MaDonHang>11</MaDonHang>
+    <MaSanPham>13</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>1650000</DonGia>
+    <ThanhTien>1650000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>20</MaChiTiet>
+    <MaDonHang>12</MaDonHang>
+    <MaSanPham>3</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>24900000</DonGia>
+    <ThanhTien>24900000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>21</MaChiTiet>
+    <MaDonHang>12</MaDonHang>
+    <MaSanPham>12</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>2950000</DonGia>
+    <ThanhTien>2950000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>22</MaChiTiet>
+    <MaDonHang>13</MaDonHang>
+    <MaSanPham>2</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>14200000</DonGia>
+    <ThanhTien>14200000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>23</MaChiTiet>
+    <MaDonHang>13</MaDonHang>
+    <MaSanPham>4</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>6800000</DonGia>
+    <ThanhTien>6800000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>24</MaChiTiet>
+    <MaDonHang>14</MaDonHang>
+    <MaSanPham>6</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>11900000</DonGia>
+    <ThanhTien>11900000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>25</MaChiTiet>
+    <MaDonHang>14</MaDonHang>
+    <MaSanPham>14</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>1850000</DonGia>
+    <ThanhTien>1850000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>26</MaChiTiet>
+    <MaDonHang>15</MaDonHang>
+    <MaSanPham>5</MaSanPham>
+    <SoLuong>2</SoLuong>
+    <DonGia>5400000</DonGia>
+    <ThanhTien>10800000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>27</MaChiTiet>
+    <MaDonHang>15</MaDonHang>
+    <MaSanPham>16</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>3200000</DonGia>
+    <ThanhTien>3200000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>28</MaChiTiet>
+    <MaDonHang>16</MaDonHang>
+    <MaSanPham>8</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>21500000</DonGia>
+    <ThanhTien>21500000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>29</MaChiTiet>
+    <MaDonHang>16</MaDonHang>
+    <MaSanPham>10</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>7600000</DonGia>
+    <ThanhTien>7600000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>30</MaChiTiet>
+    <MaDonHang>16</MaDonHang>
+    <MaSanPham>13</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>1650000</DonGia>
+    <ThanhTien>1650000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>31</MaChiTiet>
+    <MaDonHang>17</MaDonHang>
+    <MaSanPham>16</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>3200000</DonGia>
+    <ThanhTien>3200000</ThanhTien>
+  </ChiTietDonHang>
+  <ChiTietDonHang>
+    <MaChiTiet>32</MaChiTiet>
+    <MaDonHang>17</MaDonHang>
+    <MaSanPham>6</MaSanPham>
+    <SoLuong>1</SoLuong>
+    <DonGia>11900000</DonGia>
+    <ThanhTien>11900000</ThanhTien>
+  </ChiTietDonHang>
+</NguyenPhatFurnitureDataSet>

@@ -1,0 +1,57 @@
+@{
+    ViewData["Title"] = "Bài 8: Live Search trên XML";
+}
+
+<partial name="_XmlNav" />
+
+<div class="panel">
+    <h2 style="margin-top:0;color:var(--green-900);">Bài 8 — Tìm kiếm sản phẩm trực tiếp trên XML (Live Search + Fetch API)</h2>
+    <p style="color:var(--muted);">Nhập từ khóa tiếng Việt (có dấu hoặc không dấu như <code>sofa</code>, <code>go soi</code>, <code>giuong</code>), JavaScript gửi Fetch API tới <code>/Xml/TimKiem</code> để đọc <code>SanPham.xml</code> mà không cần tải lại trang.</p>
+
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px;">
+        <input type="text" id="bai8Input" class="form-control" style="max-width:440px;" placeholder="Gõ tên sản phẩm, chất liệu hoặc màu sắc..." />
+        <span id="bai8Status" class="badge badge-green">Sẵn sàng</span>
+    </div>
+
+    <div id="bai8Results" class="product-grid"></div>
+</div>
+
+@section Scripts {
+<script>
+(function () {
+    const input = document.getElementById("bai8Input");
+    const status = document.getElementById("bai8Status");
+    const results = document.getElementById("bai8Results");
+
+    async function runSearch(q) {
+        const res = await fetch(`/Xml/TimKiem?q=${encodeURIComponent(q)}`);
+        const data = await res.json();
+        status.textContent = `${data.total} kết quả • ${data.elapsedMs} ms`;
+        if (!data.items || data.items.length === 0) {
+            results.innerHTML = `<div class="panel" style="grid-column:1/-1;">Không tìm thấy sản phẩm khớp với "${escapeHtml(q)}".</div>`;
+            return;
+        }
+        results.innerHTML = data.items.map(it => `
+            <article class="product-card">
+                <a class="product-thumb" href="${it.url}">
+                    <img src="${it.hinhAnh}" alt="${escapeHtml(it.ten)}" />
+                    <div class="product-badges">${it.co3D ? '<span class="pill-3d">🧊 3D</span>' : ''}</div>
+                </a>
+                <div class="product-body">
+                    <div class="product-cat">${escapeHtml(it.danhMuc)}</div>
+                    <a class="product-title" href="${it.url}">${escapeHtml(it.ten)}</a>
+                    <div class="product-specs">${escapeHtml(it.chatLieu)} • ${escapeHtml(it.mauSac)}</div>
+                    <div class="product-foot">
+                        <span class="product-price">${it.giaFormatted}</span>
+                        <a href="${it.url}" class="btn btn-primary btn-sm">Chi tiết</a>
+                    </div>
+                </div>
+            </article>
+        `).join("");
+    }
+
+    input.addEventListener("input", () => runSearch(input.value.trim()));
+    runSearch("");
+})();
+</script>
+}

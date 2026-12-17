@@ -1,0 +1,59 @@
+@model Website_BánNộiThất_XML.Models.CheckoutViewModel
+@{
+    ViewData["Title"] = "Đặt hàng";
+}
+
+<h2 style="color:var(--green-900);margin-top:0;">Thông tin giao hàng &amp; Xác nhận đơn</h2>
+
+<div class="split-2">
+    <div class="panel">
+        <h3 style="margin-top:0;">Thông tin khách hàng</h3>
+        <form asp-action="ThanhToan" method="post">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+            <div class="form-group">
+                <label class="form-label">Họ và tên *</label>
+                <input asp-for="HoTen" class="form-control" placeholder="Nguyễn Văn A" />
+                <span asp-validation-for="HoTen" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Số điện thoại *</label>
+                <input asp-for="SoDienThoai" class="form-control" placeholder="0905123456" />
+                <span asp-validation-for="SoDienThoai" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Email</label>
+                <input asp-for="Email" class="form-control" placeholder="email@example.com" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label class="form-label">Địa chỉ nhận hàng *</label>
+                <textarea asp-for="DiaChi" class="form-control" rows="3" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/thành"></textarea>
+                <span asp-validation-for="DiaChi" class="text-danger"></span>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Xác nhận đặt hàng (@Model.TongTien.ToString("N0") đ)</button>
+        </form>
+    </div>
+
+    <div class="panel">
+        <h3 style="margin-top:0;">Tóm tắt đơn hàng (@Model.Items.Sum(x => x.SoLuong) sản phẩm)</h3>
+        <table class="data-table">
+            <thead>
+                <tr><th>Sản phẩm</th><th>SL</th><th>Thành tiền</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td>@item.TenSanPham</td>
+                        <td>@item.SoLuong</td>
+                        <td>@item.ThanhTien.ToString("N0") đ</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        <div style="margin-top:16px;text-align:right;font-size:20px;font-weight:800;color:var(--green-800);">
+            Tổng cộng: @Model.TongTien.ToString("N0") đ
+        </div>
+    </div>
+</div>

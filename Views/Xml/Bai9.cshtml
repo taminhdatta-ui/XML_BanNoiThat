@@ -1,0 +1,48 @@
+@{
+    ViewData["Title"] = "Bài 9: SQL Server / MySQL sang XML";
+    string db = ViewBag.Db ?? "SqlServer";
+    string table = ViewBag.Table ?? "SanPham";
+}
+
+<partial name="_XmlNav" />
+
+<div class="panel">
+    <h2 style="margin-top:0;color:var(--green-900);">Bài 9 — Xuất bảng từ SQL Server / MySQL sang tệp XML &amp; Cho phép tải về</h2>
+
+    <form method="get" asp-action="Bai9" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:16px;">
+        <div class="form-group" style="margin:0;width:200px;">
+            <label class="form-label">CSDL nguồn</label>
+            <select name="db" class="form-control">
+                <option value="SqlServer" selected="@(db == "SqlServer")">SQL Server</option>
+                <option value="MySql" selected="@(db == "MySql")">MySQL</option>
+            </select>
+        </div>
+        <div class="form-group" style="margin:0;width:220px;">
+            <label class="form-label">Bảng dữ liệu</label>
+            <select name="table" class="form-control">
+                @foreach (var tbl in Website_BánNộiThất_XML.Data.TableDefs.OrderedForExport)
+                {
+                    <option value="@tbl" selected="@(table == tbl)">@tbl</option>
+                }
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Xuất XML</button>
+        @if (ViewBag.FileName != null)
+        {
+            <a asp-action="DownloadXml" asp-route-file="@ViewBag.FileName" class="btn btn-wood">Tải file @ViewBag.FileName</a>
+        }
+    </form>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">
+            <strong>@ViewBag.Error</strong><br />
+            <small>Nếu chọn MySQL, hãy kiểm tra mật khẩu trong <code>appsettings.json</code> (<code>Database:MySql</code>) và chạy khởi tạo ở Bài 12.</small>
+        </div>
+    }
+    else
+    {
+        <p>Đã xuất <strong>@ViewBag.RowCount</strong> bản ghi từ <strong>@db</strong> bảng <code>@table</code>:</p>
+        <pre class="code-box">@ViewBag.XmlContent</pre>
+    }
+</div>
