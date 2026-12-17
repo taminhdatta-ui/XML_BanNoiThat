@@ -1,0 +1,26 @@
+@model DanhMuc
+@{
+    ViewData["Title"] = "Sửa Danh mục";
+}
+
+<div class="np-card p-4">
+    <h4 class="fw-bold mb-3" style="color: var(--np-primary);">Cập nhật Danh mục #@Model.MaDanhMuc</h4>
+    <form asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="MaDanhMuc" />
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger small py-2"></div>
+        <div class="mb-3">
+            <label asp-for="TenDanhMuc" class="form-label fw-semibold">Tên danh mục</label>
+            <input asp-for="TenDanhMuc" class="form-control" required />
+            <span asp-validation-for="TenDanhMuc" class="text-danger small"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="MoTa" class="form-label fw-semibold">Mô tả</label>
+            <textarea asp-for="MoTa" rows="3" class="form-control"></textarea>
+        </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-np-primary">Cập nhật</button>
+            <a asp-action="Index" class="btn btn-np-outline">Quay lại</a>
+        </div>
+    </form>
+</div>

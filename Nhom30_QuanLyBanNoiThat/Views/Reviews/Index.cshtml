@@ -1,0 +1,83 @@
+@model List<DanhGia>
+@{
+    ViewData["Title"] = "Quản lý Đánh giá";
+    var canDelete = User.IsInRole(RoleNames.QuanTri) || User.IsInRole(RoleNames.ChuShop);
+}
+
+<div class="np-card p-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+            <h4 class="fw-bold mb-0" style="color: var(--np-primary);">Đánh giá Sản phẩm từ Khách hàng</h4>
+            <small class="text-muted">Tìm kiếm realtime và tự động tặng Voucher ở mốc 3, 6, 9... đánh giá</small>
+        </div>
+        <div class="d-flex gap-2">
+            <a class="btn btn-sm btn-np-outline" asp-action="ExportXml">Xuất XML</a>
+            <a class="btn btn-sm btn-np-outline" asp-action="ExportHtml" target="_blank">Xuất HTML (XSLT)</a>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <input type="text" id="reviewSearch" value="@ViewBag.Keyword" class="form-control"
+               placeholder="Tìm kiếm realtime theo sản phẩm, tên khách hàng, bình luận..." />
+    </div>
+
+    <div class="table-responsive">
+        <table class="table np-table table-hover align-middle">
+            <thead>
+                <tr><th>Sản phẩm</th><th>Khách hàng</th><th>Đơn hàng</th><th>Số sao</th><th>Bình luận</th><th>Ngày</th>@if(canDelete){<th></th>}</tr>
+            </thead>
+            <tbody id="reviewBody">
+                @foreach (var r in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@r.TenSanPham</td>
+                        <td>@r.TenKhachHang</td>
+                        <td><a asp-controller="Orders" asp-action="Details" asp-route-id="@r.MaDonHang">#@r.MaDonHang</a></td>
+                        <td><span class="badge badge-soft-warning">@r.SoSao ★</span></td>
+                        <td>@r.BinhLuan</td>
+                        <td class="small text-muted">@r.NgayTao.ToString("dd/MM/yyyy")</td>
+                        @if (canDelete)
+                        {
+                            <td class="text-end">
+                                <form asp-action="Delete" asp-route-id="@r.MaDanhGia" method="post" onsubmit="return confirm('Xóa đánh giá này?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                                </form>
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+(() => {
+    const input = document.getElementById("reviewSearch");
+    const body = document.getElementById("reviewBody");
+    const canDelete = @(canDelete ? "true" : "false");
+    const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
+
+    input.addEventListener("input", NP.debounce(async () => {
+        const res = await fetch(`/Reviews/Search?q=${encodeURIComponent(input.value.trim())}`);
+        const list = await res.json();
+        if (!list.length) {
+            body.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-3">Không có đánh giá phù hợp.</td></tr>`;
+            return;
+        }
+        body.innerHTML = list.map(r => `
+            <tr>
+                <td class="fw-semibold">${r.tenSanPham}</td>
+                <td>${r.tenKhachHang}</td>
+                <td><a href="/Orders/Details/${r.maDonHang}">#${r.maDonHang}</a></td>
+                <td><span class="badge badge-soft-warning">${r.soSao} ★</span></td>
+                <td>${r.binhLuan || ""}</td>
+                <td class="small text-muted">${r.ngayTao}</td>
+                ${canDelete ? `<td class="text-end"><form action="/Reviews/Delete/${r.maDanhGia}" method="post" onsubmit="return confirm('Xóa đánh giá này?');"><input type="hidden" name="__RequestVerificationToken" value="${token}" /><button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button></form></td>` : ""}
+            </tr>`).join("");
+    }, 220));
+})();
+</script>
+}

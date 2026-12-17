@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<furnitures>
+  <furniture idDanhMuc="1">
+    <TenSanPham>Sofa Băng Vải Nhung Verona</TenSanPham>
+    <MoTa>Sofa băng 3 chỗ phong cách Bắc Âu, nệm mút D40 êm ái, 220x88x82 cm</MoTa>
+    <HinhAnhChinh>/images/products/SF-002.jpg</HinhAnhChinh>
+    <Model3D>/models/SF-002.glb</Model3D>
+    <GiaBan>10900000</GiaBan>
+    <SoLuongTon>15</SoLuongTon>
+    <TrangThai>1</TrangThai>
+  </furniture>
+  <furniture idDanhMuc="2">
+    <TenSanPham>Bàn Ăn Mặt Đá Ceramic Roma</TenSanPham>
+    <MoTa>Mặt đá Ceramic chống trầy 160x80 cm, chân thép sơn tĩnh điện</MoTa>
+    <HinhAnhChinh>/images/products/BA-002.jpg</HinhAnhChinh>
+    <Model3D>/models/BA-002.glb</Model3D>
+    <GiaBan>11400000</GiaBan>
+    <SoLuongTon>12</SoLuongTon>
+    <TrangThai>1</TrangThai>
+  </furniture>
+</furnitures>

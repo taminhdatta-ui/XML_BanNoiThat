@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7F5F0"/>
+      <stop offset="100%" stop-color="#ECE7DC"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="420" fill="url(#bg)"/>
+  <circle cx="480" cy="95" r="70" fill="#B08968" opacity="0.08"/>
+  <circle cx="115" cy="110" r="50" fill="#1B4332" opacity="0.08"/>
+  
+        <ellipse cx="300" cy="340" rx="200" ry="20" fill="#d9d2c5"/>
+        <rect x="120" y="195" width="360" height="22" rx="6" fill="#B08968"/>
+        <rect x="145" y="217" width="16" height="115" rx="3" fill="#8C6239"/>
+        <rect x="439" y="217" width="16" height="115" rx="3" fill="#8C6239"/>
+        <rect x="180" y="150" width="60" height="55" rx="8" fill="#1B4332"/>
+        <rect x="180" y="235" width="60" height="14" rx="4" fill="#2D6A4F"/>
+        <rect x="188" y="249" width="8" height="82" fill="#8C6239"/>
+        <rect x="224" y="249" width="8" height="82" fill="#8C6239"/>
+        <rect x="360" y="150" width="60" height="55" rx="8" fill="#1B4332"/>
+        <rect x="360" y="235" width="60" height="14" rx="4" fill="#2D6A4F"/>
+        <rect x="368" y="249" width="8" height="82" fill="#8C6239"/>
+        <rect x="404" y="249" width="8" height="82" fill="#8C6239"/>
+        <ellipse cx="300" cy="186" rx="26" ry="9" fill="#EAE2D6"/>
+    
+  <text x="30" y="392" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#1B4332" opacity="0.55">NGUYÊN PHÁT FURNITURE</text>
+</svg>

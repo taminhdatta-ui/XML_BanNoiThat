@@ -1,0 +1,48 @@
+@model NguoiDung
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân";
+}
+
+<div class="np-card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h4 class="fw-bold mb-0" style="color: var(--np-primary);">Hồ sơ cá nhân</h4>
+            <small class="text-muted">Vai trò: @RoleNames.ToDisplayName(Model.TenVaiTro)</small>
+        </div>
+        <span class="badge badge-soft-success">@Model.Email</span>
+    </div>
+
+    <form asp-action="Profile" method="post">
+        @Html.AntiForgeryToken()
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Họ tên</label>
+                <input name="hoTen" value="@Model.HoTen" class="form-control" required />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label fw-semibold">Số điện thoại</label>
+                <input name="soDienThoai" value="@Model.SoDienThoai" class="form-control" required />
+            </div>
+            <div class="col-md-8">
+                <label class="form-label fw-semibold">Địa chỉ</label>
+                <input name="diaChi" value="@Model.DiaChi" class="form-control" />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label fw-semibold">Đổi mật khẩu mới (nếu muốn)</label>
+                <input name="matKhauMoi" type="password" class="form-control" placeholder="Để trống nếu giữ nguyên" />
+            </div>
+        </div>
+        @if (!string.IsNullOrEmpty(Model.MaNhanVien))
+        {
+            <div class="alert alert-light border mt-3 small">
+                Mã nhân viên: <strong>@Model.MaNhanVien</strong> — Chức vụ: <strong>@Model.ChucVu</strong>
+            </div>
+        }
+        <button type="submit" class="btn btn-np-primary mt-3">Lưu thay đổi</button>
+    </form>
+    <hr class="my-4" />
+    <form asp-action="Logout" method="post" class="d-inline">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-outline-danger btn-sm">Đăng xuất tài khoản</button>
+    </form>
+</div>

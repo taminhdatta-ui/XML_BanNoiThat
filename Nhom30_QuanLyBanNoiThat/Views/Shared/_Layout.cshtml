@@ -1,0 +1,177 @@
+@inject IHttpContextAccessor HttpCtx
+@{
+    var cartCount = HttpCtx.HttpContext?.Session.GetCart().Sum(i => i.SoLuong) ?? 0;
+    var isAuth = User.Identity?.IsAuthenticated == true;
+    var roleDisplay = User.FindFirst("RoleDisplay")?.Value ?? "";
+    var ctrl = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var isAdmin = User.IsInRole(RoleNames.QuanTri);
+    var isStaff = User.IsInRole(RoleNames.ChuShop) || User.IsInRole(RoleNames.NhanVienKho) || User.IsInRole(RoleNames.NhanVienGiaoHang);
+    var isCust = User.IsInRole(RoleNames.KhachHang);
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Nội Thất Nguyễn Phát</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <script>
+        window.npFallbackSvg = function (categoryName) {
+            var label = (categoryName || "Nội thất").replace(/[<>&"]/g, "");
+            var svg = "<svg xmlns='http://www.w3.org/2000/svg' width='400' height='260' viewBox='0 0 400 260'>" +
+                "<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='#eaf4ee'/><stop offset='100%' stop-color='#d5e9dd'/></linearGradient></defs>" +
+                "<rect width='400' height='260' fill='url(#g)'/>" +
+                "<g fill='none' stroke='#1b6b42' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' transform='translate(145,58)'>" +
+                "<rect x='10' y='40' width='90' height='45' rx='8' fill='#ffffff'/>" +
+                "<path d='M20 40 V25 a8 8 0 0 1 8-8 h54 a8 8 0 0 1 8 8 v15'/>" +
+                "<line x1='22' y1='85' x2='22' y2='100'/><line x1='88' y1='85' x2='88' y2='100'/></g>" +
+                "<text x='200' y='200' text-anchor='middle' font-family='Segoe UI, Arial' font-size='15' font-weight='600' fill='#1b6b42'>" + label + "</text>" +
+                "</svg>";
+            return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+        };
+    </script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <header>
+        <nav class="navbar navbar-expand-xl np-navbar sticky-top">
+            <div class="container-fluid px-3 px-lg-4">
+                <a class="navbar-brand np-brand d-flex align-items-center gap-2"
+                   asp-controller="@(isAuth ? "Dashboard" : "Account")"
+                   asp-action="@(isAuth ? "Index" : "Login")">
+                    <span class="px-2 py-1 rounded text-white" style="background: var(--np-primary); font-size: .85rem;">NP</span>
+                    <span>Nội Thất Nguyễn Phát</span>
+                </a>
+                @if (isAuth)
+                {
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="mainNav">
+                        <ul class="navbar-nav me-auto mb-2 mb-xl-0 gap-xl-1">
+                            @if (isAdmin)
+                            {
+                                <li class="nav-item"><a class="nav-link np-header-link @(ctrl == "Dashboard" ? "active" : "")" asp-controller="Dashboard" asp-action="Index">Dashboard</a></li>
+                                <li class="nav-item"><a class="nav-link np-header-link @(ctrl == "Users" ? "active" : "")" asp-controller="Users" asp-action="Index">Tài khoản</a></li>
+                                <li class="nav-item"><a class="nav-link np-header-link @(ctrl == "Categories" ? "active" : "")" asp-controller="Categories" asp-action="Index">Danh mục</a></li>
+                                <li class="nav-item"><a class="nav-link np-header-link @(ctrl == "Products" ? "active" : "")" asp-controller="Products" asp-action="Index">Sản phẩm</a></li>
+                                <li class="nav-item"><a class="nav-link np-header-link @(ctrl == "Orders" ? "active" : "")" asp-controller="Orders" asp-action="Index">Đơn hàng</a></li>
+                                <li class="nav-item"><a class="nav-link np-header-link @(ctrl == "Promotions" ? "active" : "")" asp-controller="Promotions" asp-action="Index">Khuyến mãi</a></li>
+                                <li class="nav-item"><a class="nav-link np-header-link @(ctrl == "Reviews" ? "active" : "")" asp-controller="Reviews" asp-action="Index">Đánh giá</a></li>
+                            }
+                            else if (isStaff)
+                            {
+                                <li class="nav-item"><a class="nav-link np-header-link @(ctrl == "Dashboard" ? "active" : "")" asp-controller="Dashboard" asp-action="Index">Bàn làm việc</a></li>
+                                <li class="nav-item"><a class="nav-link np-header-link @(ctrl == "Orders" ? "active" : "")" asp-controller="Orders" asp-action="Index">Xử lý Đơn hàng</a></li>
+                                <li class="nav-item"><a class="nav-link np-header-link @(ctrl == "Products" ? "active" : "")" asp-controller="Products" asp-action="Index">Kho sản phẩm</a></li>
+                                <li class="nav-item"><a class="nav-link np-header-link @(ctrl == "Chatbot" ? "active" : "")" asp-controller="Chatbot" asp-action="Index">Hỗ trợ khách hàng</a></li>
+                            }
+                            else
+                            {
+                                <li class="nav-item"><a class="nav-link np-header-link @(ctrl == "Dashboard" ? "active" : "")" asp-controller="Dashboard" asp-action="Index">Trang chủ</a></li>
+                                <li class="nav-item"><a class="nav-link np-header-link @(ctrl == "Home" ? "active" : "")" asp-controller="Home" asp-action="Index">Sản phẩm</a></li>
+                                <li class="nav-item"><a class="nav-link np-header-link @(ctrl == "Orders" ? "active" : "")" asp-controller="Orders" asp-action="Index">Đơn hàng của tôi</a></li>
+                                <li class="nav-item"><a class="nav-link np-header-link @(ctrl == "Promotions" ? "active" : "")" asp-controller="Promotions" asp-action="Index">Kho Voucher</a></li>
+                                <li class="nav-item"><a class="nav-link np-header-link @(ctrl == "Chatbot" ? "active" : "")" asp-controller="Chatbot" asp-action="Index">Tư vấn nội thất</a></li>
+                            }
+                        </ul>
+
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            @if (isCust)
+                            {
+                                <a class="btn btn-np-outline btn-sm position-relative" asp-controller="Orders" asp-action="Cart">
+                                    Giỏ hàng
+                                    <span class="badge rounded-pill text-bg-success ms-1 np-cart-badge">@cartCount</span>
+                                </a>
+                            }
+                            <div class="dropdown">
+                                <button class="btn btn-sm btn-np-outline dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                    @User.Identity?.Name <span class="badge badge-soft-success ms-1">@roleDisplay</span>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                                    <li><a class="dropdown-item" asp-controller="Account" asp-action="Profile">Hồ sơ cá nhân</a></li>
+                                    <li><hr class="dropdown-divider" /></li>
+                                    <li>
+                                        <form asp-controller="Account" asp-action="Logout" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="dropdown-item text-danger">Đăng xuất</button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </nav>
+    </header>
+
+    <div id="np-toast-host" class="np-toast-box"></div>
+
+    <div class="container my-4 flex-grow-1">
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <main role="main">@RenderBody()</main>
+    </div>
+
+    <footer class="border-top bg-white py-4 mt-5">
+        <div class="container">
+            <div class="row g-4 small">
+                <div class="col-md-5">
+                    <div class="fw-bold fs-6 mb-2" style="color: var(--np-primary);">NỘI THẤT NGUYỄN PHÁT</div>
+                    <p class="text-muted mb-0">
+                        Chuyên thiết kế và cung cấp nội thất phòng khách, phòng ăn, phòng ngủ gỗ tự nhiên và phong cách hiện đại.
+                        Cam kết chất lượng, bảo hành 24 tháng, hỗ trợ giao hàng và lắp đặt tận nơi.
+                    </p>
+                </div>
+                <div class="col-md-3">
+                    <div class="fw-bold mb-2">Dịch vụ khách hàng</div>
+                    <ul class="list-unstyled text-muted mb-0 d-grid gap-1">
+                        @if (isAuth)
+                        {
+                            <li><a asp-controller="Home" asp-action="Index">Sản phẩm nội thất</a></li>
+                            <li><a asp-controller="Orders" asp-action="Index">Tra cứu đơn hàng</a></li>
+                            <li><a asp-controller="Chatbot" asp-action="Index">Tư vấn chọn nội thất</a></li>
+                        }
+                        else
+                        {
+                            <li>Giao hàng &amp; lắp đặt tận nơi</li>
+                            <li>Bảo hành gỗ 24 tháng</li>
+                            <li>Đổi trả trong 7 ngày</li>
+                        }
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <div class="fw-bold mb-2">Thông tin liên hệ</div>
+                    <ul class="list-unstyled text-muted mb-0 d-grid gap-1">
+                        <li>Showroom: 48 Cao Thắng, Hải Châu, Đà Nẵng</li>
+                        <li>Hotline: 0905 688 999 (8:00 – 21:00)</li>
+                        <li>Email: cskh@noithatnguyenphat.vn</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-top mt-3 pt-3 text-center text-muted small">
+                &copy; 2026 Nội Thất Nguyễn Phát. Mọi quyền được bảo lưu.
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

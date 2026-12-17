@@ -1,0 +1,55 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<div class="row justify-content-center my-4">
+    <div class="col-md-6 col-lg-5">
+        <div class="np-card p-4">
+            <h3 class="fw-bold mb-1" style="color: var(--np-primary);">Đăng nhập hệ thống</h3>
+            <p class="text-muted small mb-4">Đăng nhập để vào Dashboard và trang quản lý theo vai trò của bạn.</p>
+
+            <form asp-action="Login" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="ReturnUrl" />
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger small py-2"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label fw-semibold">Email</label>
+                    <input asp-for="Email" id="loginEmail" class="form-control" placeholder="vd: admin@noithat.vn" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="MatKhau" class="form-label fw-semibold">Mật khẩu</label>
+                    <input asp-for="MatKhau" id="loginPassword" class="form-control" placeholder="••••••" />
+                    <span asp-validation-for="MatKhau" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-np-primary w-100 py-2 fw-semibold">Đăng nhập</button>
+            </form>
+
+            <div class="text-center mt-3 small">
+                Chưa có tài khoản khách hàng? <a asp-action="Register" class="fw-semibold">Đăng ký ngay</a>
+            </div>
+
+            <hr class="my-4" />
+            <div class="small fw-semibold mb-2 text-muted">Chọn nhanh 1 trong 3 vai trò mẫu (Mật khẩu: 123456):</div>
+            <div class="d-flex flex-wrap gap-2">
+                <button type="button" class="btn btn-sm btn-np-outline" onclick="fillAccount('admin@noithat.vn')">Admin</button>
+                <button type="button" class="btn btn-sm btn-np-outline" onclick="fillAccount('kho1@noithat.vn')">Nhân viên</button>
+                <button type="button" class="btn btn-sm btn-np-outline" onclick="fillAccount('khach1@gmail.com')">Khách hàng</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        function fillAccount(email) {
+            document.getElementById("loginEmail").value = email;
+            document.getElementById("loginPassword").value = "123456";
+        }
+    </script>
+}
