@@ -8,3 +8,4 @@ obj/
 *.cache
 .DS_Store
 Thumbs.db
+**/App_Data/Sync/

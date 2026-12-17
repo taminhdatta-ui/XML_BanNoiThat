@@ -157,3 +157,41 @@ public class XmlCenterViewModel
     public string? ImportStatusMessage { get; set; }
     public List<Dictionary<string, string>> ParsedPreviewRows { get; set; } = new();
 }
+
+public class SyncDiffItem
+{
+    public string Key { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string Action { get; set; } = ""; // ThemMoi | CapNhat | BoQua
+    public string Detail { get; set; } = "";
+}
+
+public class SyncResultViewModel
+{
+    public string TableName { get; set; } = "SanPham";
+    public string Direction { get; set; } = "SqlToMySql";
+    public string SourceDb { get; set; } = "SQL Server";
+    public string TargetDb { get; set; } = "MySQL";
+    public bool Executed { get; set; }
+    public string? Error { get; set; }
+    public int AddedCount { get; set; }
+    public int UpdatedCount { get; set; }
+    public int SkippedCount { get; set; }
+    public long ElapsedMs { get; set; }
+    public string? IntermediateXmlPath { get; set; }
+    public string? IntermediateXmlPreview { get; set; }
+    public List<string> Logs { get; set; } = new();
+    public List<SyncDiffItem> Diffs { get; set; } = new();
+
+    public string SqlServer { get; set; } = ".";
+    public string SqlDatabase { get; set; } = "NguyenPhatFurniture_XML";
+    public bool SqlUseWindowsAuth { get; set; } = true;
+    public string SqlUser { get; set; } = "";
+    public string SqlPassword { get; set; } = "";
+
+    public string MySqlServer { get; set; } = "localhost";
+    public int MySqlPort { get; set; } = 3306;
+    public string MySqlDatabase { get; set; } = "nguyenphat_furniture_xml";
+    public string MySqlUser { get; set; } = "root";
+    public string MySqlPassword { get; set; } = "";
+}

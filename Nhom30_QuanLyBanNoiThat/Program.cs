@@ -29,6 +29,7 @@ builder.Services.AddScoped<SqlHelper>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<FurnitureRepository>();
 builder.Services.AddScoped<XmlTechService>();
+builder.Services.AddScoped<DbSyncService>();
 
 var app = builder.Build();
 
@@ -54,7 +55,7 @@ app.MapControllerRoute(
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: "{controller}/{action=Index}/{id?}")
     .WithStaticAssets();
 
 app.Run();

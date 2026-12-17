@@ -1,0 +1,240 @@
+@model SyncResultViewModel
+@{
+    ViewData["Title"] = "Đồng bộ SQL Server ↔ MySQL";
+}
+
+<div class="np-card p-4 mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+            <h4 class="fw-bold mb-0" style="color: var(--np-primary);">Đồng bộ dữ liệu 2 chiều (SQL Server ↔ XML ↔ MySQL)</h4>
+            <small class="text-muted">Nhập thông tin kết nối cho cả 2 CSDL, kiểm tra kết nối, xem đối chiếu sai khác và thực hiện đồng bộ qua XML trung gian</small>
+        </div>
+        @if (!string.IsNullOrEmpty(Model.IntermediateXmlPreview))
+        {
+            <a class="btn btn-sm btn-np-outline" asp-action="DownloadXml" asp-route-table="@Model.TableName" asp-route-direction="@Model.Direction">
+                Tải XML trung gian
+            </a>
+        }
+    </div>
+
+    <!-- Form điền thông tin kết nối 2 bên: SQL Server & MySQL -->
+    <form asp-action="ConfigureConnections" method="post" class="mb-4">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="table" value="@Model.TableName" />
+        <input type="hidden" name="direction" value="@Model.Direction" />
+
+        <div class="row g-3">
+            <!-- Bên 1: SQL Server -->
+            <div class="col-lg-6">
+                <div class="p-3 rounded border h-100" style="background: #f8fcf9;">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="fw-bold" style="color: var(--np-primary);">1. Kết nối SQL Server</span>
+                        <button type="submit" name="actionType" value="testSql" class="btn btn-sm btn-np-outline">Kiểm tra SQL Server</button>
+                    </div>
+                    <div class="row g-2">
+                        <div class="col-md-6">
+                            <label class="form-label small mb-1">Server / Instance</label>
+                            <input name="sqlServer" value="@Model.SqlServer" class="form-control form-control-sm" placeholder="VD: . hoặc .\SQLEXPRESS" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small mb-1">Database</label>
+                            <input name="sqlDatabase" value="@Model.SqlDatabase" class="form-control form-control-sm" />
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check form-switch small my-1">
+                                <input class="form-check-input" type="checkbox" id="sqlWinAuth" name="sqlUseWindowsAuth" value="true" checked="@Model.SqlUseWindowsAuth" onchange="toggleSqlAuth()" />
+                                <label class="form-check-label fw-semibold" for="sqlWinAuth">Dùng Windows Authentication (Trusted Connection)</label>
+                            </div>
+                        </div>
+                        <div class="col-md-6 sql-cred-wrap">
+                            <label class="form-label small mb-1">User SQL</label>
+                            <input name="sqlUser" id="sqlUserIn" value="@Model.SqlUser" class="form-control form-control-sm" placeholder="sa" />
+                        </div>
+                        <div class="col-md-6 sql-cred-wrap">
+                            <label class="form-label small mb-1">Password SQL</label>
+                            <input name="sqlPassword" id="sqlPassIn" type="password" value="@Model.SqlPassword" class="form-control form-control-sm" placeholder="••••••" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bên 2: MySQL -->
+            <div class="col-lg-6">
+                <div class="p-3 rounded border h-100" style="background: #f8fcf9;">
+                    <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-1">
+                        <span class="fw-bold" style="color: var(--np-secondary);">2. Kết nối MySQL</span>
+                        <div class="d-flex gap-1">
+                            <button type="submit" name="actionType" value="testMySql" class="btn btn-sm btn-np-outline">Kiểm tra MySQL</button>
+                            <button type="submit" name="actionType" value="initMySql" class="btn btn-sm btn-np-secondary">Tạo bảng MySQL</button>
+                        </div>
+                    </div>
+                    <div class="row g-2">
+                        <div class="col-md-5">
+                            <label class="form-label small mb-1">Server / Host</label>
+                            <input name="mySqlServer" value="@Model.MySqlServer" class="form-control form-control-sm" placeholder="localhost" />
+                        </div>
+                        <div class="col-md-2">
+                            <label class="form-label small mb-1">Port</label>
+                            <input name="mySqlPort" type="number" value="@Model.MySqlPort" class="form-control form-control-sm" />
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label small mb-1">Database</label>
+                            <input name="mySqlDatabase" value="@Model.MySqlDatabase" class="form-control form-control-sm" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small mb-1">Username</label>
+                            <input name="mySqlUser" value="@Model.MySqlUser" class="form-control form-control-sm" placeholder="root" />
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small mb-1">Password</label>
+                            <input name="mySqlPassword" type="password" value="@Model.MySqlPassword" class="form-control form-control-sm" placeholder="Mật khẩu MySQL" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-end mt-2">
+            <button type="submit" name="actionType" value="testBoth" class="btn btn-sm btn-np-primary">
+                Lưu cấu hình &amp; Kiểm tra cả 2 bên
+            </button>
+        </div>
+    </form>
+
+    <!-- Chọn hướng & Bảng đồng bộ -->
+    <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between pt-3 border-top">
+        <form method="get" asp-action="Index" class="d-flex flex-wrap gap-2 align-items-center">
+            <select name="direction" class="form-select form-select-sm" style="width: 240px;">
+                <option value="SqlToMySql" selected="@(Model.Direction == "SqlToMySql")">SQL Server → XML → MySQL</option>
+                <option value="MySqlToSql" selected="@(Model.Direction == "MySqlToSql")">MySQL → XML → SQL Server</option>
+            </select>
+            <select name="table" class="form-select form-select-sm" style="width: 190px;">
+                @foreach (var tbl in DbSyncService.SyncTables)
+                {
+                    <option value="@tbl" selected="@(Model.TableName == tbl)">Bảng @tbl</option>
+                }
+            </select>
+            <button type="submit" class="btn btn-sm btn-np-outline">Xem trước khác biệt</button>
+        </form>
+
+        <div class="d-flex flex-wrap gap-2">
+            <form asp-action="Execute" method="post" class="d-inline">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="table" value="@Model.TableName" />
+                <input type="hidden" name="direction" value="@Model.Direction" />
+                <button type="submit" class="btn btn-sm btn-np-primary">Đồng bộ bảng @Model.TableName</button>
+            </form>
+            <form asp-action="SyncAll" method="post" class="d-inline"
+                  onsubmit="return confirm('Thực hiện đồng bộ toàn bộ 5 bảng theo chiều đã chọn?');">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="direction" value="@Model.Direction" />
+                <button type="submit" class="btn btn-sm btn-np-secondary">Đồng bộ cả 5 bảng</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@if (!string.IsNullOrEmpty(Model.Error))
+{
+    <div class="alert alert-danger">
+        <strong>Chưa thể hoàn tất đồng bộ:</strong> @Model.Error
+        <div class="small mt-1">Gợi ý: Điền đầy đủ thông tin SQL Server và MySQL ở 2 khung phía trên, bấm <strong>Lưu cấu hình &amp; Kiểm tra cả 2 bên</strong> (và bấm <strong>Tạo bảng MySQL</strong> nếu database MySQL chưa được khởi tạo).</div>
+    </div>
+}
+else if (Model.Executed)
+{
+    <div class="alert alert-success">
+        Đồng bộ bảng <strong>@Model.TableName</strong> (<strong>@Model.SourceDb → XML → @Model.TargetDb</strong>) thành công trong <strong>@Model.ElapsedMs ms</strong>!
+    </div>
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="np-card np-stat-card p-3">
+            <div class="small text-muted">Thêm mới</div>
+            <div class="fs-3 fw-bold" style="color: var(--np-primary);">@Model.AddedCount</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="np-card np-stat-card green p-3">
+            <div class="small text-muted">Cập nhật</div>
+            <div class="fs-3 fw-bold text-warning">@Model.UpdatedCount</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="np-card np-stat-card p-3">
+            <div class="small text-muted">Đã khớp (Bỏ qua)</div>
+            <div class="fs-3 fw-bold">@Model.SkippedCount</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="np-card np-stat-card green p-3">
+            <div class="small text-muted">Thời gian xử lý</div>
+            <div class="fs-3 fw-bold">@Model.ElapsedMs ms</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="np-card p-4 mb-4">
+            <h5 class="fw-bold mb-2">Nhật ký quá trình đồng bộ</h5>
+            <pre class="np-code-box p-3 mb-0" style="max-height: 200px; overflow:auto;">@string.Join("\n", Model.Logs)</pre>
+        </div>
+
+        <div class="np-card p-4">
+            <h5 class="fw-bold mb-2">Tệp XML trung gian</h5>
+            @if (!string.IsNullOrEmpty(Model.IntermediateXmlPath))
+            {
+                <div class="small text-muted mb-2">Đường dẫn: <code>@Model.IntermediateXmlPath</code></div>
+            }
+            <pre class="np-code-box p-3 mb-0" style="max-height: 300px; overflow:auto;">@Model.IntermediateXmlPreview</pre>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="np-card p-4 h-100">
+            <h5 class="fw-bold mb-3">Bảng đối chiếu dữ liệu (@Model.Diffs.Count bản ghi)</h5>
+            @if (Model.Diffs.Any())
+            {
+                <div class="table-responsive" style="max-height: 540px; overflow:auto;">
+                    <table class="table np-table table-hover table-sm align-middle mb-0">
+                        <thead><tr><th>Khóa</th><th>Tên / Giá trị</th><th>Trạng thái</th><th>Chi tiết</th></tr></thead>
+                        <tbody>
+                            @foreach (var d in Model.Diffs)
+                            {
+                                var badge = d.Action == "ThemMoi" ? "badge-soft-success"
+                                    : d.Action == "CapNhat" ? "badge-soft-warning"
+                                    : "badge-soft-secondary";
+                                var label = d.Action == "ThemMoi" ? "Thêm mới"
+                                    : d.Action == "CapNhat" ? "Cập nhật"
+                                    : "Đã khớp";
+                                <tr>
+                                    <td><strong>#@d.Key</strong></td>
+                                    <td>@d.Name</td>
+                                    <td><span class="badge @badge">@label</span></td>
+                                    <td class="small text-muted">@d.Detail</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="small text-muted">Chưa có dữ liệu đối chiếu (hãy kiểm tra kết nối cả 2 bên ở khung phía trên).</div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+function toggleSqlAuth() {
+    const winAuth = document.getElementById("sqlWinAuth").checked;
+    document.getElementById("sqlUserIn").disabled = winAuth;
+    document.getElementById("sqlPassIn").disabled = winAuth;
+}
+toggleSqlAuth();
+</script>
+}
