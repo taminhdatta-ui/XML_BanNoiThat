@@ -1,0 +1,115 @@
+@model List<TinNhanChatbot>
+@{
+    ViewData["Title"] = "Tư vấn Nội thất";
+    var isStaff = User.IsInRole(RoleNames.QuanTri) || User.IsInRole(RoleNames.ChuShop)
+                  || User.IsInRole(RoleNames.NhanVienKho) || User.IsInRole(RoleNames.NhanVienGiaoHang);
+}
+
+<div class="np-card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h4 class="fw-bold mb-0" style="color: var(--np-primary);">Tư vấn Nội thất &amp; Hỗ trợ khách hàng</h4>
+            <small class="text-muted">Hỏi đáp sản phẩm, gợi ý nội thất theo nhu cầu và hỗ trợ trực tiếp từ nhân viên</small>
+        </div>
+    </div>
+
+    <div id="chatBox" class="p-3 rounded border mb-3" style="background: #f8fcf9; height: 380px; overflow-y: auto;">
+        @foreach (var m in Model)
+        {
+            var isUser = m.NguoiGui == "USER";
+            <div class="d-flex flex-column @(isUser ? "align-items-end" : "align-items-start") mb-3">
+                <small class="text-muted mb-1">
+                    @(isUser ? m.TenNguoiDung : m.NguoiGui == "STAFF" ? "Nhân viên hỗ trợ" : "Trợ lý Nội Thất Nguyễn Phát") • @m.NgayGui.ToString("dd/MM HH:mm")
+                </small>
+                <div class="p-2 px-3 rounded-3 @(isUser ? "text-white" : "bg-white border")"
+                     style="max-width: 78%; @(isUser ? "background: var(--np-primary);" : "")">
+                    <div>@m.NoiDung</div>
+                    @if (m.MaSanPhamGoiY != null)
+                    {
+                        <div class="mt-2 pt-2 border-top small d-flex flex-wrap align-items-center gap-2">
+                            <span>Gợi ý: <strong>@m.TenSanPhamGoiY</strong> (@(m.GiaSanPhamGoiY?.ToString("N0")) đ)</span>
+                            <a class="btn btn-sm btn-np-outline py-0" asp-controller="Home" asp-action="Details" asp-route-id="@m.MaSanPhamGoiY">Xem chi tiết</a>
+                            <button type="button" class="btn btn-sm btn-np-primary py-0" onclick="NP.addToCart(@m.MaSanPhamGoiY, 1)">+ Giỏ hàng</button>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+
+    <form id="chatAskForm" class="d-flex gap-2 mb-3">
+        <input type="text" id="chatInput" class="form-control" placeholder="Hỏi về Sofa, Bàn ăn, Giường ngủ, Voucher..." required />
+        <button type="submit" class="btn btn-np-primary px-4">Gửi</button>
+    </form>
+
+    <div class="d-flex flex-wrap gap-2 mb-3">
+        <button type="button" class="btn btn-sm btn-np-outline quick-ask">Shop có mẫu sofa nào đẹp không?</button>
+        <button type="button" class="btn btn-sm btn-np-outline quick-ask">Tư vấn bàn ăn gỗ tự nhiên</button>
+        <button type="button" class="btn btn-sm btn-np-outline quick-ask">Hiện có mã voucher giảm giá nào?</button>
+    </div>
+
+    @if (isStaff)
+    {
+        <hr />
+        <form asp-action="StaffReply" method="post" class="row g-2 align-items-end">
+            @Html.AntiForgeryToken()
+            <div class="col-md-9">
+                <label class="form-label small fw-semibold">Nhân viên trả lời trực tiếp cho khách hàng</label>
+                <input name="replyContent" class="form-control form-control-sm" placeholder="Nhập nội dung hỗ trợ khách hàng..." required />
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-sm btn-np-secondary w-100">Gửi phản hồi</button>
+            </div>
+        </form>
+    }
+</div>
+
+@section Scripts {
+<script>
+(() => {
+    const box = document.getElementById("chatBox");
+    const input = document.getElementById("chatInput");
+    box.scrollTop = box.scrollHeight;
+
+    async function sendQuestion(text) {
+        const formData = new FormData();
+        formData.append("message", text);
+        const res = await fetch("/Chatbot/Ask", { method: "POST", body: formData });
+        const data = await res.json();
+        if (!data.success) return;
+
+        const userHtml = `<div class="d-flex flex-column align-items-end mb-3">
+            <small class="text-muted mb-1">Bạn • Vừa xong</small>
+            <div class="p-2 px-3 rounded-3 text-white" style="max-width:78%;background:var(--np-primary);">${data.userMessage}</div>
+        </div>`;
+
+        const prodHtml = data.product ? `
+            <div class="mt-2 pt-2 border-top small d-flex flex-wrap align-items-center gap-2">
+                <span>Gợi ý: <strong>${data.product.tenSanPham}</strong> (${data.product.giaBan})</span>
+                <a class="btn btn-sm btn-np-outline py-0" href="/Home/Details/${data.product.maSanPham}">Xem chi tiết</a>
+                <button type="button" class="btn btn-sm btn-np-primary py-0" onclick="NP.addToCart(${data.product.maSanPham},1)">+ Giỏ hàng</button>
+            </div>` : "";
+
+        const botHtml = `<div class="d-flex flex-column align-items-start mb-3">
+            <small class="text-muted mb-1">Trợ lý Nội Thất Nguyễn Phát • Vừa xong</small>
+            <div class="p-2 px-3 rounded-3 bg-white border" style="max-width:78%;">${data.botReply}${prodHtml}</div>
+        </div>`;
+
+        box.insertAdjacentHTML("beforeend", userHtml + botHtml);
+        box.scrollTop = box.scrollHeight;
+    }
+
+    document.getElementById("chatAskForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (!text) return;
+        input.value = "";
+        await sendQuestion(text);
+    });
+
+    document.querySelectorAll(".quick-ask").forEach(btn => {
+        btn.addEventListener("click", () => sendQuestion(btn.textContent));
+    });
+})();
+</script>
+}

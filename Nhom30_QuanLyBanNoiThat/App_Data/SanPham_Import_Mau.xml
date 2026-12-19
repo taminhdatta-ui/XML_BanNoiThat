@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<furnitures>
+  <furniture idDanhMuc="1">
+    <TenSanPham>Sofa da gỗ cao cấp Khronos</TenSanPham>
+    <TenDanhMuc>Sofa</TenDanhMuc>
+    <MoTa>Chất liệu da bò kết hợp khung gỗ tự nhiên, kiểu dáng hiện đại, 220x95x80 cm</MoTa>
+    <HinhAnhChinh>/images/products/sofa-da-go-khronos.jpg</HinhAnhChinh>
+    <Model3D>/models/SheenWoodLeatherSofa.glb</Model3D>
+    <GiaBan>16500000</GiaBan>
+    <SoLuongTon>12</SoLuongTon>
+    <TrangThai>1</TrangThai>
+  </furniture>
+  <furniture idDanhMuc="1">
+    <TenSanPham>Ghế thư giãn nhung Sheen</TenSanPham>
+    <TenDanhMuc>Sofa</TenDanhMuc>
+    <MoTa>Ghế đơn bọc nhung cao cấp, khung gỗ sồi, phù hợp phòng khách và phòng đọc sách</MoTa>
+    <HinhAnhChinh>/images/products/ghe-sheen-khronos.jpg</HinhAnhChinh>
+    <Model3D>/models/SheenChair.glb</Model3D>
+    <GiaBan>5400000</GiaBan>
+    <SoLuongTon>18</SoLuongTon>
+    <TrangThai>1</TrangThai>
+  </furniture>
+  <furniture idDanhMuc="5">
+    <TenSanPham>Đèn bàn trang trí Iridescence</TenSanPham>
+    <TenDanhMuc>Bàn làm việc</TenDanhMuc>
+    <MoTa>Đèn bàn ánh sáng ấm dịu mắt, chao thủy tinh ánh ngọc trai sang trọng</MoTa>
+    <HinhAnhChinh>/images/products/den-ban-khronos.jpg</HinhAnhChinh>
+    <Model3D>/models/IridescenceLamp.glb</Model3D>
+    <GiaBan>1850000</GiaBan>
+    <SoLuongTon>25</SoLuongTon>
+    <TrangThai>1</TrangThai>
+  </furniture>
+  <furniture idDanhMuc="2">
+    <TenSanPham>Bình hoa thủy tinh trang trí bàn ăn</TenSanPham>
+    <TenDanhMuc>Bàn ăn</TenDanhMuc>
+    <MoTa>Bình hoa thủy tinh thủ công kèm hoa trang trí, tạo điểm nhấn cho bàn ăn</MoTa>
+    <HinhAnhChinh>/images/products/binh-hoa-khronos.jpg</HinhAnhChinh>
+    <Model3D>/models/GlassVaseFlowers.glb</Model3D>
+    <GiaBan>950000</GiaBan>
+    <SoLuongTon>30</SoLuongTon>
+    <TrangThai>1</TrangThai>
+  </furniture>
+</furnitures>

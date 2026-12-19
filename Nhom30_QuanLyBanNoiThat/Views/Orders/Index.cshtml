@@ -1,0 +1,146 @@
+@model List<DonHang>
+@{
+    ViewData["Title"] = "Quản lý Đơn hàng";
+    var isCustomer = User.IsInRole(RoleNames.KhachHang);
+    var isStaff = RoleNames.IsStaff(User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value);
+}
+
+<div class="np-card p-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+            <h4 class="fw-bold mb-0" style="color: var(--np-primary);">
+                @(isCustomer ? "Quản lý Đơn hàng của tôi" : isStaff ? "Xử lý & Giao nhận Đơn hàng" : "Quản lý Đơn hàng")
+            </h4>
+            <small class="text-muted">
+                @(isCustomer
+                    ? "Theo dõi trạng thái giao hàng, hủy đơn chờ xác nhận, đánh giá nhận Voucher và xuất hóa đơn"
+                    : "Tìm kiếm realtime, xử lý trạng thái đơn hàng, phân công giao và xuất XML / HTML (XSLT)")
+            </small>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            @if (!isCustomer)
+            {
+                <a class="btn btn-sm btn-np-outline" asp-action="ExportListXml">Xuất XML</a>
+                <a class="btn btn-sm btn-np-outline" asp-action="ExportListHtml" target="_blank">Xuất HTML (XSLT)</a>
+            }
+            @if (isCustomer)
+            {
+                <a class="btn btn-sm btn-np-primary" asp-controller="Home" asp-action="Index">+ Mua sắm &amp; Đặt đơn mới</a>
+            }
+        </div>
+    </div>
+
+    <div class="row g-2 mb-3">
+        <div class="col-md-7">
+            <input type="text" id="orderSearch" value="@ViewBag.Keyword" class="form-control"
+                   placeholder="Tìm kiếm realtime theo mã đơn, người nhận, SĐT, địa chỉ..." />
+        </div>
+        <div class="col-md-5">
+            <select id="orderStatusFilter" class="form-select">
+                <option value="">-- Tất cả trạng thái --</option>
+                @for (byte s = 0; s <= 5; s++)
+                {
+                    <option value="@s" selected="@(ViewBag.Status?.ToString() == s.ToString())">@OrderStatusHelper.GetLabel(s)</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table np-table table-hover align-middle">
+            <thead>
+                <tr><th>Mã ĐH</th><th>Người nhận &amp; Địa chỉ</th><th>NV Giao</th><th>Tổng tiền</th><th>Trạng thái</th><th>Ngày tạo</th><th class="text-end">Thao tác</th></tr>
+            </thead>
+            <tbody id="orderBody">
+                @foreach (var dh in Model)
+                {
+                    byte? nextStatus = dh.TrangThaiDon < 4 ? (byte)(dh.TrangThaiDon + 1) : null;
+                    string nextLabel = nextStatus switch { 1 => "Xác nhận", 2 => "Chuẩn bị", 3 => "Giao hàng", 4 => "Hoàn thành", _ => "" };
+                    <tr>
+                        <td><strong>#@dh.MaDonHang</strong></td>
+                        <td>
+                            <div class="fw-semibold">@dh.TenNguoiNhan</div>
+                            <div class="small text-muted">@dh.SdtNguoiNhan • @dh.DiaChiGiaoHang</div>
+                        </td>
+                        <td class="small">@(dh.TenNhanVienGiao ?? "Chưa phân công")</td>
+                        <td class="fw-semibold">@dh.TongTien.ToString("N0") đ</td>
+                        <td><span class="badge @OrderStatusHelper.GetBadgeClass(dh.TrangThaiDon)">@OrderStatusHelper.GetLabel(dh.TrangThaiDon)</span></td>
+                        <td class="small text-muted">@dh.NgayTao.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td class="text-end text-nowrap">
+                            @if (!isCustomer && nextStatus != null)
+                            {
+                                <form asp-action="UpdateStatus" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@dh.MaDonHang" />
+                                    <input type="hidden" name="trangThaiDon" value="@nextStatus" />
+                                    <input type="hidden" name="returnTo" value="Index" />
+                                    <button type="submit" class="btn btn-sm btn-np-secondary">@nextLabel</button>
+                                </form>
+                            }
+                            @if (isCustomer && dh.TrangThaiDon == 0)
+                            {
+                                <form asp-action="CancelMyOrder" asp-route-id="@dh.MaDonHang" method="post" class="d-inline"
+                                      onsubmit="return confirm('Bạn chắc chắn muốn hủy đơn hàng #@dh.MaDonHang?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Hủy đơn</button>
+                                </form>
+                            }
+                            <a class="btn btn-sm btn-np-primary" asp-action="Details" asp-route-id="@dh.MaDonHang">
+                                @(isCustomer && dh.TrangThaiDon == 4 ? "Xem / Đánh giá" : "Chi tiết")
+                            </a>
+                            <a class="btn btn-sm btn-np-outline" asp-action="ExportInvoiceHtml" asp-route-id="@dh.MaDonHang" target="_blank">In hóa đơn</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+(() => {
+    const input = document.getElementById("orderSearch");
+    const statusSel = document.getElementById("orderStatusFilter");
+    const body = document.getElementById("orderBody");
+    const isCustomer = @(isCustomer ? "true" : "false");
+    const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
+
+    async function refresh() {
+        const res = await fetch(`/Orders/Search?q=${encodeURIComponent(input.value.trim())}&status=${statusSel.value}`);
+        const list = await res.json();
+        if (!list.length) {
+            body.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-3">Không có đơn hàng phù hợp.</td></tr>`;
+            return;
+        }
+        const nextLabels = { 0: [1, "Xác nhận"], 1: [2, "Chuẩn bị"], 2: [3, "Giao hàng"], 3: [4, "Hoàn thành"] };
+        body.innerHTML = list.map(o => {
+            const nxt = nextLabels[o.trangThaiDon];
+            const staffBtn = (!isCustomer && nxt)
+                ? `<form action="/Orders/UpdateStatus" method="post" class="d-inline"><input type="hidden" name="__RequestVerificationToken" value="${token}" /><input type="hidden" name="id" value="${o.maDonHang}" /><input type="hidden" name="trangThaiDon" value="${nxt[0]}" /><input type="hidden" name="returnTo" value="Index" /><button type="submit" class="btn btn-sm btn-np-secondary">${nxt[1]}</button></form>`
+                : "";
+            const cancelBtn = (isCustomer && o.trangThaiDon === 0)
+                ? `<form action="/Orders/CancelMyOrder/${o.maDonHang}" method="post" class="d-inline" onsubmit="return confirm('Hủy đơn hàng #${o.maDonHang}?');"><input type="hidden" name="__RequestVerificationToken" value="${token}" /><button type="submit" class="btn btn-sm btn-outline-danger">Hủy đơn</button></form>`
+                : "";
+            return `
+            <tr>
+                <td><strong>#${o.maDonHang}</strong></td>
+                <td><div class="fw-semibold">${o.tenNguoiNhan}</div><div class="small text-muted">${o.sdtNguoiNhan} • ${o.diaChiGiaoHang}</div></td>
+                <td class="small">${o.tenNhanVienGiao || "Chưa phân công"}</td>
+                <td class="fw-semibold">${o.tongTienFormatted}</td>
+                <td><span class="badge ${o.badgeClass}">${o.trangThaiLabel}</span></td>
+                <td class="small text-muted">${o.ngayTao}</td>
+                <td class="text-end text-nowrap">
+                    ${staffBtn} ${cancelBtn}
+                    <a class="btn btn-sm btn-np-primary" href="/Orders/Details/${o.maDonHang}">${isCustomer && o.trangThaiDon === 4 ? "Xem / Đánh giá" : "Chi tiết"}</a>
+                    <a class="btn btn-sm btn-np-outline" href="/Orders/ExportInvoiceHtml/${o.maDonHang}" target="_blank">In hóa đơn</a>
+                </td>
+            </tr>`;
+        }).join("");
+    }
+
+    input.addEventListener("input", NP.debounce(refresh, 220));
+    statusSel.addEventListener("change", refresh);
+})();
+</script>
+}

@@ -1,0 +1,62 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Đăng ký tài khoản";
+}
+
+<div class="row justify-content-center my-4">
+    <div class="col-md-7 col-lg-6">
+        <div class="np-card p-4">
+            <h3 class="fw-bold mb-1" style="color: var(--np-primary);">Đăng ký Khách hàng</h3>
+            <p class="text-muted small mb-4">Tạo tài khoản thành viên để mua sắm nội thất, theo dõi đơn hàng và nhận Voucher ưu đãi.</p>
+
+            <form asp-action="Register" method="post">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger small py-2"></div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="HoTen" class="form-label fw-semibold">Họ và tên</label>
+                        <input asp-for="HoTen" class="form-control" />
+                        <span asp-validation-for="HoTen" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="SoDienThoai" class="form-label fw-semibold">Số điện thoại</label>
+                        <input asp-for="SoDienThoai" class="form-control" />
+                        <span asp-validation-for="SoDienThoai" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Email" class="form-label fw-semibold">Email</label>
+                        <input asp-for="Email" class="form-control" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="MatKhau" class="form-label fw-semibold">Mật khẩu</label>
+                        <input asp-for="MatKhau" class="form-control" />
+                        <span asp-validation-for="MatKhau" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-4">
+                        <label asp-for="GioiTinh" class="form-label fw-semibold">Giới tính</label>
+                        <select asp-for="GioiTinh" class="form-select">
+                            <option value="M">Nam</option>
+                            <option value="F">Nữ</option>
+                            <option value="O">Khác</option>
+                        </select>
+                    </div>
+                    <div class="col-md-8">
+                        <label asp-for="DiaChi" class="form-label fw-semibold">Địa chỉ</label>
+                        <input asp-for="DiaChi" class="form-control" />
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-np-primary w-100 mt-4 py-2 fw-semibold">Tạo tài khoản</button>
+                <div class="text-center mt-3 small">
+                    Đã có tài khoản? <a asp-action="Login" class="fw-semibold">Quay lại Đăng nhập</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

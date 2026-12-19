@@ -1,0 +1,155 @@
+@model List<NguoiDung>
+@{
+    ViewData["Title"] = "Quản lý Tài khoản & Nhân viên";
+    var roles = ViewBag.Roles as List<VaiTro> ?? new();
+}
+
+<div class="np-card p-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+            <h4 class="fw-bold mb-0" style="color: var(--np-primary);">Quản lý Tài khoản, Nhân viên &amp; Phân quyền</h4>
+            <small class="text-muted">Tìm kiếm realtime, phân vai trò, khóa/mở tài khoản, gửi thông báo và xuất XML/XSLT</small>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-sm btn-np-outline" asp-action="ExportXml" asp-route-target="NhanVien">Xuất XML Nhân viên</a>
+            <a class="btn btn-sm btn-np-outline" asp-action="ExportHtml" asp-route-target="NhanVien" target="_blank">HTML Nhân viên (XSLT)</a>
+            <a class="btn btn-sm btn-np-outline" asp-action="ExportHtml" asp-route-target="KhachHang" target="_blank">HTML Khách hàng (XSLT)</a>
+            <a class="btn btn-sm btn-np-primary" asp-action="Create">+ Thêm tài khoản</a>
+        </div>
+    </div>
+
+    <div class="row g-2 mb-3">
+        <div class="col-md-7">
+            <input type="text" id="userSearch" value="@ViewBag.Keyword" class="form-control"
+                   placeholder="Tìm kiếm realtime theo họ tên, email, SĐT, mã nhân viên..." />
+        </div>
+        <div class="col-md-5">
+            <select id="userRoleFilter" class="form-select">
+                <option value="">-- Tất cả vai trò --</option>
+                @foreach (var r in roles.Where(x => x.TenVaiTro is RoleNames.QuanTri or RoleNames.NhanVienKho or RoleNames.KhachHang))
+                {
+                    <option value="@r.TenVaiTro" selected="@(ViewBag.SelectedRole?.ToString() == r.TenVaiTro)">@RoleNames.ToDisplayName(r.TenVaiTro)</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table np-table table-hover align-middle">
+            <thead>
+                <tr><th>ID</th><th>Họ tên &amp; Email</th><th>Vai trò</th><th>Mã NV / Chức vụ</th><th>Trạng thái</th><th class="text-end">Thao tác</th></tr>
+            </thead>
+            <tbody id="userBody">
+                @foreach (var u in Model)
+                {
+                    <tr>
+                        <td>#@u.MaNguoiDung</td>
+                        <td>
+                            <div class="fw-semibold">@u.HoTen</div>
+                            <div class="small text-muted">@u.Email • @u.SoDienThoai</div>
+                        </td>
+                        <td><span class="badge badge-soft-info">@RoleNames.ToDisplayName(u.TenVaiTro)</span></td>
+                        <td class="small">
+                            @if (!string.IsNullOrEmpty(u.MaNhanVien))
+                            {
+                                <strong>@u.MaNhanVien</strong><br /><span class="text-muted">@u.ChucVu</span>
+                            }
+                            else
+                            {
+                                <span class="text-muted">—</span>
+                            }
+                        </td>
+                        <td>
+                            @if (u.TrangThai == 1) { <span class="badge badge-soft-success">Hoạt động</span> }
+                            else { <span class="badge badge-soft-danger">Đã khóa</span> }
+                        </td>
+                        <td class="text-end text-nowrap">
+                            <button type="button" class="btn btn-sm btn-np-outline" onclick="openNotifyModal(@u.MaNguoiDung, '@u.HoTen.Replace("'", "\\'")')">Thông báo</button>
+                            <a class="btn btn-sm btn-np-outline" asp-action="Edit" asp-route-id="@u.MaNguoiDung">Sửa</a>
+                            <form asp-action="ToggleStatus" asp-route-id="@u.MaNguoiDung" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-outline-warning">@(u.TrangThai == 1 ? "Khóa" : "Mở")</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="modal fade" id="notifyModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content np-card">
+            <form asp-action="SendNotification" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="userId" id="notifyUserId" />
+                <div class="modal-header">
+                    <h5 class="modal-title">Gửi thông báo tới <span id="notifyUserName"></span></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Tiêu đề</label>
+                        <input name="tieuDe" class="form-control" required />
+                    </div>
+                    <div class="mb-2">
+                        <label class="form-label fw-semibold">Nội dung</label>
+                        <textarea name="noiDung" rows="3" class="form-control"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-np-primary">Gửi thông báo</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+(() => {
+    const input = document.getElementById("userSearch");
+    const roleSel = document.getElementById("userRoleFilter");
+    const body = document.getElementById("userBody");
+    const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
+
+    window.openNotifyModal = (id, name) => {
+        document.getElementById("notifyUserId").value = id;
+        document.getElementById("notifyUserName").textContent = name;
+        bootstrap.Modal.getOrCreateInstance(document.getElementById("notifyModal")).show();
+    };
+
+    async function refresh() {
+        const res = await fetch(`/Users/Search?q=${encodeURIComponent(input.value.trim())}&role=${encodeURIComponent(roleSel.value)}`);
+        const list = await res.json();
+        if (!list.length) {
+            body.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-3">Không tìm thấy người dùng phù hợp.</td></tr>`;
+            return;
+        }
+        body.innerHTML = list.map(u => {
+            const safeName = (u.hoTen || "").replace(/'/g, "\\'");
+            return `
+            <tr>
+                <td>#${u.maNguoiDung}</td>
+                <td><div class="fw-semibold">${u.hoTen}</div><div class="small text-muted">${u.email} • ${u.soDienThoai}</div></td>
+                <td><span class="badge badge-soft-info">${u.roleDisplay}</span></td>
+                <td class="small">${u.maNhanVien ? `<strong>${u.maNhanVien}</strong><br/><span class="text-muted">${u.chucVu || ""}</span>` : "—"}</td>
+                <td>${u.trangThai === 1 ? '<span class="badge badge-soft-success">Hoạt động</span>' : '<span class="badge badge-soft-danger">Đã khóa</span>'}</td>
+                <td class="text-end text-nowrap">
+                    <button type="button" class="btn btn-sm btn-np-outline" onclick="openNotifyModal(${u.maNguoiDung},'${safeName}')">Thông báo</button>
+                    <a class="btn btn-sm btn-np-outline" href="/Users/Edit/${u.maNguoiDung}">Sửa</a>
+                    <form action="/Users/ToggleStatus/${u.maNguoiDung}" method="post" class="d-inline">
+                        <input type="hidden" name="__RequestVerificationToken" value="${token}" />
+                        <button type="submit" class="btn btn-sm btn-outline-warning">${u.trangThai === 1 ? "Khóa" : "Mở"}</button>
+                    </form>
+                </td>
+            </tr>`;
+        }).join("");
+    }
+
+    input.addEventListener("input", NP.debounce(refresh, 220));
+    roleSel.addEventListener("change", refresh);
+})();
+</script>
+}

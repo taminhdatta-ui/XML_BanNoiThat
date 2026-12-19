@@ -1,0 +1,187 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Danh sách Sản phẩm";
+    bool only3D = ViewBag.Only3D == true;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <div>
+        <h3 class="fw-bold mb-0" style="color: var(--np-primary);">Bộ sưu tập Sản phẩm Nội thất</h3>
+        <div class="small text-muted">Tìm thấy <strong id="resultCount">@Model.SanPhams.Count</strong> sản phẩm phù hợp</div>
+    </div>
+    <a class="btn btn-sm btn-np-outline" asp-controller="Orders" asp-action="Cart">Giỏ hàng (@Model.CartCount)</a>
+</div>
+
+<div class="row g-4 align-items-start">
+    <!-- Cột lọc tìm kiếm realtime bên trái -->
+    <div class="col-lg-3">
+        <div class="np-card p-3">
+            <h5 class="fw-bold mb-3" style="color: var(--np-primary);">Bộ lọc sản phẩm</h5>
+            <div class="mb-3">
+                <label class="form-label small fw-semibold mb-1">Tìm kiếm realtime</label>
+                <input type="text" id="homeSearchInput" value="@Model.SearchKeyword" class="form-control form-control-sm"
+                       placeholder="Tên sản phẩm, chất liệu..." />
+            </div>
+            <div class="mb-3">
+                <label class="form-label small fw-semibold mb-1">Danh mục</label>
+                <select id="homeCatSelect" class="form-select form-select-sm">
+                    <option value="">-- Tất cả danh mục --</option>
+                    @foreach (var dm in Model.DanhMucs)
+                    {
+                        <option value="@dm.MaDanhMuc" selected="@(Model.SelectedDanhMuc == dm.MaDanhMuc)">@dm.TenDanhMuc</option>
+                    }
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label small fw-semibold mb-1">Giá từ (VNĐ)</label>
+                <input type="number" id="minPriceInput" value="@Model.MinPrice" step="500000" min="0" class="form-control form-control-sm" placeholder="0" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label small fw-semibold mb-1">Đến giá (VNĐ)</label>
+                <input type="number" id="maxPriceInput" value="@Model.MaxPrice" step="500000" min="0" class="form-control form-control-sm" placeholder="30000000" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label small fw-semibold mb-1">Sắp xếp</label>
+                <select id="sortSelect" class="form-select form-select-sm">
+                    <option value="">Mới nhất</option>
+                    <option value="gia-tang">Giá tăng dần</option>
+                    <option value="gia-giam">Giá giảm dần</option>
+                    <option value="ten-az">Tên A - Z</option>
+                </select>
+            </div>
+            <div class="form-check mb-3 small">
+                <input class="form-check-input" type="checkbox" id="only3DCheck" checked="@only3D" />
+                <label class="form-check-label" for="only3DCheck">Chỉ sản phẩm có xem 3D</label>
+            </div>
+            <a asp-action="Index" class="btn btn-sm btn-np-outline w-100">Xóa bộ lọc</a>
+        </div>
+    </div>
+
+    <!-- Cột danh sách sản phẩm bên phải -->
+    <div class="col-lg-9">
+        <div id="homeProductGrid" class="row g-4">
+            @foreach (var sp in Model.SanPhams)
+            {
+                <div class="col-sm-6 col-xl-4">
+                    <div class="np-card np-product-card h-100 d-flex flex-column">
+                        <a asp-action="Details" asp-route-id="@sp.MaSanPham" class="np-thumb-wrap d-block">
+                            <img src="@(string.IsNullOrEmpty(sp.HinhAnhChinh) ? "" : sp.HinhAnhChinh)"
+                                 alt="@sp.TenSanPham"
+                                 onerror="this.onerror=null;this.src=window.npFallbackSvg('@sp.TenDanhMuc');" />
+                            @if (!string.IsNullOrWhiteSpace(sp.Model3D))
+                            {
+                                <span class="badge bg-dark bg-opacity-75 position-absolute top-0 end-0 m-2">3D</span>
+                            }
+                        </a>
+                        <div class="p-3 d-flex flex-column flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="badge badge-soft-secondary">@sp.TenDanhMuc</span>
+                                <small class="text-muted">★ @sp.SaoTrungBinh.ToString("0.0") (@sp.SoDanhGia)</small>
+                            </div>
+                            <h5 class="fw-semibold mb-1">
+                                <a asp-action="Details" asp-route-id="@sp.MaSanPham" class="text-decoration-none">@sp.TenSanPham</a>
+                            </h5>
+                            <p class="small text-muted flex-grow-1 mb-2">@sp.MoTa</p>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="fw-bold fs-5" style="color: var(--np-primary);">@sp.GiaBan.ToString("N0") đ</span>
+                                <small class="text-muted">@(sp.SoLuongTon > 0 ? $"Còn {sp.SoLuongTon}" : "Hết hàng")</small>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn btn-sm btn-np-primary flex-grow-1"
+                                        onclick="NP.addToCart(@sp.MaSanPham, 1)" @(sp.SoLuongTon <= 0 ? "disabled" : "")>
+                                    @(sp.SoLuongTon > 0 ? "Thêm vào giỏ" : "Hết hàng")
+                                </button>
+                                <form asp-controller="Orders" asp-action="AddToCart" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="maSanPham" value="@sp.MaSanPham" />
+                                    <input type="hidden" name="soLuong" value="1" />
+                                    <input type="hidden" name="buyNow" value="true" />
+                                    <button type="submit" class="btn btn-sm btn-np-secondary" @(sp.SoLuongTon <= 0 ? "disabled" : "")>Mua</button>
+                                </form>
+                                <a class="btn btn-sm btn-np-outline" asp-action="Details" asp-route-id="@sp.MaSanPham">Chi tiết</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+(() => {
+    const grid = document.getElementById("homeProductGrid");
+    const countEl = document.getElementById("resultCount");
+    const qIn = document.getElementById("homeSearchInput");
+    const catSel = document.getElementById("homeCatSelect");
+    const minIn = document.getElementById("minPriceInput");
+    const maxIn = document.getElementById("maxPriceInput");
+    const sortSel = document.getElementById("sortSelect");
+    const only3d = document.getElementById("only3DCheck");
+    const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
+
+    async function loadProducts() {
+        const params = new URLSearchParams({
+            q: qIn.value.trim(),
+            categoryId: catSel.value,
+            minPrice: minIn.value,
+            maxPrice: maxIn.value,
+            sort: sortSel.value,
+            only3D: only3d.checked ? "true" : "false"
+        });
+        const res = await fetch(`/Home/SearchProducts?${params.toString()}`);
+        const items = await res.json();
+        countEl.textContent = items.length;
+
+        if (!items.length) {
+            grid.innerHTML = `<div class="col-12"><div class="np-card p-4 text-center text-muted">Không tìm thấy sản phẩm phù hợp bộ lọc hiện tại.</div></div>`;
+            return;
+        }
+
+        grid.innerHTML = items.map(sp => {
+            const safeCat = (sp.tenDanhMuc || "").replace(/'/g, "\\'");
+            return `
+            <div class="col-sm-6 col-xl-4">
+                <div class="np-card np-product-card h-100 d-flex flex-column">
+                    <a href="/Home/Details/${sp.maSanPham}" class="np-thumb-wrap d-block">
+                        <img src="${sp.hinhAnhChinh || ""}" alt="${sp.tenSanPham}"
+                             onerror="this.onerror=null;this.src=window.npFallbackSvg('${safeCat}');" />
+                        ${sp.model3D ? '<span class="badge bg-dark bg-opacity-75 position-absolute top-0 end-0 m-2">3D</span>' : ''}
+                    </a>
+                    <div class="p-3 d-flex flex-column flex-grow-1">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="badge badge-soft-secondary">${sp.tenDanhMuc}</span>
+                            <small class="text-muted">★ ${Number(sp.saoTrungBinh).toFixed(1)} (${sp.soDanhGia})</small>
+                        </div>
+                        <h5 class="fw-semibold mb-1"><a href="/Home/Details/${sp.maSanPham}" class="text-decoration-none">${sp.tenSanPham}</a></h5>
+                        <p class="small text-muted flex-grow-1 mb-2">${sp.moTa || ""}</p>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <span class="fw-bold fs-5" style="color: var(--np-primary);">${sp.giaBanFormatted}</span>
+                            <small class="text-muted">${sp.soLuongTon > 0 ? "Còn " + sp.soLuongTon : "Hết hàng"}</small>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-sm btn-np-primary flex-grow-1"
+                                    onclick="NP.addToCart(${sp.maSanPham}, 1)" ${sp.soLuongTon <= 0 ? "disabled" : ""}>
+                                ${sp.soLuongTon > 0 ? "Thêm vào giỏ" : "Hết hàng"}
+                            </button>
+                            <form action="/Orders/AddToCart" method="post" class="d-inline">
+                                <input type="hidden" name="__RequestVerificationToken" value="${token}" />
+                                <input type="hidden" name="maSanPham" value="${sp.maSanPham}" />
+                                <input type="hidden" name="soLuong" value="1" />
+                                <input type="hidden" name="buyNow" value="true" />
+                                <button type="submit" class="btn btn-sm btn-np-secondary" ${sp.soLuongTon <= 0 ? "disabled" : ""}>Mua</button>
+                            </form>
+                            <a class="btn btn-sm btn-np-outline" href="/Home/Details/${sp.maSanPham}">Chi tiết</a>
+                        </div>
+                    </div>
+                </div>
+            </div>`;
+        }).join("");
+    }
+
+    [qIn, minIn, maxIn].forEach(el => el.addEventListener("input", NP.debounce(loadProducts, 220)));
+    [catSel, sortSel, only3d].forEach(el => el.addEventListener("change", loadProducts));
+})();
+</script>
+}

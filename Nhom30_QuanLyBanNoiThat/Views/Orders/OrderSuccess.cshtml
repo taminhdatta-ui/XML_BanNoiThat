@@ -1,0 +1,44 @@
+@model DonHang
+@{
+    ViewData["Title"] = "Đặt hàng thành công";
+}
+
+<div class="np-card p-4 p-md-5 text-center mb-4">
+    <div class="display-6 fw-bold mb-2" style="color: var(--np-primary);">Đặt hàng thành công!</div>
+    <p class="text-muted mb-3">
+        Cảm ơn <strong>@Model.TenNguoiNhan</strong> đã đặt hàng tại Nội Thất Nguyễn Phát.
+        Mã đơn hàng của bạn là <strong class="text-dark">#@Model.MaDonHang</strong>.
+    </p>
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+        <a class="btn btn-np-primary" asp-action="Details" asp-route-id="@Model.MaDonHang">Xem chi tiết đơn hàng</a>
+        <a class="btn btn-np-outline" asp-action="ExportInvoiceHtml" asp-route-id="@Model.MaDonHang" target="_blank">Xem hóa đơn in</a>
+        <a class="btn btn-np-outline" asp-controller="Home" asp-action="Index">Tiếp tục mua sắm</a>
+    </div>
+</div>
+
+<div class="np-card p-4">
+    <h5 class="fw-bold mb-3">Chi tiết đơn hàng #@Model.MaDonHang</h5>
+    <div class="row g-3 small mb-3">
+        <div class="col-md-6"><strong>Người nhận:</strong> @Model.TenNguoiNhan — @Model.SdtNguoiNhan</div>
+        <div class="col-md-6"><strong>Địa chỉ giao:</strong> @Model.DiaChiGiaoHang</div>
+    </div>
+    <div class="table-responsive">
+        <table class="table np-table align-middle mb-0">
+            <thead><tr><th>Sản phẩm</th><th>Đơn giá</th><th>Số lượng</th><th class="text-end">Thành tiền</th></tr></thead>
+            <tbody>
+                @foreach (var ct in Model.ChiTiets)
+                {
+                    <tr>
+                        <td class="fw-semibold">@ct.TenSanPham</td>
+                        <td>@ct.DonGia.ToString("N0") đ</td>
+                        <td>@ct.SoLuong</td>
+                        <td class="text-end fw-semibold">@ct.ThanhTien.ToString("N0") đ</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="text-end fw-bold fs-5 mt-3" style="color: var(--np-primary);">
+        Tổng thanh toán: @Model.TongTien.ToString("N0") đ
+    </div>
+</div>

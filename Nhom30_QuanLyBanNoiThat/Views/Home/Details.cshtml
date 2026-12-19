@@ -1,0 +1,142 @@
+@model ProductDetailPageViewModel
+@{
+    var sp = Model.SanPham;
+    ViewData["Title"] = sp.TenSanPham;
+    bool has3D = !string.IsNullOrWhiteSpace(sp.Model3D);
+}
+
+<nav aria-label="breadcrumb" class="mb-3 small">
+    <ol class="breadcrumb mb-0">
+        <li class="breadcrumb-item"><a asp-controller="Dashboard" asp-action="Index">Trang chủ</a></li>
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Sản phẩm</a></li>
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" asp-route-categoryId="@sp.MaDanhMuc">@sp.TenDanhMuc</a></li>
+        <li class="breadcrumb-item active">@sp.TenSanPham</li>
+    </ol>
+</nav>
+
+<div class="row g-4 mb-4 align-items-start">
+    <div class="col-lg-6">
+        <div class="stage-card">
+            <div class="stage-toolbar">
+                <div class="d-flex align-items-center gap-2 flex-wrap">
+                    <button type="button" id="btnToggle3D" class="btn btn-sm @(has3D ? "btn-np-primary" : "btn-np-outline")"
+                            onclick="NPFViewer3D.toggle('@(sp.Model3D ?? "")')">
+                        @(has3D ? "Xem mô hình 3D" : "Kiểm tra chế độ 3D")
+                    </button>
+                    <span id="viewer3d-status" class="small text-muted">
+                        @(has3D ? "Sẵn sàng xem mô hình 3D (.glb)" : "Sản phẩm chưa có mô hình 3D")
+                    </span>
+                </div>
+                <div id="viewer3d-controls" style="display:none; gap:6px;">
+                    <button type="button" class="btn btn-np-outline btn-sm" onclick="NPFViewer3D.toggleAutoRotate()">Tự xoay</button>
+                    <button type="button" class="btn btn-np-outline btn-sm" onclick="NPFViewer3D.resetCamera()">Đặt lại góc nhìn</button>
+                </div>
+            </div>
+
+            <div id="viewer3d-missing" class="alert alert-info m-3 mb-0 small" style="display:none;">
+                Sản phẩm <strong>@sp.TenSanPham</strong> hiện chưa có file mô hình 3D.
+            </div>
+
+            <div class="stage-viewport">
+                <img id="product-2d-image"
+                     src="@(string.IsNullOrEmpty(sp.HinhAnhChinh) ? "" : sp.HinhAnhChinh)"
+                     alt="@sp.TenSanPham"
+                     onerror="this.onerror=null;this.src=window.npFallbackSvg('@sp.TenDanhMuc');" />
+                <div id="viewer3d-canvas-wrap">
+                    <div class="viewer3d-hint">Kéo chuột để xoay • Cuộn để phóng to/thu nhỏ • Chuột phải để di chuyển</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="np-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <div class="d-flex gap-2">
+                    <span class="badge badge-soft-success">@sp.TenDanhMuc</span>
+                    @if (has3D)
+                    {
+                        <span class="badge badge-soft-warning">Hỗ trợ xem 3D</span>
+                    }
+                </div>
+                <span class="small text-muted">Đánh giá: <strong>@sp.SaoTrungBinh.ToString("0.0") ★</strong> (@sp.SoDanhGia lượt)</span>
+            </div>
+            <h2 class="fw-bold mb-2" style="color: var(--np-primary);">@sp.TenSanPham</h2>
+            <div class="fs-3 fw-bold mb-3" style="color: var(--np-secondary);">@sp.GiaBan.ToString("N0") đ</div>
+            <p class="text-muted mb-3">@sp.MoTa</p>
+
+            <table class="table table-sm table-bordered mb-4 small">
+                <tbody>
+                    <tr><td class="bg-light fw-semibold" style="width: 35%;">Mã sản phẩm</td><td>#SP@(sp.MaSanPham)</td></tr>
+                    <tr><td class="bg-light fw-semibold">Danh mục</td><td>@sp.TenDanhMuc</td></tr>
+                    <tr><td class="bg-light fw-semibold">Tình trạng kho</td><td>@(sp.SoLuongTon > 0 ? $"Còn {sp.SoLuongTon} sản phẩm" : "Tạm hết hàng")</td></tr>
+                    <tr><td class="bg-light fw-semibold">Mô hình 3D</td><td>@(has3D ? sp.Model3D : "Chưa cập nhật")</td></tr>
+                    <tr><td class="bg-light fw-semibold">Bảo hành</td><td>24 tháng chính hãng tại Nội Thất Nguyễn Phát</td></tr>
+                </tbody>
+            </table>
+
+            <form asp-controller="Orders" asp-action="AddToCart" method="post" class="d-flex flex-wrap gap-2 align-items-center">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="maSanPham" value="@sp.MaSanPham" />
+                <div class="input-group" style="width: 130px;">
+                    <span class="input-group-text">SL</span>
+                    <input type="number" name="soLuong" value="1" min="1" max="@Math.Max(1, sp.SoLuongTon)" class="form-control" />
+                </div>
+                <button type="submit" class="btn btn-np-primary" disabled="@(sp.SoLuongTon <= 0)">Thêm vào giỏ hàng</button>
+                <button type="submit" name="buyNow" value="true" class="btn btn-np-secondary" disabled="@(sp.SoLuongTon <= 0)">Đặt mua ngay</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="np-card p-4 mb-4">
+    <h5 class="fw-bold mb-3">Đánh giá từ khách hàng đã mua</h5>
+    @if (Model.DanhGias.Any())
+    {
+        @foreach (var r in Model.DanhGias)
+        {
+            <div class="border-bottom py-2">
+                <div class="d-flex justify-content-between align-items-center">
+                    <strong>@r.TenKhachHang <span class="badge badge-soft-warning ms-1">@r.SoSao ★</span></strong>
+                    <small class="text-muted">@r.NgayTao.ToString("dd/MM/yyyy")</small>
+                </div>
+                <div class="small text-muted mt-1">@r.BinhLuan</div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="small text-muted">Chưa có đánh giá nào cho sản phẩm này.</div>
+    }
+</div>
+
+@if (Model.SanPhamTuongTu.Any())
+{
+    <h5 class="fw-bold mb-3">Sản phẩm tương tự</h5>
+    <div class="row g-4">
+        @foreach (var item in Model.SanPhamTuongTu)
+        {
+            <div class="col-sm-6 col-lg-3">
+                <div class="np-card np-product-card h-100 d-flex flex-column">
+                    <a asp-action="Details" asp-route-id="@item.MaSanPham" class="np-thumb-wrap d-block" style="height:150px;">
+                        <img src="@(string.IsNullOrEmpty(item.HinhAnhChinh) ? "" : item.HinhAnhChinh)"
+                             alt="@item.TenSanPham"
+                             onerror="this.onerror=null;this.src=window.npFallbackSvg('@item.TenDanhMuc');" />
+                    </a>
+                    <div class="p-3 d-flex flex-column flex-grow-1">
+                        <div class="fw-semibold mb-1">@item.TenSanPham</div>
+                        <div class="fw-bold mb-2" style="color: var(--np-primary);">@item.GiaBan.ToString("N0") đ</div>
+                        <a class="btn btn-sm btn-np-outline mt-auto" asp-action="Details" asp-route-id="@item.MaSanPham">Xem chi tiết</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@section Scripts {
+    <script src="~/lib/three/three.min.js"></script>
+    <script src="~/lib/three/OrbitControls.js"></script>
+    <script src="~/lib/three/GLTFLoader.js"></script>
+    <script src="~/js/viewer3d.js" asp-append-version="true"></script>
+}

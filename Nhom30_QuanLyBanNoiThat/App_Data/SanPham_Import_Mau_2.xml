@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<furnitures>
+  <furniture idDanhMuc="1">
+    <TenSanPham>Ghế hoàng gia Damask</TenSanPham>
+    <TenDanhMuc>Sofa</TenDanhMuc>
+    <MoTa>Ghế đơn họa tiết Damask tím vàng sang trọng, khung gỗ chạm khắc tinh tế</MoTa>
+    <HinhAnhChinh>/images/products/ghe-damask-khronos.jpg</HinhAnhChinh>
+    <Model3D>/models/ChairDamaskPurplegold.glb</Model3D>
+    <GiaBan>6800000</GiaBan>
+    <SoLuongTon>10</SoLuongTon>
+    <TrangThai>1</TrangThai>
+  </furniture>
+  <furniture idDanhMuc="2">
+    <TenSanPham>Cây xanh trang trí phòng khách</TenSanPham>
+    <TenDanhMuc>Bàn ăn</TenDanhMuc>
+    <MoTa>Chậu cây cảnh nội thất tán lá xanh tự nhiên, phù hợp góc phòng khách và ban công</MoTa>
+    <HinhAnhChinh>/images/products/cay-canh-khronos.jpg</HinhAnhChinh>
+    <Model3D>/models/DiffuseTransmissionPlant.glb</Model3D>
+    <GiaBan>1250000</GiaBan>
+    <SoLuongTon>22</SoLuongTon>
+    <TrangThai>1</TrangThai>
+  </furniture>
+  <furniture idDanhMuc="4">
+    <TenSanPham>Kệ tivi Bắc Âu Oslo</TenSanPham>
+    <TenDanhMuc>Tủ quần áo</TenDanhMuc>
+    <MoTa>Gỗ sồi tự nhiên kết hợp ngăn kéo tối giản, kích thước 180x40x50 cm</MoTa>
+    <HinhAnhChinh>/images/products/ke-tivi-oslo.jpg</HinhAnhChinh>
+    <Model3D>/models/ke-tivi-bac-au.glb</Model3D>
+    <GiaBan>5900000</GiaBan>
+    <SoLuongTon>14</SoLuongTon>
+    <TrangThai>1</TrangThai>
+  </furniture>
+  <furniture idDanhMuc="1">
+    <TenSanPham>Ghế thư giãn Eames Classic</TenSanPham>
+    <TenDanhMuc>Sofa</TenDanhMuc>
+    <MoTa>Ghế tựa bọc da êm ái kèm đôn gác chân, chân xoay hợp kim chắc chắn</MoTa>
+    <HinhAnhChinh>/images/products/ghe-thu-gian.jpg</HinhAnhChinh>
+    <Model3D>/models/ghe-thu-gian-eames.glb</Model3D>
+    <GiaBan>7500000</GiaBan>
+    <SoLuongTon>15</SoLuongTon>
+    <TrangThai>1</TrangThai>
+  </furniture>
+</furnitures>

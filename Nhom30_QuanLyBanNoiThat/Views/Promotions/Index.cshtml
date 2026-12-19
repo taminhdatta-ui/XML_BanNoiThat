@@ -1,0 +1,155 @@
+@model List<KhuyenMai>
+@{
+    var canManage = User.IsInRole(RoleNames.QuanTri) || User.IsInRole(RoleNames.ChuShop)
+                    || User.IsInRole(RoleNames.NhanVienKho) || User.IsInRole(RoleNames.NhanVienGiaoHang);
+    ViewData["Title"] = canManage ? "Quản lý Khuyến mãi" : "Kho Voucher ưu đãi";
+}
+
+<div class="np-card p-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        <div>
+            <h4 class="fw-bold mb-0" style="color: var(--np-primary);">@(canManage ? "Quản lý Khuyến mãi & Voucher" : "Kho Voucher ưu đãi của bạn")</h4>
+            <small class="text-muted">
+                @(canManage
+                    ? "Tìm kiếm realtime, quản lý mã giảm giá dùng chung hoặc tặng riêng khách hàng"
+                    : "Sao chép mã giảm giá để áp dụng khi đặt hàng XML tại bước thanh toán")
+            </small>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            @if (canManage)
+            {
+                <a class="btn btn-sm btn-np-outline" asp-action="ExportXml">Xuất XML</a>
+                <a class="btn btn-sm btn-np-outline" asp-action="ExportHtml" target="_blank">Xuất HTML (XSLT)</a>
+                <a class="btn btn-sm btn-np-primary" asp-action="Create">+ Tạo Voucher</a>
+            }
+            else
+            {
+                <a class="btn btn-sm btn-np-primary" asp-controller="Home" asp-action="Index">Mua sắm &amp; Dùng Voucher</a>
+            }
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <input type="text" id="promoSearch" value="@ViewBag.Keyword" class="form-control"
+               placeholder="Tìm kiếm realtime theo mã code, mô tả..." />
+    </div>
+
+    @if (!canManage)
+    {
+        <div id="voucherCards" class="row g-3">
+            @foreach (var km in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="np-card p-3 h-100 d-flex flex-column justify-content-between" style="border-left: 4px solid var(--np-primary); background: #f8fcf9;">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="badge @(km.MaKhachHang == null ? "badge-soft-success" : "badge-soft-warning")">
+                                    @(km.MaKhachHang == null ? "Dùng chung" : "Quà tặng riêng")
+                                </span>
+                                <small class="text-muted">HSD: @km.NgayKetThuc.ToString("dd/MM/yyyy")</small>
+                            </div>
+                            <h5 class="fw-bold mb-1" style="color: var(--np-primary);">@km.MaCode</h5>
+                            <p class="small text-muted mb-2">@km.MoTa</p>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                            <strong style="color: var(--np-secondary);">
+                                @(km.LoaiGiam == "PERCENT" ? $"Giảm {km.GiaTriGiam:0}%" : $"Giảm {km.GiaTriGiam:N0} đ")
+                            </strong>
+                            <button type="button" class="btn btn-sm btn-np-outline"
+                                    onclick="navigator.clipboard?.writeText('@km.MaCode'); NP.toast('Đã sao chép mã @km.MaCode', true);">
+                                Sao chép mã
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table np-table table-hover align-middle">
+                <thead>
+                    <tr><th>Mã Code</th><th>Đối tượng</th><th>Mô tả</th><th>Mức giảm</th><th>Hạn dùng</th><th class="text-end">Thao tác</th></tr>
+                </thead>
+                <tbody id="promoBody">
+                    @foreach (var km in Model)
+                    {
+                        <tr>
+                            <td><strong class="text-dark">@km.MaCode</strong></td>
+                            <td>
+                                @if (km.MaKhachHang == null) { <span class="badge badge-soft-success">Dùng chung</span> }
+                                else { <span class="badge badge-soft-info">@km.TenKhachHang</span> }
+                            </td>
+                            <td class="text-muted">@km.MoTa</td>
+                            <td class="fw-semibold">@(km.LoaiGiam == "PERCENT" ? $"{km.GiaTriGiam:0}%" : $"{km.GiaTriGiam:N0} đ")</td>
+                            <td>@km.NgayKetThuc.ToString("dd/MM/yyyy")</td>
+                            <td class="text-end text-nowrap">
+                                <a class="btn btn-sm btn-np-outline" asp-action="Edit" asp-route-id="@km.MaKhuyenMai">Sửa</a>
+                                <form asp-action="Delete" asp-route-id="@km.MaKhuyenMai" method="post" class="d-inline"
+                                      onsubmit="return confirm('Xóa voucher này?');">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
+
+@section Scripts {
+<script>
+(() => {
+    const input = document.getElementById("promoSearch");
+    const canManage = @(canManage ? "true" : "false");
+    const body = document.getElementById("promoBody");
+    const cards = document.getElementById("voucherCards");
+    const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
+
+    input.addEventListener("input", NP.debounce(async () => {
+        const res = await fetch(`/Promotions/Search?q=${encodeURIComponent(input.value.trim())}`);
+        const list = await res.json();
+        if (!canManage && cards) {
+            cards.innerHTML = list.length ? list.map(km => `
+                <div class="col-md-6 col-lg-4">
+                    <div class="np-card p-3 h-100 d-flex flex-column justify-content-between" style="border-left:4px solid var(--np-primary);background:#f8fcf9;">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="badge ${km.maKhachHang ? 'badge-soft-warning' : 'badge-soft-success'}">${km.maKhachHang ? 'Quà tặng riêng' : 'Dùng chung'}</span>
+                                <small class="text-muted">HSD: ${km.ngayKetThuc}</small>
+                            </div>
+                            <h5 class="fw-bold mb-1" style="color:var(--np-primary);">${km.maCode}</h5>
+                            <p class="small text-muted mb-2">${km.moTa || ""}</p>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                            <strong style="color:var(--np-secondary);">${km.loaiGiam === "PERCENT" ? "Giảm " + km.giaTriGiam + "%" : "Giảm " + Number(km.giaTriGiam).toLocaleString("vi-VN") + " đ"}</strong>
+                            <button type="button" class="btn btn-sm btn-np-outline" onclick="navigator.clipboard?.writeText('${km.maCode}');NP.toast('Đã sao chép mã ${km.maCode}',true);">Sao chép mã</button>
+                        </div>
+                    </div>
+                </div>`).join("") : `<div class="col-12 text-muted small">Không có voucher phù hợp.</div>`;
+            return;
+        }
+        if (body) {
+            body.innerHTML = list.length ? list.map(km => `
+                <tr>
+                    <td><strong>${km.maCode}</strong></td>
+                    <td>${km.maKhachHang ? `<span class="badge badge-soft-info">${km.tenKhachHang || "KH"}</span>` : '<span class="badge badge-soft-success">Dùng chung</span>'}</td>
+                    <td class="text-muted">${km.moTa || ""}</td>
+                    <td class="fw-semibold">${km.loaiGiam === "PERCENT" ? km.giaTriGiam + "%" : Number(km.giaTriGiam).toLocaleString("vi-VN") + " đ"}</td>
+                    <td>${km.ngayKetThuc}</td>
+                    <td class="text-end text-nowrap">
+                        <a class="btn btn-sm btn-np-outline" href="/Promotions/Edit/${km.maKhuyenMai}">Sửa</a>
+                        <form action="/Promotions/Delete/${km.maKhuyenMai}" method="post" class="d-inline" onsubmit="return confirm('Xóa voucher này?');">
+                            <input type="hidden" name="__RequestVerificationToken" value="${token}" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                        </form>
+                    </td>
+                </tr>`).join("") : `<tr><td colspan="6" class="text-center text-muted py-3">Không có khuyến mãi phù hợp.</td></tr>`;
+        }
+    }, 220));
+})();
+</script>
+}
